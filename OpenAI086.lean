@@ -1,0 +1,651 @@
+import OpenAI086.Native.OuterPartition
+import OpenAI086.Native.OuterRescaledCancellation
+import OpenAI086.Native.OuterScaleLimit
+import OpenAI086.Native.OuterKernel
+import OpenAI086.Native.OuterLattices
+import OpenAI086.Native.OuterAbsorption
+import OpenAI086.Native.OuterSparse
+import OpenAI086.Native.LocalQ
+import OpenAI086.Versioned.PaperV57BaseSummation
+import OpenAI086.Versioned.PaperV56Lemma32
+import OpenAI086.Versioned.PaperV56ExceptionalBlocks
+import OpenAI086.Versioned.PaperV54StageRefit
+import OpenAI086.Versioned.PaperV54GreedyBlocks
+import OpenAI086.Versioned.PaperV54FourthMoment
+import OpenAI086.Versioned.PaperV54ChartPhase
+import OpenAI086.Versioned.PaperV54RetainedAbsorption
+import OpenAI086.Versioned.PaperV53ParameterCompletion
+import OpenAI086.Versioned.PaperV53SparseExponent
+import OpenAI086.Versioned.PaperV53WeylIntegral
+import OpenAI086.Versioned.PaperV52SparseNonfuture
+import OpenAI086.Versioned.PaperV52ParameterOrder
+import OpenAI086.Versioned.PaperV52IteratedWeylSamples
+import OpenAI086.Versioned.PaperV51WeylReturnAlgebra
+import OpenAI086.Combined.AdaptivePredictors
+import OpenAI086.Versioned.PaperV51Prop89Assembly
+import OpenAI086.Versioned.PaperV51LSSExternalInterface
+import OpenAI086.Versioned.PaperV50StageProjectionBridge
+import OpenAI086.Versioned.PaperV49AnchorCoherence
+import OpenAI086.Versioned.PaperV49ErrorRows
+import OpenAI086.Versioned.PaperV48AnchorPartitions
+import OpenAI086.Versioned.PaperV48RestartAssembly
+import OpenAI086.Versioned.PaperV48PrivateTransition
+import OpenAI086.Versioned.PaperV48RestartCutoff
+import OpenAI086.Versioned.PaperV48SpatialAnchors
+import OpenAI086.Versioned.PaperV47MeasuredMaximal
+import OpenAI086.Versioned.PaperV47StoppingBudget
+import OpenAI086.Versioned.PaperV47AnchorPath
+import OpenAI086.Versioned.PaperV46StoppingEnergy
+import OpenAI086.Versioned.PaperV46StoppingConstruction
+import OpenAI086.Versioned.PaperV46CompressionAssembly
+import OpenAI086.Versioned.PaperV45ScalarMoment
+import OpenAI086.Versioned.PaperV45CutRefit
+import OpenAI086.Versioned.PaperV44L2Projection
+import OpenAI086.Versioned.PaperV44PrivateRefit
+import OpenAI086.Versioned.PaperV44RefiningCuts
+import OpenAI086.Versioned.PaperV43Packing
+import OpenAI086.Versioned.PaperV43Lemma33
+import OpenAI086.Versioned.PaperV42PrivateColumns
+import OpenAI086.Versioned.PaperV42AccuracyTail
+import OpenAI086.Versioned.PaperV42HeightCounterexample
+import OpenAI086.Finite.FiniteLemma33Coarse
+import OpenAI086.Combined.ProjectionEnergy
+import OpenAI086.Finite.FiniteLemma33Endpoints
+import OpenAI086.Finite.FiniteDyadicNoncommutingBridge
+import OpenAI086.Finite.FiniteLinearDyadicExpansion
+import OpenAI086.Finite.FiniteOrderedProductExpansion
+import OpenAI086.Finite.FiniteCatalogQuantitative
+import OpenAI086.Finite.FiniteFourSlotIncrementExpansion
+import OpenAI086.Finite.FiniteLemma33Target
+import OpenAI086.Combined.QuadraticPhases
+import OpenAI086.Finite.FiniteFourLinearCauchy
+import OpenAI086.Finite.FinitePathTelescoping
+import OpenAI086.Combined.StoppingBudgets
+import OpenAI086.Finite.FiniteCatalogClosure
+import OpenAI086.PaperTargets
+import OpenAI086.Finite.FiniteDyadicOperatorBridge
+import OpenAI086.Finite.FiniteDyadicPrefixBlocks
+import OpenAI086.Finite.FiniteProjectionLengthTuples
+import OpenAI086.Foundations.AdaptiveNoncommutingRows
+import OpenAI086.Finite.FiniteVariableProjectionBlocks
+import OpenAI086.Finite.FiniteAlignedProjectionBlocks
+import OpenAI086.Combined.SparsePairs
+import OpenAI086.Foundations.SchwartzSizeBridge
+import OpenAI086.Foundations.GlobalLipschitzCancellation
+import OpenAI086.Foundations.PairedKernelBound
+import OpenAI086.Foundations.SymmetricLocalCancellation
+import OpenAI086.Foundations.SymmetricNumerator
+import OpenAI086.Finite.FinitePVReflection
+import OpenAI086.Foundations.ColoredPathUniqueness
+import OpenAI086.Foundations.ComponentIntersections
+import OpenAI086.Foundations.SparsePairBudget
+import OpenAI086.Foundations.EntryRankConcrete
+import OpenAI086.Foundations.SparseBlockAccounting
+import OpenAI086.Combined.ProjectionPrefixes
+import OpenAI086.Combined.ProgressionCancellation
+import OpenAI086.Foundations.PathLabelEnergy
+import OpenAI086.Foundations.EntryRankSummation
+import OpenAI086.Foundations.LocalForms
+import OpenAI086.Foundations.PrincipalValueGoals
+import OpenAI086.Foundations.PrivateEnergyExact
+import OpenAI086.Foundations.DyadicTails
+import OpenAI086.Foundations.OuterStopping
+import OpenAI086.Foundations.Resonance
+import OpenAI086.Foundations.PrivateCoordinates
+import OpenAI086.Foundations.QuadraticPhase
+import OpenAI086.Foundations.SignConvention
+import OpenAI086.Finite.FiniteReductions
+import OpenAI086.Foundations.Packing
+import OpenAI086.Foundations.ErrataChecks
+import OpenAI086.Foundations.PredictorMoments
+import OpenAI086.Foundations.BadDensityChain
+import OpenAI086.Combined.FirstFailure
+import OpenAI086.Foundations.InterleavedGapBudget
+import OpenAI086.Foundations.HeightLagTelescoping
+import OpenAI086.Foundations.HeightLagChainBridge
+import OpenAI086.Foundations.BadDensityIncidence
+import OpenAI086.Foundations.PredictorEnergy
+import OpenAI086.Foundations.BadDensityBudgetAssembly
+import OpenAI086.Foundations.NestedCoordinateProducts
+import OpenAI086.Combined.HeightAndDensity
+import OpenAI086.PaperProofs.PaperStatement
+import OpenAI086.Foundations.ConditionalMainTransfer
+import OpenAI086.Foundations.CoordinateProjections
+import OpenAI086.Foundations.SymmetricKernel
+import OpenAI086.Foundations.UniformBootstrap
+import OpenAI086.Finite.FiniteMultifamilyStops
+import OpenAI086.Foundations.ArbitraryColoredPaths
+import OpenAI086.Foundations.CompressionRowError
+import OpenAI086.Finite.FiniteFirstSuccessWeights
+import OpenAI086.Foundations.NoncommutingProducts
+import OpenAI086.Foundations.PrefixCombinatorics
+import OpenAI086.Foundations.GeneralNestedProjectionEnergy
+import OpenAI086.Foundations.NoncommutingContractionPerturbation
+import OpenAI086.Finite.FiniteRowCauchySchwarz
+import OpenAI086.Finite.FinitePrivateGramUpper
+import OpenAI086.Finite.FiniteAdaptiveRowBessel
+import OpenAI086.Foundations.NestedProjectionLongRange
+import OpenAI086.Finite.FiniteCommonNeighborEnergy
+import OpenAI086.Finite.FiniteFourStepWalkEnergy
+import OpenAI086.Foundations.NoncommutingLayerBessel
+import OpenAI086.Foundations.BadDensityThreshold
+import OpenAI086.Finite.FiniteBadHeightSet
+import OpenAI086.Foundations.HeightPositionChainBridge
+import OpenAI086.Foundations.RankedTwoAxisChain
+import OpenAI086.Finite.FiniteSparseChoiceRows
+import OpenAI086.PaperProofs.PaperBadHeightPredicate
+import OpenAI086.Foundations.PrefixEntryRank
+import OpenAI086.Foundations.ConcreteBadDensityChain
+import OpenAI086.Finite.FiniteVariationCS
+import OpenAI086.Foundations.IntegerLogBins
+import OpenAI086.Foundations.IntegerLogExact
+import OpenAI086.Foundations.ConcreteIntegerLogBadDensity
+import OpenAI086.Foundations.ConcreteRankedIncidences
+import OpenAI086.Foundations.ConcreteRankedLogChain
+import OpenAI086.Foundations.ChronologicalFirstEntry
+import OpenAI086.Foundations.ChronologicalIncidence
+import OpenAI086.Foundations.ChronologicalHarmonic
+import OpenAI086.Finite.FiniteChronologicalChain
+import OpenAI086.Foundations.ConcreteChronologicalLogChain
+import OpenAI086.Foundations.InitialHeightAbsorption
+import OpenAI086.Foundations.FullChronologicalBadDensity
+import OpenAI086.Foundations.FullChronologicalBadDensityStrict
+import OpenAI086.Foundations.FullBadHeightReindex
+import OpenAI086.Finite.FiniteLevelEnergyAssembly
+import OpenAI086.Finite.FiniteDyadicDistinctLengths
+import OpenAI086.Foundations.AugmentedNestedProjectionBlocks
+import OpenAI086.Finite.FiniteLinearProjectionBlockBridge
+import OpenAI086.Foundations.ActualDyadicTupleBessel
+import OpenAI086.Foundations.ActualDyadicLevelSum
+import OpenAI086.Finite.FiniteDyadicWidthGrouping
+import OpenAI086.Finite.FiniteDyadicOrderedWidthExpansion
+import OpenAI086.Foundations.ActualDyadicMaskedLevelSum
+import OpenAI086.Finite.FiniteDyadicRowBlockSelection
+import OpenAI086.Finite.FiniteDyadicBlockIndexBounds
+import OpenAI086.Finite.FiniteDyadicBoundedRowSelection
+import OpenAI086.Foundations.ActualDyadicSelectedWidthBessel
+import OpenAI086.Foundations.ActualDyadicOneLayerPrefix
+import OpenAI086.Finite.FiniteDyadicWidthTupleEnumeration
+import OpenAI086.Foundations.ActualFinitePrefixInduction
+import OpenAI086.Foundations.ActualFiniteProductVariation
+import OpenAI086.Finite.FiniteHorizonHilbert
+import OpenAI086.Foundations.GenericDyadicGroups
+import OpenAI086.Foundations.HilbertPrefixEnergy
+import OpenAI086.Foundations.NormedDyadicPrefix
+import OpenAI086.Foundations.NormedPrefixProducts
+import OpenAI086.PaperProofs.PaperAccuracySummation
+import OpenAI086.PaperProofs.PaperActiveMinimum
+import OpenAI086.PaperProofs.PaperActualSchwartzOperator
+import OpenAI086.PaperProofs.PaperAttemptTreePacking
+import OpenAI086.Combined.Localization
+import OpenAI086.PaperProofs.PaperBoundedLift
+import OpenAI086.PaperProofs.PaperBoundedTrilinearExtension
+import OpenAI086.PaperProofs.PaperCertifiedVariation
+import OpenAI086.PaperProofs.PaperComplexPredictorMoment
+import OpenAI086.PaperProofs.PaperComponentSizeComparison
+import OpenAI086.PaperProofs.PaperCompressionEnergySplit
+import OpenAI086.PaperProofs.PaperCompressionMaximal
+import OpenAI086.PaperProofs.PaperCompressionMeasureBridge
+import OpenAI086.PaperProofs.PaperCompressionMoments
+import OpenAI086.PaperProofs.PaperCompressionRefit
+import OpenAI086.PaperProofs.PaperCompressionVectorRows
+import OpenAI086.PaperProofs.PaperConcreteRestrictions
+import OpenAI086.PaperProofs.PaperCoreAmplitudePowers
+import OpenAI086.PaperProofs.PaperCorePairDetermination
+import OpenAI086.PaperProofs.PaperCramerNumerators
+import OpenAI086.PaperProofs.PaperCubeChangesOfVariables
+import OpenAI086.PaperProofs.PaperCubeEnergy
+import OpenAI086.PaperProofs.PaperCubeInterval
+import OpenAI086.PaperProofs.PaperDetectionExtraction
+import OpenAI086.PaperProofs.PaperDiscreteInverseDomain
+import OpenAI086.PaperProofs.PaperEndpointGrid
+import OpenAI086.PaperProofs.PaperEndpointSeparation
+import OpenAI086.PaperProofs.PaperEvaluationDominance
+import OpenAI086.PaperProofs.PaperExplicitLift
+import OpenAI086.PaperProofs.PaperFinalAbsorption
+import OpenAI086.PaperProofs.PaperFirstTopConstruction
+import OpenAI086.PaperProofs.PaperGoodPredicateCoherence
+import OpenAI086.PaperProofs.PaperGroupHistoryBessel
+import OpenAI086.PaperProofs.PaperHeightAssembly
+import OpenAI086.PaperProofs.PaperHeightBoundedRelation
+import OpenAI086.PaperProofs.PaperHeightFinalWrappers
+import OpenAI086.PaperProofs.PaperHeightPacketCover
+import OpenAI086.PaperProofs.PaperHeightScalarAssembly
+import OpenAI086.PaperProofs.PaperHeightScaleCorrection
+import OpenAI086.PaperProofs.PaperHeightSeparatedChain
+import OpenAI086.PaperProofs.PaperHeightStabilization
+import OpenAI086.PaperProofs.PaperHeightTailAssembly
+import OpenAI086.PaperProofs.PaperHeightVectorAssembly
+import OpenAI086.PaperProofs.PaperHilbertClog
+import OpenAI086.PaperProofs.PaperIntegratedRows
+import OpenAI086.PaperProofs.PaperInverseDerivative
+import OpenAI086.PaperProofs.PaperInverseExtremal
+import OpenAI086.PaperProofs.PaperInverseUniformNormalization
+import OpenAI086.PaperProofs.PaperL1Duality
+import OpenAI086.PaperProofs.PaperL2MomentAssembly
+import OpenAI086.PaperProofs.PaperLemma33Statement
+import OpenAI086.PaperProofs.PaperLemma33Submodules
+import OpenAI086.PaperProofs.PaperMainExtensionBridge
+import OpenAI086.PaperProofs.PaperMainReduction
+import OpenAI086.PaperProofs.PaperMixedNormPower
+import OpenAI086.PaperProofs.PaperOscillatoryIntegral
+import OpenAI086.PaperProofs.PaperOscillatoryPreGraph
+import OpenAI086.PaperProofs.PaperPVTrilinear
+import OpenAI086.Combined.SideBounds
+import OpenAI086.PaperProofs.PaperPredictorTruncation
+import OpenAI086.PaperProofs.PaperProgressionSeparationAlgebra
+import OpenAI086.PaperProofs.PaperQuotientDivisibility
+import OpenAI086.PaperProofs.PaperQuotientLift
+import OpenAI086.PaperProofs.PaperRationalCramerBridge
+import OpenAI086.PaperProofs.PaperRationalHeightBounds
+import OpenAI086.PaperProofs.PaperRationalMinorSelection
+import OpenAI086.PaperProofs.PaperSameTagMoments
+import OpenAI086.PaperProofs.PaperSaturatedLattice
+import OpenAI086.PaperProofs.PaperScaleKernel
+import OpenAI086.PaperProofs.PaperScaleRowSummation
+import OpenAI086.PaperProofs.PaperSchwartzPV
+import OpenAI086.PaperProofs.PaperSchwartzSpatialL1
+import OpenAI086.PaperProofs.PaperSeparatedRows
+import OpenAI086.PaperProofs.PaperShortBlockResonance
+import OpenAI086.PaperProofs.PaperSideChainColoring
+import OpenAI086.PaperProofs.PaperSideMinimum
+import OpenAI086.PaperProofs.PaperSparseColoredWalks
+import OpenAI086.PaperProofs.PaperSparseDensityPower
+import OpenAI086.PaperProofs.PaperSparseNeighborhood
+import OpenAI086.PaperProofs.PaperStoppingPartition
+import OpenAI086.PaperTargets.Catalog
+import OpenAI086.PaperTargets.Models
+import OpenAI086.PaperTargets.Section4
+import OpenAI086.PaperTargets.Section5
+import OpenAI086.PaperTargets.Section6
+import OpenAI086.PaperTargets.Section7
+import OpenAI086.PaperTargets.Section8
+import OpenAI086.PaperTargets.Section9
+import OpenAI086.PaperProofs.PaperTinyGapClosure
+import OpenAI086.PaperProofs.PaperTopCount
+import OpenAI086.PaperProofs.PaperTruncationSign
+import OpenAI086.PaperProofs.PaperTwoStepCoordinates
+import OpenAI086.PaperProofs.PaperTwoStepLattice
+import OpenAI086.Versioned.PaperV41LocalTargets
+import OpenAI086.Versioned.PaperV41MainGoal
+import OpenAI086.Versioned.PaperV41Section3
+import OpenAI086.PaperProofs.PaperWeylBallPacking
+import OpenAI086.PaperProofs.PaperWeylReturns
+import OpenAI086.PaperProofs.PaperWeylSubspace
+import OpenAI086.Native.CellMeasure
+import OpenAI086.Native.CellProjection
+import OpenAI086.Native.DepthBound
+import OpenAI086.Native.DepthGeometry
+import OpenAI086.Native.LeastBound
+import OpenAI086.Native.LocalForm
+import OpenAI086.Native.LocalL2
+import OpenAI086.Native.MainReduction
+import OpenAI086.Native.PairIntegral
+import OpenAI086.Native.StoppingPacking
+
+/-!
+Independent OpenAI #086 audit and partial formalization.
+
+Every `theorem` above contains a proof term to be checked by Lean.
+`Theorem1_1_Goal` is a DEFINITION of an unproved proposition.
+-/
+
+-- V14: exact initial-height absorption, complete full-window finite chain,
+-- and a level-by-level squared-energy assembly for Lemma 3.3.
+
+#check OpenAI086.quadratic_resonance
+#check OpenAI086.matched_quadratic_phase
+#check OpenAI086.kernel_reversal
+#check OpenAI086.two_coordinates_injective
+#check OpenAI086.private_energy_lower_bound
+#check OpenAI086.packing_of_contracted_generations
+#check OpenAI086.predictor_identity_general
+#check OpenAI086.corrected_chain_is_nested
+#check OpenAI086.first_failure_two_iff
+#check OpenAI086.Theorem1_1_Goal
+#check OpenAI086.bad_density_incidence_chain_bound
+#check OpenAI086.predictor_increment_finite_energy
+
+#print axioms OpenAI086.quadratic_resonance
+#print axioms OpenAI086.packing_of_contracted_generations
+#print axioms OpenAI086.private_energy_lower_bound
+
+#check OpenAI086.coordMask_chain_energy
+#check OpenAI086.symmetric_kernel_pair
+#check OpenAI086.uniform_absorption
+
+#check OpenAI086.ordered_difference_correct
+#check OpenAI086.ordered_difference_norm_le
+#check OpenAI086.orthogonal_projections_need_not_commute
+#check OpenAI086.finite_prefix_dyadic_halves
+
+#print axioms OpenAI086.ordered_difference_correct
+#print axioms OpenAI086.orthogonal_projections_need_not_commute
+
+-- New formalized intermediate consequences from §§2–3.
+#check OpenAI086.four_stopping_families_bound
+#check OpenAI086.good_root_retains_three_quarters
+#check OpenAI086.dyadic_tail_multiple_bins
+#check OpenAI086.fixed_anchor_row_contraction
+#check OpenAI086.private_column_coercivity
+
+#print axioms OpenAI086.four_stopping_families_bound
+#print axioms OpenAI086.private_column_coercivity
+
+#check OpenAI086.fourLinearLocalForm
+#check OpenAI086.HasZeroProgressionMarginals
+#check OpenAI086.TruncationSignBridge_Goal
+#check OpenAI086.PlusShiftSchwartzBound_Goal
+
+-- Independently authored additional proof components (NOT full paper proofs).
+#check OpenAI086.four_finite_stop_union_bound
+#check OpenAI086.discreteProgressionMarginal_zero
+#check OpenAI086.ordered_telescoping_three
+#check OpenAI086.ordered_telescoping_four
+#check OpenAI086.ordinaryQuadratic_affine
+#check OpenAI086.ordinaryQuadratic_exp_mul
+#check OpenAI086.finite_path_label_energy
+#check OpenAI086.entry_rank_double_count
+
+#print axioms OpenAI086.ordered_telescoping_four
+#print axioms OpenAI086.finite_path_label_energy
+#print axioms OpenAI086.entry_rank_double_count
+
+#check OpenAI086.arbitrary_depth_ordered_telescoping
+#print axioms OpenAI086.arbitrary_depth_ordered_telescoping
+
+-- Deeper partial formalization, not a kernel certificate without Lake.
+#check OpenAI086.bad_density_two_way_budget
+#check OpenAI086.bad_density_chain_from_two_budgets
+#check OpenAI086.applyCoordLayers_eq_common
+#check OpenAI086.coordMultiProduct_depth_uniform_energy
+#check OpenAI086.four_roles_common_good_at_least_half
+#check OpenAI086.four_roles_have_common_good_height
+
+#print axioms OpenAI086.bad_density_chain_from_two_budgets
+#print axioms OpenAI086.coordMultiProduct_depth_uniform_energy
+#print axioms OpenAI086.four_roles_common_good_at_least_half
+
+#check OpenAI086.singleton_pair_one_occurrence
+#check OpenAI086.singleton_pair_total_mass
+#print axioms OpenAI086.singleton_pair_total_mass
+
+#check OpenAI086.one_dim_height_ratio
+#check OpenAI086.one_dim_height_ratio_symmetric
+#print axioms OpenAI086.one_dim_height_ratio_symmetric
+
+-- Exact logical reduction: analytical premises are explicit and UNPROVED.
+#check OpenAI086.PlusShiftPointwiseBound
+#check OpenAI086.Theorem1_1_from_plus_shift
+#print axioms OpenAI086.Theorem1_1_from_plus_shift
+
+-- Independent symmetric singular-integral building blocks (not Theorem 1.1).
+#check OpenAI086.triple_difference_identity
+#check OpenAI086.triple_difference_norm_bound
+#check OpenAI086.symmetricTripleNumerator_at_zero
+#check OpenAI086.symmetricTripleNumerator_telescope
+#check OpenAI086.symmetricTripleNumerator_bound
+#check OpenAI086.kernel_pair_reflection
+#check OpenAI086.finite_paired_reflection
+#print axioms OpenAI086.triple_difference_norm_bound
+#print axioms OpenAI086.finite_paired_reflection
+
+#check OpenAI086.triple_difference_common_majorant
+#check OpenAI086.symmetric_numerator_linear_bound
+#print axioms OpenAI086.symmetric_numerator_linear_bound
+
+-- Independent bridge: the paired quotient is uniformly bounded under
+-- bounded Lipschitz inputs.  Not a theorem about global integrability.
+#check OpenAI086.quotient_bounded_of_linear_vanishing
+#check OpenAI086.pairedHilbertKernel_zero
+#check OpenAI086.pairedHilbertKernel_bound
+#check OpenAI086.paired_kernel_bound_of_global_lipschitz
+#print axioms OpenAI086.paired_kernel_bound_of_global_lipschitz
+
+-- Direct Mathlib Schwartz-to-uniform-bound bridge.
+#check OpenAI086.schwartz_value_bounded_by_seminorm
+#check OpenAI086.tripleSchwartzSize_bound
+#check OpenAI086.schwartz_first_iterated_derivative_bound
+#print axioms OpenAI086.tripleSchwartzSize_bound
+#check OpenAI086.paired_kernel_bound_for_schwartz_of_lipschitz
+#print axioms OpenAI086.paired_kernel_bound_for_schwartz_of_lipschitz
+
+-- New independently authored finite lemmas used in the paper's proof structure.
+#check OpenAI086.finite_weighted_path_budget
+#check OpenAI086.finite_single_cell_from_path_budget
+#check OpenAI086.finite_biUnion_card_le_sum
+#check OpenAI086.finite_multifamily_stopping_budget
+#check OpenAI086.alternating_paths_determined_by_colors
+
+#print axioms OpenAI086.finite_weighted_path_budget
+#print axioms OpenAI086.finite_multifamily_stopping_budget
+#print axioms OpenAI086.alternating_paths_determined_by_colors
+#check OpenAI086.compression_coefficient_error_budget
+#print axioms OpenAI086.compression_coefficient_error_budget
+#check OpenAI086.firstFailureIndex_none_iff_all_true
+#check OpenAI086.firstFailureIndex_true_prefix
+#print axioms OpenAI086.firstFailureIndex_true_prefix
+#check OpenAI086.finite_first_success_weight_identity
+#check OpenAI086.finite_first_success_weight_le_one
+#check OpenAI086.finite_failure_history_geometric_budget
+#print axioms OpenAI086.finite_first_success_weight_identity
+
+-- Continuation v2: quantitative independent extensions (kernel certification pending).
+#check OpenAI086.nested_projection_pair_identity
+#check OpenAI086.nested_projection_increment_identity
+#check OpenAI086.nested_projection_square_variation_exact
+#check OpenAI086.nested_projection_square_variation_bound
+#print axioms OpenAI086.nested_projection_square_variation_bound
+
+#check OpenAI086.ordered_contraction_perturbation
+#print axioms OpenAI086.ordered_contraction_perturbation
+
+#check OpenAI086.finite_row_cauchy_schwarz
+#check OpenAI086.compression_row_error_from_bessel
+#print axioms OpenAI086.compression_row_error_from_bessel
+
+#check OpenAI086.variable_first_success_identity
+#check OpenAI086.variable_survival_le_geometric
+#check OpenAI086.variable_first_success_ge_one_sub_geometric
+#print axioms OpenAI086.variable_first_success_identity
+
+-- The row bound at varying prefixes is genuinely different from m=1 variation.
+#check OpenAI086.rational_rows_parseval
+#check OpenAI086.varying_prefix_rows_need_more_than_constant_one
+#print axioms OpenAI086.varying_prefix_rows_need_more_than_constant_one
+
+-- V3: finite real quantitative candidates (kernel build still required).
+#check OpenAI086.finite_private_column_two_sided
+#check OpenAI086.nested_projection_disjoint_increments
+#check OpenAI086.finite_prefix_row_bound_from_block_decomposition
+#check OpenAI086.finite_common_neighbor_second_moment
+#check OpenAI086.finite_four_step_walk_second_moment
+
+#check OpenAI086.finite_four_step_walk_density_lower_bound
+#check OpenAI086.noncommuting_layered_bessel
+
+-- V4: actual aligned projection blocks and finite bad-partner pruning.
+#check OpenAI086.nested_projection_distant_increment_identity
+#check OpenAI086.nested_projection_disjoint_blocks_orthogonal
+#check OpenAI086.aligned_projection_block_energy_exact
+#check OpenAI086.aligned_projection_block_energy_bound
+#check OpenAI086.finite_heavy_row_indicator_bound
+#check OpenAI086.finite_bad_partner_pruning
+#print axioms OpenAI086.aligned_projection_block_energy_bound
+#print axioms OpenAI086.finite_bad_partner_pruning
+
+-- V4: variable-length disjoint blocks, including potential dyadic cuts.
+#check OpenAI086.variable_projection_block_energy_exact
+#check OpenAI086.variable_projection_block_energy_bound
+#print axioms OpenAI086.variable_projection_block_energy_bound
+
+-- V5: row-adaptive Bessel for actual noncommuting projection blocks.
+#check OpenAI086.adaptive_noncommuting_row_bessel
+#check OpenAI086.adaptive_nested_projection_row_bessel
+#print axioms OpenAI086.adaptive_nested_projection_row_bessel
+
+#check OpenAI086.multilevel_adaptive_noncommuting_row_bessel
+#check OpenAI086.prefix_from_noncommuting_block_expansion
+
+#check OpenAI086.finite_projection_length_tuple_rows
+#check OpenAI086.finite_projection_prefix_from_length_tuple_expansion
+#print axioms OpenAI086.finite_projection_length_tuple_rows
+
+-- V5: constructive binary-prefix partition and logarithmic block count.
+#check OpenAI086.finite_dyadic_prefix_sum_exact
+#check OpenAI086.finite_dyadic_prefix_length_le
+#print axioms OpenAI086.finite_dyadic_prefix_sum_exact
+
+-- V7: exact multi-family ordered algebra, not the full analytic estimate.
+#check OpenAI086.finite_linear_operator_dyadic_prefix
+#check OpenAI086.finite_ordered_product_expansion
+#check OpenAI086.finite_catalog_iterate_card_growth
+#check OpenAI086.finite_four_slot_first_change_expansion
+
+#check OpenAI086.finite_ordered_dyadic_prefix_replacement
+#check OpenAI086.finite_ordered_dyadic_level_expansion
+
+-- V8 stronger arbitrary-normed-space Bessel assembly.
+#check OpenAI086.normed_adaptive_row_bessel
+#check OpenAI086.normed_adaptive_noncommuting_row_bessel
+#check OpenAI086.normed_noncommuting_layered_bessel
+#check OpenAI086.finite_lemma33_row_prefix_zero
+#check OpenAI086.finite_lemma33_variation_zero
+#check OpenAI086.finite_lemma33_variation_one
+#check OpenAI086.finite_common_prefix_noncommuting_row_bessel
+#print axioms OpenAI086.normed_adaptive_noncommuting_row_bessel
+#print axioms OpenAI086.finite_lemma33_variation_one
+
+#check OpenAI086.finite_noncommuting_row_prefix_coarse
+#check OpenAI086.finite_noncommuting_variation_coarse
+#print axioms OpenAI086.finite_noncommuting_row_prefix_coarse
+
+-- Independent V9 exact height-lag identity (PDF Lemma 8.6).
+#check OpenAI086.finite_height_lag_telescoping
+#check OpenAI086.finite_height_lag_budget
+#print axioms OpenAI086.finite_height_lag_budget
+
+#check OpenAI086.bad_density_chain_with_proved_height_lag
+#print axioms OpenAI086.bad_density_chain_with_proved_height_lag
+
+#check OpenAI086.finite_predictor_weighted_orthogonality
+#print axioms OpenAI086.finite_predictor_weighted_orthogonality
+
+-- V11: actual finite-set union predicate, concrete two-axis counting,
+-- first-entry-rank cardinality and finite m-layer variation Cauchy.
+-- These remain uncompiled proof candidates until the Lean kernel runs.
+#check OpenAI086.finite_exceptional_union_card_le
+#check OpenAI086.finite_exceptional_union_fraction_le
+#check OpenAI086.paper_union_bad_height_pointwise
+#check OpenAI086.finite_prefix_members_force_cardinality
+#check OpenAI086.prefix_entry_exceptional_density_le
+#check OpenAI086.concrete_union_bad_density_chain
+#check OpenAI086.finite_layer_variation_cauchy_schwarz
+#check OpenAI086.integer_log_bin_11_10_monotone
+#print axioms OpenAI086.concrete_union_bad_density_chain
+#print axioms OpenAI086.finite_layer_variation_cauchy_schwarz
+#print axioms OpenAI086.integer_log_bin_11_10_monotone
+
+-- V12: exact integer log window and concrete two-axis rank bridge.
+#check OpenAI086.eleven_tenths_bernoulli
+#check OpenAI086.eleven_tenths_threshold_in_window
+#check OpenAI086.integer_log_11_10_window_stable
+#check OpenAI086.eleven_tenths_threshold_antitone
+#check OpenAI086.finite_label_card_fraction_as_sum
+#check OpenAI086.concrete_exceptional_fraction_from_rank
+#check OpenAI086.concrete_integer_log_bad_density_chain
+#check OpenAI086.concrete_ranked_integer_log_chain
+
+-- V13: constructed first-entry times, chronological ranks and initial heights.
+#check OpenAI086.first_entry_mem
+#check OpenAI086.first_entry_le_of_mem
+#check OpenAI086.chronological_rank_le_card_at_time
+#check OpenAI086.chronological_rank_injective
+#check OpenAI086.chronological_rank_index_injective
+#check OpenAI086.chronological_exception_fraction_bound
+#check OpenAI086.initial_bad_height_exact
+#check OpenAI086.initial_bad_height_lower_bound
+#print axioms OpenAI086.chronological_exception_fraction_bound
+
+-- V13 candidate: finite first-entry harmonic Lemma 8.5, independent.
+#check OpenAI086.chronologicalRankEquiv
+#check OpenAI086.chronological_rank_harmonic
+#check OpenAI086.chronological_exception_fraction_harmonic
+#print axioms OpenAI086.chronological_exception_fraction_harmonic
+
+-- V13: arbitrary finite monotone chains, with no artificial coverage.
+#check OpenAI086.extend_finite_chain_at
+#check OpenAI086.extend_finite_chain_mono
+#check OpenAI086.finite_chronological_harmonic_density
+#print axioms OpenAI086.finite_chronological_harmonic_density
+
+-- V13: two independently constructed rank orders, no assumed size ranks.
+#check OpenAI086.interleaved_C_position_mono
+#check OpenAI086.concrete_chronological_integer_log_chain
+#print axioms OpenAI086.concrete_chronological_integer_log_chain
+
+-- V15: exact initial-projection convention in dyadic Bessel blocks.
+
+-- V16: unconditional common-width grouping of row-dependent prefixes.
+-- Kernel status must be established by `lake build`, not by this source file.
+
+-- V17: bounded prefix block indices and exact one-layer Bessel assembly.
+
+-- V50: actual local-column stage spans, nested orthogonal projections,
+-- Lemma 3.3 application, and exact coefficient-increment synthesis.
+#check OpenAI086.v50_anchor_stage_span_step
+#check OpenAI086.v50_anchor_stage_span_mono
+#check OpenAI086.v50_anchor_stage_family_nested
+#check OpenAI086.v50_anchor_stage_lemma33
+#check OpenAI086.v50_synthesis_increment
+#check OpenAI086.v50_projection_increment_as_synthesis
+#print axioms OpenAI086.v50_anchor_stage_lemma33
+#print axioms OpenAI086.v50_projection_increment_as_synthesis
+
+-- V50: actual continuous L² stage spans, inherited refinement, Lemma 3.3,
+-- and coefficient-increment representation of consecutive ordered products.
+#check OpenAI086.v50_anchor_stage_projection_moment
+#check OpenAI086.v50_anchor_stage_projection_representation
+#check OpenAI086.v50_anchor_stage_span_step
+#check OpenAI086.v50_anchor_stage_span_mono
+#check OpenAI086.v50_anchor_stage_family_nested
+#check OpenAI086.v50_anchor_stage_lemma33
+#check OpenAI086.v50_anchor_ordered_product_mem_last_layer
+#check OpenAI086.v50_anchor_ordered_product_coefficients
+#check OpenAI086.v50_anchor_ordered_product_increment_coefficients
+#print axioms OpenAI086.v50_anchor_stage_lemma33
+#print axioms OpenAI086.v50_anchor_ordered_product_increment_coefficients
+
+-- V49: active-anchor cell coherence and the exact p.12 coefficient-error row budget.
+#check OpenAI086.v49_anchor_depth_history_coherent
+#check OpenAI086.v49_anchor_cell_history_coherent
+#check OpenAI086.v49_previous_anchor_label_coherent
+#check OpenAI086.v49_active_anchor_label_determines_predecessor
+#check OpenAI086.v49_anchor_error_rows
+#check OpenAI086.v49_anchor_error_rows_of_pathwise_budget
+#check OpenAI086.v49_segment_anchor_error_assembly
+#print axioms OpenAI086.v49_anchor_depth_history_coherent
+#print axioms OpenAI086.v49_anchor_error_rows
+
+
+-- V51: exact progression-frequency nullspace and Weyl isotropy bridge.
+#check OpenAI086.v51_progression_frequency_kernel_coordinates
+#check OpenAI086.v51_progression_randomizer_phase_zero
+#check OpenAI086.v51_progression_randomizer_exp_one
+#check OpenAI086.v51_short_return_span_isotropic
+#print axioms OpenAI086.v51_short_return_span_isotropic
+
+-- V51: exact four-slot staggered-accuracy product expansion.
+#check OpenAI086.v51_four_slot_product_telescoping
+#check OpenAI086.v51_four_slot_product_difference_bound
+#print axioms OpenAI086.v51_four_slot_product_telescoping
+
+-- V51: conditional event-energy assembly for Proposition 8.9.
+#check OpenAI086.v51_prop89_event_energy_assembly
+#print axioms OpenAI086.v51_prop89_event_energy_assembly
+
+-- V51: Theorem 4.7 is an explicit external Leng--Sah--Sawhney input,
+-- not a theorem claimed to be proved by this project.
+#check OpenAI086.V51LSSWitness
+#check OpenAI086.V51LSSExternalInput
+#check OpenAI086.v51_apply_lss_external_input
