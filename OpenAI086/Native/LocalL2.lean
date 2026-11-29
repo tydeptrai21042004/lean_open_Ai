@@ -60,7 +60,7 @@ theorem local_integrable_of_square_mass (L : V41Lattice) (I : V41Cell) (c0 C0 : 
     Integrable (localIntegrand w f) (volume : Measure (ℝ × ℝ)) := by
   have hm : Measurable (localIntegrand w f) := by
     unfold localIntegrand
-    apply hw.1.continuous.measurable.mul
+    apply (hw.1 0).continuous.measurable.mul
     exact Finset.measurable_prod _ (fun j _ => (hf j).comp (by unfold progressionCoordinate; fun_prop))
   refine ⟨hm.aestronglyMeasurable, ?_⟩
   rw [hasFiniteIntegral_iff_enorm]

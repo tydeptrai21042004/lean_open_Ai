@@ -350,3 +350,8 @@ OpenAI086.SymmetricNumerator	OpenAI086.Foundations.SymmetricNumerator
 OpenAI086.UniformBootstrap	OpenAI086.Foundations.UniformBootstrap
 OpenAI086.VariableFirstSuccess	OpenAI086.Combined.FirstFailure
 OpenAI086Whole	OpenAI086Whole
+OpenAI086.Native.LocalMixed	OpenAI086.Native.LocalMixed
+OpenAI086.Native.OuterSmoothCutoffs	OpenAI086.Native.OuterSmoothCutoffs
+OpenAI086.Native.LocalNormBridge	OpenAI086.Native.LocalNormBridge
+OpenAI086.Native.OuterConcreteWindow	OpenAI086.Native.OuterConcreteWindow
+OpenAI086.PaperProofs.PaperV98CompressionColumnEnergy	OpenAI086.PaperProofs.PaperV98CompressionColumnEnergy

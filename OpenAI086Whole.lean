@@ -241,3 +241,109 @@ It explicitly does NOT assert that Theorem 1.1 is proved.
 #print axioms OpenAI086.Native.outer_partition_all_jets
 #print axioms OpenAI086.Native.outer_kernel_spatial_sum_from_step
 #print axioms OpenAI086.Native.outer_rescaled_zero_marginals
+
+-- V97 source candidates: actual continuous pairs, mixed moments, and smooth cutoffs.
+#print axioms OpenAI086.Native.v97_pair_integral
+#print axioms OpenAI086.Native.v97_local_mixed_moments
+#print axioms OpenAI086.Native.v97_phi_third_at_zero
+#print axioms OpenAI086.Native.v97_concrete_spatial_sum
+#print axioms OpenAI086.Native.v97_concrete_marginals
+#print axioms OpenAI086.Native.v97_concrete_scale_limit
+
+-- V98 uncompiled candidates
+#print axioms OpenAI086.Native.v98_local_positive_finite_norms
+#print axioms OpenAI086.Native.v98_concrete_window_limit
+#print axioms OpenAI086.Native.v98_concrete_scaled_marginals
+#print axioms OpenAI086.Native.v98_concrete_cell
+#print axioms OpenAI086.v98_actual_anchor_error_rows
+#print axioms OpenAI086.v98_restricted_column_energy
+
+-- V99 exact-statement candidates and concrete bridges; build still required.
+#print axioms OpenAI086.Native.v99_lemma21_scalar
+#print axioms OpenAI086.Native.v99_lemma21_vector
+#print axioms OpenAI086.Native.v99_full_main_of_concrete_windows
+#print axioms OpenAI086.v99_actual_row_decomposition
+
+-- V100: finite three-grid summation and actual compression row assembly.
+#print axioms OpenAI086.Native.v100_finite_fibre_bound
+#print axioms OpenAI086.Native.v100_one_grid_translate_bound
+#print axioms OpenAI086.Native.v100_translate_local_identity
+#print axioms OpenAI086.Native.v100_three_grid_translate_bound
+#print axioms OpenAI086.v100_attempt_actual_rows
+
+-- V101: actual continuous mixed norms and stage-derived compression energy.
+#check OpenAI086.V101WeightedMixedMaximalGoal
+#check OpenAI086.V101RubioDeFranciaInput
+#print axioms OpenAI086.v101_weighted_power_tonelli
+#print axioms OpenAI086.v101_lift_weighted_sections
+#print axioms OpenAI086.v101_stage_anchor_energy
+#print axioms OpenAI086.v101_attempt_stage_rows
+#print axioms OpenAI086.Native.v101_integrated_translate_mass
+
+-- V102: two weighted extrapolation applications and outer maximal bridge.
+#print axioms OpenAI086.v102_lift_family_bound
+#print axioms OpenAI086.v102_two_extrapolations
+#print axioms OpenAI086.v102_actual_mixed_pair
+#print axioms OpenAI086.v102_mixed_maximal_of_weighted_inputs
+#print axioms OpenAI086.Native.v102_mq_le_maximal_root
+#print axioms OpenAI086.Native.v102_maximal_bounded
+#print axioms OpenAI086.Native.v102_bounded_mq
+#print axioms OpenAI086.Native.v102_mq_power_of_scalar_maximal
+
+-- V103: countable maximal representation, joint measurability and ownership.
+#print axioms OpenAI086.v103_mixed_maximal_goal
+#print axioms OpenAI086.v103_maximal_measurable
+#print axioms OpenAI086.v103_lift_measurable_of_joint
+#print axioms OpenAI086.Native.v103_mq_measurable
+#print axioms OpenAI086.Native.v103_holder_three
+#print axioms OpenAI086.Native.v103_mq_indicator_le
+#print axioms OpenAI086.v103_global_owned_rows
+
+-- V104: fixed spatial windows, compact truncation, signed finite-scale
+-- integration, cubic norms and logarithmic stopping-representative energy.
+#print axioms OpenAI086.Native.v104_spatial_sum_fixed
+#print axioms OpenAI086.Native.v104_uniform_spatial_window
+#print axioms OpenAI086.Native.v104_translate_trunc_integrand
+#print axioms OpenAI086.Native.v104_translate_trunc_form
+#print axioms OpenAI086.Native.v104_compact_inputs
+#print axioms OpenAI086.Native.v104_signed_le_mass
+#print axioms OpenAI086.Native.v104_signed_integral_le_mass
+#print axioms OpenAI086.Native.v104_maximal_integral_trunc
+#print axioms OpenAI086.Native.v104_maximal_integral_cubic
+#print axioms OpenAI086.Native.v104_signed_uniform_bound
+#print axioms OpenAI086.Native.v104_schwartz_cubic_norm
+#print axioms OpenAI086.Native.v104_fixed_scale_integral
+#print axioms OpenAI086.v104_stop_statistics
+#print axioms OpenAI086.v104_actual_path_split
+#print axioms OpenAI086.v104_low_representative_sum
+#print axioms OpenAI086.v104_representative_energy_from_depths
+
+-- V105 mathematical candidates; not an executed audit.
+#print axioms OpenAI086.Native.v105_exp_bump_positive_gevrey
+#print axioms OpenAI086.Native.v105_bump_jet_vanish
+#print axioms OpenAI086.Native.v105_transition_denom_lower
+#print axioms OpenAI086.Native.v105_rescaled_partial_formula
+#print axioms OpenAI086.Native.v105_concrete_partial_bound
+#print axioms OpenAI086.Native.v105_concrete_dyadic_telescope
+#print axioms OpenAI086.v105_cut_rep_paper_bound
+
+-- V106: these checks are requested but have not been executed.
+#print axioms OpenAI086.Native.v106_bump_zero_jet
+#print axioms OpenAI086.Native.v106_inverse_horizon
+#print axioms OpenAI086.Native.v106_transition_horizon
+#print axioms OpenAI086.Native.v106_phi_horizon
+#print axioms OpenAI086.Native.v106_omega_budget
+#print axioms OpenAI086.Native.v106_concrete_partial_explicit
+#print axioms OpenAI086.Native.v106_window_regular
+#print axioms OpenAI086.Native.v106_exists_window_regular
+#print axioms OpenAI086.Native.v106_signed_uniform_bound
+
+-- V107: requested reports; compilation and kernel verification deferred.
+#print axioms OpenAI086.v107_finite_cover
+#print axioms OpenAI086.v107_weak11
+#print axioms OpenAI086.v107_tail_weak
+#print axioms OpenAI086.v107_strong_bounded
+#print axioms OpenAI086.v107_strong_unweighted
+#print axioms OpenAI086.Native.v107_mq_power
+#print axioms OpenAI086.Native.v107_maximal_integral_cubic
+#print axioms OpenAI086.Native.v107_signed_cubic_bound

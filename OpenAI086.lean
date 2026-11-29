@@ -1,3 +1,8 @@
+import OpenAI086.Native.LocalNormBridge
+import OpenAI086.Native.OuterConcreteWindow
+import OpenAI086.PaperProofs.PaperV98CompressionColumnEnergy
+import OpenAI086.Native.LocalMixed
+import OpenAI086.Native.OuterSmoothCutoffs
 import OpenAI086.Native.OuterPartition
 import OpenAI086.Native.OuterRescaledCancellation
 import OpenAI086.Native.OuterScaleLimit

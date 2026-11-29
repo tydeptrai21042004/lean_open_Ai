@@ -161,3 +161,119 @@ theorem v45_inherited_cut_refit {K : Type*} [Fintype K]
 
 end Cut
 end OpenAI086
+
+/-! V105: pointwise patching of the actual L² cut representative.
+The cut family and the normalized local projection bounds still need to
+be constructed from the stopping tree, rather than assumed. -/
+namespace OpenAI086
+open MeasureTheory Filter
+open scoped BigOperators
+
+section V105Cut
+variable {Ω H Q I : Type*} [MeasurableSpace Ω] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [Fintype Q] [Fintype I]
+
+/-- Finite L² sums have their pointwise sums as a.e. representatives. -/
+theorem v105_lp_sum_ae (μ : Measure Ω) (P : Q → Lp H 2 μ) :
+    (fun x => (∑ q, P q) x) =ᵐ[μ] fun x => ∑ q, P q x := by
+  classical
+  have h (s : Finset Q) :
+      (fun x => (∑ q ∈ s, P q) x) =ᵐ[μ] fun x => ∑ q ∈ s, P q x := by
+    induction s using Finset.induction_on with
+    | empty =>
+      simp only [Finset.sum_empty]
+      exact Lp.coeFn_zero
+    | @insert q s hq ih =>
+      simp only [Finset.sum_insert hq]
+      filter_upwards [Lp.coeFn_add (P q) (∑ r ∈ s, P r), ih] with x hx hy
+      rw [hx,hy]
+  exact h Finset.univ
+
+/-- All local refits vanish off their own cut atom simultaneously.
+Consequently the representative agrees with the local refit on the
+unique containing atom and vanishes off the union. -/
+theorem v105_cut_patch (μ : Measure Ω) (A : Q → Set Ω)
+    (φ : Q → I → Ω → H) (hφ : ∀ q i, MemLp (φ q i) 2 μ)
+    (hd : ∀ q r, q ≠ r → Disjoint (A q) (A r))
+    (hs : ∀ q i x, x ∉ A q → φ q i x = 0) (z : Lp H 2 μ) :
+    ∀ᵐ x ∂μ,
+      (∀ q, x ∈ A q → v45CutRepresentative μ φ hφ z x =
+        v44Projection (v45CutColumns μ φ hφ q) z x) ∧
+      ((∀ q, x ∉ A q) → v45CutRepresentative μ φ hφ z x = 0) := by
+  classical
+  let P : Q → Lp H 2 μ := fun q => v44Projection (v45CutColumns μ φ hφ q) z
+  have hvan : ∀ᵐ x ∂μ, ∀ q, x ∉ A q → P q x = 0 := by
+    rw [ae_all_iff]
+    intro q
+    exact v45_cut_refit_support μ A φ hφ hs z q
+  filter_upwards [v105_lp_sum_ae μ P,hvan] with x hx hv
+  change (∀ q, x ∈ A q → (∑ r, P r) x = P q x) ∧
+    ((∀ q, x ∉ A q) → (∑ r, P r) x = 0)
+  rw [hx]
+  constructor
+  · intro q hq
+    apply Finset.sum_eq_single q
+    · intro r _ hr
+      apply hv r
+      exact fun h => Set.disjoint_left.mp (hd r q hr) h hq
+    · simp
+  · intro h
+    exact Finset.sum_eq_zero (fun q _ => hv q (h q))
+
+/-- Transfer any uniform essential bound of the individual actual refits
+on their cut atoms to the actual representative, without a cut-count loss. -/
+theorem v105_cut_rep_ess_bound (μ : Measure Ω) (A : Q → Set Ω)
+    (φ : Q → I → Ω → H) (hφ : ∀ q i, MemLp (φ q i) 2 μ)
+    (hd : ∀ q r, q ≠ r → Disjoint (A q) (A r))
+    (hs : ∀ q i x, x ∉ A q → φ q i x = 0) (z : Lp H 2 μ)
+    (B : ℝ) (hB : 0 ≤ B)
+    (hlocal : ∀ q, ∀ᵐ x ∂μ, x ∈ A q →
+      ‖v44Projection (v45CutColumns μ φ hφ q) z x‖ ≤ B) :
+    ∀ᵐ x ∂μ, ‖v45CutRepresentative μ φ hφ z x‖ ≤ B := by
+  classical
+  have hl : ∀ᵐ x ∂μ, ∀ q, x ∈ A q →
+      ‖v44Projection (v45CutColumns μ φ hφ q) z x‖ ≤ B := by
+    rw [ae_all_iff]
+    exact hlocal
+  filter_upwards [v105_cut_patch μ A φ hφ hd hs z,hl] with x hx hb
+  by_cases he : ∃ q, x ∈ A q
+  · obtain ⟨q,hq⟩ := he
+    rw [hx.1 q hq]
+    exact hb q hq
+  · rw [hx.2 (fun q hq => he ⟨q,hq⟩),norm_zero]
+    exact hB
+
+/-- The actual moment representative is supported in its size-segment
+root, whenever the disjoint cut atoms lie inside that root. -/
+theorem v105_cut_rep_support (μ : Measure Ω) (A : Q → Set Ω) (R : Set Ω)
+    (φ : Q → I → Ω → H) (hφ : ∀ q i, MemLp (φ q i) 2 μ)
+    (hd : ∀ q r, q ≠ r → Disjoint (A q) (A r))
+    (hs : ∀ q i x, x ∉ A q → φ q i x = 0) (z : Lp H 2 μ)
+    (hsub : ∀ q, A q ⊆ R) :
+    ∀ᵐ x ∂μ, x ∉ R → v45CutRepresentative μ φ hφ z x = 0 := by
+  filter_upwards [v105_cut_patch μ A φ hφ hd hs z] with x hx hR
+  exact hx.2 (fun q hq => hR (hsub q hq))
+
+/-- The bound 4D^5 a_K follows once each actual local refit satisfies
+Lemma 3.2 on the cut and each cut average is at most 4a_K. -/
+theorem v105_cut_rep_paper_bound (μ : Measure Ω) (A : Q → Set Ω)
+    (φ : Q → I → Ω → H) (hφ : ∀ q i, MemLp (φ q i) 2 μ)
+    (hd : ∀ q r, q ≠ r → Disjoint (A q) (A r))
+    (hs : ∀ q i x, x ∉ A q → φ q i x = 0) (z : Lp H 2 μ)
+    (D a : ℝ) (hD : 0 ≤ D) (ha : 0 ≤ a) (avg : Q → ℝ)
+    (havg : ∀ q, avg q ≤ 4*a)
+    (hlocal : ∀ q, ∀ᵐ x ∂μ, x ∈ A q →
+      ‖v44Projection (v45CutColumns μ φ hφ q) z x‖ ≤ D^5*avg q) :
+    ∀ᵐ x ∂μ, ‖v45CutRepresentative μ φ hφ z x‖ ≤ 4*D^5*a := by
+  apply v105_cut_rep_ess_bound μ A φ hφ hd hs z _ (by positivity)
+  intro q
+  filter_upwards [hlocal q] with x hx hmem
+  calc
+    _ ≤ D^5*avg q := hx hmem
+    _ ≤ D^5*(4*a) := mul_le_mul_of_nonneg_left (havg q) (pow_nonneg hD _)
+    _ = _ := by ring
+
+end V105Cut
+end OpenAI086
+#print axioms OpenAI086.v105_cut_patch
+#print axioms OpenAI086.v105_cut_rep_paper_bound

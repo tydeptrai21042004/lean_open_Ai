@@ -35,7 +35,7 @@ def v41Partial (a b : ℕ) (w : ℝ → ℝ → ℂ) (x t : ℝ) : ℂ :=
 /-- All three admissibility conditions; smoothness is explicitly retained. -/
 def V41Admissible (L : V41Lattice) (I : V41Cell) (c0 C0 : ℝ)
     (w : ℝ → ℝ → ℂ) : Prop :=
-  ContDiff ℝ ⊤ (fun z : ℝ × ℝ => w z.1 z.2) ∧
+  (∀ n : ℕ, ContDiff ℝ n (fun z : ℝ × ℝ => w z.1 z.2)) ∧
   (∀ x t, w x t ≠ 0 → ∀ j : Fin 4,
     v41Left L I + c0 * L.scale I.1 ≤ progressionCoordinate x t j ∧
     progressionCoordinate x t j ≤ v41Left L I + L.scale I.1 - c0 * L.scale I.1) ∧
