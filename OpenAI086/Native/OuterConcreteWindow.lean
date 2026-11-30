@@ -2,6 +2,7 @@ import OpenAI086.Native.OuterSmoothCutoffs
 import OpenAI086.Native.LocalQ
 import OpenAI086.PaperProofs.PaperMixedNormPower
 import OpenAI086.Native.OuterNormalization
+import OpenAI086.Native.OuterAbsorption
 
 /-! V98: the concrete cutoffs satisfy support, scaled cancellation and
 cell assignment with a fixed D=128. Compact support also gives a uniform
@@ -1610,5 +1611,801 @@ theorem v107_signed_cubic_bound (F : Finset (ℤ × ℤ)) (N : ℕ) (d : ℤ)
       (ENNReal.mul_ne_top hA hc) (hr 1)) (hr 2)) (hr 3))))
   exact (v106_signed_uniform_bound F N d q hq C hC f hf R hR hzero ht hdepth).trans
     (mul_le_mul_left' (mul_le_mul_left' hb C) 387)
+
+end OpenAI086.Native
+
+/-! V108: finite continuous reconstruction for the actual progression
+integrand (paper Lemma 2.4, pp. 5–6). Bounded measurable test data are
+used here; this includes compact bounded slot zero and Schwartz slots
+1–3. These are source candidates, not kernel-verified declarations. -/
+namespace OpenAI086.Native
+open MeasureTheory Set Filter intervalIntegral
+open scoped BigOperators
+
+/-- A bounded measurable function supported on a compact set is integrable.
+This explicit lemma prevents using totalized Bochner integrals as Fubini
+certificates. -/
+theorem v108_integrable_compact_bound {X : Type*} [TopologicalSpace X]
+    [MeasurableSpace X] [BorelSpace X] [T2Space X]
+    (μ : Measure X) [IsFiniteMeasureOnCompacts μ]
+    (K : Set X) (hK : IsCompact K) (G : X → ℂ) (hm : Measurable G)
+    (B : ℝ) (hb : ∀ z ∈ K, ‖G z‖ ≤ B)
+    (hz : ∀ z ∉ K, G z = 0) : Integrable G μ := by
+  have hi : IntegrableOn G K μ := by
+    apply IntegrableOn.of_bound hK.measure_lt_top hm.aestronglyMeasurable B
+    filter_upwards [ae_restrict_mem hK.measurableSet] with z h
+    exact hb z h
+  exact hi.integrable_of_forall_notMem_eq_zero hz
+
+/-- The four-input product in the exact progression coordinates. -/
+def v108Progression (f : Fin 4 → ℝ → ℂ) (z : ℝ × ℝ) : ℂ :=
+  ∏ j : Fin 4, f j (progressionCoordinate z.1 z.2 j)
+
+theorem v108_progression_measurable (f : Fin 4 → ℝ → ℂ)
+    (hf : ∀ j, Measurable (f j)) : Measurable (v108Progression f) := by
+  unfold v108Progression
+  apply Finset.measurable_prod _
+  intro j _
+  apply (hf j).comp
+  unfold progressionCoordinate
+  fun_prop
+
+theorem v108_progression_bound (f : Fin 4 → ℝ → ℂ) (B : ℝ) (hB : 0 ≤ B)
+    (hb : ∀ j x, ‖f j x‖ ≤ B) (z : ℝ × ℝ) : ‖v108Progression f z‖ ≤ B^4 := by
+  rw [v108Progression, norm_prod]
+  calc
+    _ ≤ ∏ _j : Fin 4, B := Finset.prod_le_prod (fun _ _ => norm_nonneg _) (fun j _ => hb j _)
+    _ = _ := by simp
+
+theorem v108_progression_zero (f : Fin 4 → ℝ → ℂ) (z : ℝ × ℝ)
+    (h : f 0 z.1 = 0) : v108Progression f z = 0 := by
+  simp [v108Progression, Fin.prod_univ_succ, progressionCoordinate, h]
+
+/-- Local kernel support in the t variable, independent of translate. -/
+theorem v108_kernel_time_zero (a : ℝ) (ha : 0 < a) (m : ℤ) (x t : ℝ)
+    (ht : 3*a < |t|) : outerRescaledKernel v98OmegaJet v97PhiJet 128 a m x t = 0 := by
+  have h : 3 ≤ |t/a| := by
+    rw [abs_div, abs_of_pos ha]
+    exact (le_div_iff₀ ha).2 (le_of_lt ht)
+  have hz (k : ℕ) : v97PhiJet k (t/a) = 0 := v97_phi_jet_support k _ h
+  simp [outerRescaledKernel, outerKernel, hz]
+
+/-- The local Fubini premise of V104 is now supplied by compact support
+and bounded measurable data, not by an extra integrability assumption. -/
+theorem v108_local_integrable (a : ℝ) (ha : 0 < a) (m : ℤ)
+    (f : Fin 4 → ℝ → ℂ) (hf : ∀ j, Measurable (f j))
+    (B R : ℝ) (hB : 0 ≤ B) (hb : ∀ j x, ‖f j x‖ ≤ B)
+    (hzero : ∀ x, R < |x| → f 0 x = 0) :
+    Integrable (localIntegrand (outerRescaledKernel v98OmegaJet v97PhiJet 128 a m) f)
+      (volume : Measure (ℝ × ℝ)) := by
+  let K := Icc (-R) R ×ˢ Icc (-(3*a)) (3*a)
+  let w := outerRescaledKernel v98OmegaJet v97PhiJet 128 a m
+  have hw : Continuous (fun z : ℝ × ℝ => w z.1 z.2) :=
+    (v106_concrete_joint_smooth a m 0).continuous
+  have hm : Measurable (localIntegrand w f) := hw.measurable.mul (v108_progression_measurable f hf)
+  refine v108_integrable_compact_bound volume K (isCompact_Icc.prod isCompact_Icc)
+    _ hm (3072*(v106KernelJetBudget 4)^2*B^4) ?_ ?_
+  · intro z _
+    have hk : ‖w z.1 z.2‖ ≤ 3072*(v106KernelJetBudget 4)^2 := by
+      simpa [w, v41Partial] using v106_concrete_partial_explicit a ha m 0 0 z.1 z.2
+    change ‖w z.1 z.2 * v108Progression f z‖ ≤ _
+    rw [norm_mul]
+    exact mul_le_mul hk (v108_progression_bound f B hB hb z) (norm_nonneg _) (by positivity)
+  · intro z hz
+    by_cases hx : |z.1| ≤ R
+    · have ht : 3*a < |z.2| := by
+        by_contra! ht
+        exact hz ⟨abs_le.mp hx,abs_le.mp ht⟩
+      simp [localIntegrand,w,v108_kernel_time_zero a ha m z.1 z.2 ht]
+    · change w z.1 z.2 * v108Progression f z = 0
+      rw [v108_progression_zero f z (hzero _ (lt_of_not_ge hx)),mul_zero]
+
+/-- The existing exact fixed-scale identity with its integrability
+obligation discharged for the paper's test class. -/
+theorem v108_fixed_scale_integral (a : ℝ) (ha : 0 < a) (M : ℕ)
+    (f : Fin 4 → ℝ → ℂ) (hf : ∀ j, Measurable (f j))
+    (B R : ℝ) (hB : 0 ≤ B) (hb : ∀ j x, ‖f j x‖ ≤ B)
+    (hzero : ∀ x, R < |x| → f 0 x = 0)
+    (hwindow : ∀ x, |x| ≤ R → ∀ t : ℝ,
+      (∑ i ∈ Finset.range (2*M+1), outerKernel v98OmegaJet v97PhiJet
+        (x/a + (M:ℝ) - (i:ℝ)) (t/a)) = v97PhiJet 4 (t/a)) :
+    (∑ i ∈ Finset.range (2*M+1), ((128*a:ℝ):ℂ) * fourLinearLocalForm (128*a)
+      (outerRescaledKernel v98OmegaJet v97PhiJet 128 a ((i:ℤ)-(M:ℤ))) f) =
+      (a:ℂ)⁻¹ * ∫ z : ℝ × ℝ, (v97PhiJet 4 (z.2/a):ℂ) * v108Progression f z := by
+  exact v104_fixed_scale_integral a ha M f R hzero hwindow
+    (fun i _ => v108_local_integrable a ha _ f hf B R hB hb hzero)
+
+/-- The actual b-slice, extended by zero off the scale interval.
+The b^(-2) factor is exactly db/b times the physical a^(-1). -/
+def v108ScaleDensity (s : ℝ) (f : Fin 4 → ℝ → ℂ)
+    (p : ℝ × (ℝ × ℝ)) : ℂ :=
+  (Icc (1:ℝ) 2).indicator (fun b =>
+    (v105ScaleSlice (v97PhiJet 4) s p.2.2 b : ℂ) * v108Progression f p.2) p.1
+
+/-- Compact support and an explicit uniform bound on the joint (b,x,t)
+integrand. In particular the scale integral can be interchanged with
+both spatial variables without an assumed Fubini certificate. -/
+theorem v108_joint_scale_integrable (s : ℝ) (hs : 0 < s)
+    (f : Fin 4 → ℝ → ℂ) (hf : ∀ j, Measurable (f j))
+    (B R : ℝ) (hB : 0 ≤ B) (hb : ∀ j x, ‖f j x‖ ≤ B)
+    (hzero : ∀ x, R < |x| → f 0 x = 0) :
+    Integrable (v108ScaleDensity s f) (volume : Measure (ℝ × (ℝ × ℝ))) := by
+  let K := Icc (1:ℝ) 2 ×ˢ (Icc (-R) R ×ˢ Icc (-(6*s)) (6*s))
+  have hφ : Continuous (v97PhiJet 4) :=
+    ContDiff.continuous_iteratedDeriv 4 (v97_phi_smooth 4) (by rfl)
+  have hslice : Measurable (fun p : ℝ × (ℝ × ℝ) =>
+      (v105ScaleSlice (v97PhiJet 4) s p.2.2 p.1 : ℂ) * v108Progression f p.2) := by
+    apply Measurable.mul _ ((v108_progression_measurable f hf).comp measurable_snd)
+    unfold v105ScaleSlice
+    fun_prop
+  have he : v108ScaleDensity s f = (Prod.fst ⁻¹' Icc (1:ℝ) 2).indicator
+      (fun p : ℝ × (ℝ × ℝ) =>
+        (v105ScaleSlice (v97PhiJet 4) s p.2.2 p.1 : ℂ) * v108Progression f p.2) := by
+    funext p
+    by_cases hp : p.1 ∈ Icc (1:ℝ) 2 <;> simp [v108ScaleDensity,hp]
+  have hm : Measurable (v108ScaleDensity s f) := by
+    rw [he]
+    exact hslice.indicator (measurable_fst measurableSet_Icc)
+  refine v108_integrable_compact_bound volume K (isCompact_Icc.prod (isCompact_Icc.prod isCompact_Icc))
+    _ hm ((v106PhiBudget 4 / s)*B^4) ?_ ?_
+  · intro p hp
+    have hbp : 0 < p.1 := lt_of_lt_of_le (by norm_num) hp.1.1
+    have hsq : 1 ≤ p.1^2 := by nlinarith [hp.1.1, sq_nonneg (p.1-1)]
+    have hd : s ≤ p.1^2*s := by
+      simpa using mul_le_mul_of_nonneg_right hsq hs.le
+    have hpos : 0 < p.1^2*s := hs.trans_le hd
+    have hphi : |v97PhiJet 4 (p.2.2/(p.1*s))| ≤ v106PhiBudget 4 := v106_phi_horizon 4 4 le_rfl _
+    have hbudget : 0 ≤ v106PhiBudget 4 := (abs_nonneg _).trans hphi
+    have hsl : |v105ScaleSlice (v97PhiJet 4) s p.2.2 p.1| ≤ v106PhiBudget 4 / s := by
+      unfold v105ScaleSlice
+      rw [abs_div,abs_of_pos hpos]
+      exact (div_le_div_of_nonneg_right hphi hpos.le).trans (div_le_div_of_nonneg_left hbudget hs hd)
+    rw [v108ScaleDensity,indicator_of_mem hp.1,norm_mul,Complex.norm_real,Real.norm_eq_abs]
+    exact mul_le_mul hsl (v108_progression_bound f B hB hb _) (norm_nonneg _) (div_nonneg hbudget hs.le)
+  · intro p hp
+    by_cases hscale : p.1 ∈ Icc (1:ℝ) 2
+    · rw [v108ScaleDensity,indicator_of_mem hscale]
+      by_cases hx : |p.2.1| ≤ R
+      · have ht : 6*s < |p.2.2| := by
+          by_contra! ht
+          exact hp ⟨hscale,abs_le.mp hx,abs_le.mp ht⟩
+        have hpos : 0 < p.1*s := mul_pos (by linarith [hscale.1]) hs
+        have hbig : 3 ≤ |p.2.2/(p.1*s)| := by
+          rw [abs_div,abs_of_pos hpos]
+          apply (le_div_iff₀ hpos).2
+          have hh := mul_le_mul_of_nonneg_right hscale.2 hs.le
+          linarith
+        simp [v105ScaleSlice,v97_phi_jet_support 4 _ hbig]
+      · rw [v108_progression_zero f p.2 (hzero _ (lt_of_not_ge hx)),mul_zero]
+    · simp [v108ScaleDensity,hscale]
+
+/-- Exact swap of the scale parameter and the two-dimensional Lebesgue
+integral. All integrability hypotheses are constructed above. -/
+theorem v108_scale_fubini (s : ℝ) (hs : 0 < s)
+    (f : Fin 4 → ℝ → ℂ) (hf : ∀ j, Measurable (f j))
+    (B R : ℝ) (hB : 0 ≤ B) (hb : ∀ j x, ‖f j x‖ ≤ B)
+    (hzero : ∀ x, R < |x| → f 0 x = 0) :
+    (∫ b in Icc (1:ℝ) 2, ∫ z : ℝ × ℝ,
+      (v105ScaleSlice (v97PhiJet 4) s z.2 b : ℂ) * v108Progression f z) =
+    ∫ z : ℝ × ℝ, ∫ b in Icc (1:ℝ) 2,
+      (v105ScaleSlice (v97PhiJet 4) s z.2 b : ℂ) * v108Progression f z := by
+  have hi := v108_joint_scale_integrable s hs f hf B R hB hb hzero
+  rw [Measure.volume_eq_prod] at hi
+  have h := integral_integral_swap (f := fun b z => v108ScaleDensity s f (b,z)) hi
+  have hl (b : ℝ) : (∫ z : ℝ × ℝ, v108ScaleDensity s f (b,z)) =
+      (Icc (1:ℝ) 2).indicator (fun b => ∫ z : ℝ × ℝ,
+        (v105ScaleSlice (v97PhiJet 4) s z.2 b : ℂ) * v108Progression f z) b := by
+    by_cases hb' : b ∈ Icc (1:ℝ) 2 <;> simp [v108ScaleDensity,hb']
+  simp_rw [hl,integral_indicator measurableSet_Icc] at h
+  simpa only [v108ScaleDensity,integral_indicator measurableSet_Icc] using h
+
+/-- Exact algebraic conversion of db/b times a^(-1) to the density
+used in the scalar telescoping identity of V105. -/
+theorem v108_scale_weight_identity (b t : ℝ) (n : ℤ)
+    (hb : 0 < b) :
+    (b:ℂ)⁻¹ * (v104Scale b n:ℂ)⁻¹ *
+      (v97PhiJet 4 (t/v104Scale b n):ℂ) =
+      (v105ScaleSlice (v97PhiJet 4) ((2:ℝ)^(-n:ℤ)) t b : ℂ) := by
+  rw [v104_scale_eq]
+  unfold v105ScaleSlice
+  push_cast
+  have hc : (b:ℂ) ≠ 0 := by exact_mod_cast hb.ne'
+  have hd : (((2:ℝ)^(-n:ℤ):ℝ):ℂ) ≠ 0 := by
+    exact_mod_cast (show (2:ℝ)^(-n:ℤ) ≠ 0 by positivity)
+  field_simp [hc,hd] <;> ring
+
+end OpenAI086.Native
+
+namespace OpenAI086.Native
+open MeasureTheory Set Filter intervalIntegral
+open scoped BigOperators
+
+/-- Oddness of the fourth derivative gives the exact removable value at
+zero in the scalar scale identity. -/
+theorem v108_phi_fourth_zero : v97PhiJet 4 0 = 0 := by
+  have he : (fun t => v97Phi (-t)) = fun t => -v97Phi t := funext v97_phi_odd
+  have h := iteratedDeriv_comp_neg 4 v97Phi (0:ℝ)
+  rw [he] at h
+  have hn : iteratedDeriv 4 (fun t => -v97Phi t) 0 = -iteratedDeriv 4 v97Phi 0 := by simp
+  rw [hn] at h
+  norm_num [smul_eq_mul] at h
+  change v97PhiJet 4 0 = 0
+  linarith
+
+/-- Scalar integration in b at every t, including the totalized value
+at t=0. This is the signed scale multiplier, with its paper orientation. -/
+theorem v108_scalar_window (t : ℝ) (d : ℤ) (N : ℕ) :
+    (∑ k ∈ Finset.range N, ∫ b in Icc (1:ℝ) 2,
+      v105ScaleSlice (v97PhiJet 4) ((2:ℝ)^(-(d+(k:ℤ)):ℤ)) t b) =
+      (v97PhiJet 3 (t/(2*(2:ℝ)^(-(d+(N:ℤ)):ℤ)))-v97PhiJet 3 (t/(2*(2:ℝ)^(-d:ℤ))))/t := by
+  by_cases ht : t = 0
+  · simp [ht,v105ScaleSlice,v108_phi_fourth_zero]
+  · simp_rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le (by norm_num : (1:ℝ) ≤ 2)]
+    exact v105_concrete_dyadic_telescope t ht d N
+
+/-- One complete physical-depth contribution, integrated in b after
+summing all spatial translates in the common finite window. -/
+def v108DepthIntegral (n : ℤ) (M : ℕ) (f : Fin 4 → ℝ → ℂ) : ℂ :=
+  ∫ b in Icc (1:ℝ) 2, (b:ℂ)⁻¹ *
+    ∑ i ∈ Finset.range (2*M+1), (outerDyadicScale (128*b) n:ℂ) *
+      fourLinearLocalForm (outerDyadicScale (128*b) n)
+        (outerRescaledKernel v98OmegaJet v97PhiJet 128 (v104Scale b n) ((i:ℤ)-(M:ℤ))) f
+
+/-- Identification of the signed, weighted depth contribution with the
+integral of the actual scalar scale density. M is chosen uniformly over
+b by the already established finite spatial window lemma. -/
+theorem v108_depth_integral_identity (n : ℤ) (M : ℕ)
+    (f : Fin 4 → ℝ → ℂ) (hf : ∀ j, Measurable (f j))
+    (B R : ℝ) (hB : 0 ≤ B) (hb : ∀ j x, ‖f j x‖ ≤ B)
+    (hzero : ∀ x, R < |x| → f 0 x = 0)
+    (hwindow : ∀ b ∈ Icc (1:ℝ) 2, ∀ x, |x| ≤ R → ∀ t : ℝ,
+      (∑ i ∈ Finset.range (2*M+1), outerKernel v98OmegaJet v97PhiJet
+        (x/v104Scale b n + (M:ℝ) - (i:ℝ)) (t/v104Scale b n)) =
+        v97PhiJet 4 (t/v104Scale b n)) :
+    v108DepthIntegral n M f = ∫ z : ℝ × ℝ, ∫ b in Icc (1:ℝ) 2,
+      (v105ScaleSlice (v97PhiJet 4) ((2:ℝ)^(-n:ℤ)) z.2 b:ℂ) * v108Progression f z := by
+  unfold v108DepthIntegral
+  rw [← v108_scale_fubini _ (by positivity) f hf B R hB hb hzero]
+  apply integral_congr_ae
+  filter_upwards [ae_restrict_mem measurableSet_Icc] with b hbi
+  have hbp : 0 < b := by linarith [hbi.1]
+  have ha : 0 < v104Scale b n := by rw [v104_scale_eq]; positivity
+  have hr : outerDyadicScale (128*b) n = 128*v104Scale b n := by
+    unfold v104Scale
+    ring
+  conv_lhs => rw [hr, v108_fixed_scale_integral _ ha M f hf B R hB hb hzero (hwindow b hbi)]
+  rw [← mul_assoc, ← integral_const_mul]
+  apply integral_congr_ae
+  filter_upwards [] with z
+  rw [← mul_assoc,v108_scale_weight_identity b z.2 n hbp]
+
+/-- A finite collection of genuine dyadic depth contributions, with a
+possibly different spatial window at each depth. No Fubini assumption
+is passed through the theorem interface. -/
+theorem v108_consecutive_reconstruction (d : ℤ) (N : ℕ)
+    (M : ℕ → ℕ) (f : Fin 4 → ℝ → ℂ) (hf : ∀ j, Measurable (f j))
+    (B R : ℝ) (hB : 0 ≤ B) (hb : ∀ j x, ‖f j x‖ ≤ B)
+    (hzero : ∀ x, R < |x| → f 0 x = 0)
+    (hwindow : ∀ k ∈ Finset.range N, ∀ b ∈ Icc (1:ℝ) 2, ∀ x, |x| ≤ R → ∀ t : ℝ,
+      (∑ i ∈ Finset.range (2*M k+1), outerKernel v98OmegaJet v97PhiJet
+        (x/v104Scale b (d+(k:ℤ)) + (M k:ℝ) - (i:ℝ))
+        (t/v104Scale b (d+(k:ℤ)))) = v97PhiJet 4 (t/v104Scale b (d+(k:ℤ)))) :
+    (∑ k ∈ Finset.range N, v108DepthIntegral (d+(k:ℤ)) (M k) f) =
+      ∫ z : ℝ × ℝ,
+        (((v97PhiJet 3 (z.2/(2*(2:ℝ)^(-(d+(N:ℤ)):ℤ))) -
+           v97PhiJet 3 (z.2/(2*(2:ℝ)^(-d:ℤ)))) / z.2 : ℝ):ℂ) * v108Progression f z := by
+  let G (k : ℕ) (z : ℝ × ℝ) := ∫ b in Icc (1:ℝ) 2,
+    (v105ScaleSlice (v97PhiJet 4) ((2:ℝ)^(-(d+(k:ℤ)):ℤ)) z.2 b:ℂ) * v108Progression f z
+  have hG (k : ℕ) : Integrable (G k) (volume : Measure (ℝ × ℝ)) := by
+    have h := v108_joint_scale_integrable ((2:ℝ)^(-(d+(k:ℤ)):ℤ)) (by positivity)
+      f hf B R hB hb hzero
+    rw [Measure.volume_eq_prod] at h
+    have hi := h.integral_prod_right
+    simpa only [G,v108ScaleDensity,integral_indicator measurableSet_Icc] using hi
+  calc
+    _ = ∑ k ∈ Finset.range N, ∫ z, G k z := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      exact v108_depth_integral_identity (d+(k:ℤ)) (M k) f hf B R hB hb hzero (hwindow k hk)
+    _ = ∫ z, ∑ k ∈ Finset.range N, G k z := by
+      rw [integral_finset_sum _ (fun k _ => hG k)]
+    _ = _ := by
+      apply integral_congr_ae
+      filter_upwards [] with z
+      simp only [G, integral_mul_const, ← Finset.sum_mul, integral_complex_ofReal, ← Complex.ofReal_sum]
+      rw [v108_scalar_window]
+
+/-- Construct the spatial windows rather than assume their existence.
+This is the finite, unpaired continuous reconstruction statement. -/
+theorem v108_exists_consecutive_reconstruction (d : ℤ) (N : ℕ)
+    (f : Fin 4 → ℝ → ℂ) (hf : ∀ j, Measurable (f j))
+    (B R : ℝ) (hB : 0 ≤ B) (hR : 0 ≤ R) (hb : ∀ j x, ‖f j x‖ ≤ B)
+    (hzero : ∀ x, R < |x| → f 0 x = 0) :
+    ∃ M : ℕ → ℕ,
+      (∑ k ∈ Finset.range N, v108DepthIntegral (d+(k:ℤ)) (M k) f) =
+      ∫ z : ℝ × ℝ,
+        (((v97PhiJet 3 (z.2/(2*(2:ℝ)^(-(d+(N:ℤ)):ℤ))) -
+           v97PhiJet 3 (z.2/(2*(2:ℝ)^(-d:ℤ)))) / z.2 : ℝ):ℂ) * v108Progression f z := by
+  classical
+  let M (k : ℕ) := Classical.choose (v104_uniform_spatial_window R hR (d+(k:ℤ)))
+  refine ⟨M,v108_consecutive_reconstruction d N M f hf B R hB hb hzero ?_⟩
+  intro k _
+  exact Classical.choose_spec (v104_uniform_spatial_window R hR (d+(k:ℤ)))
+
+end OpenAI086.Native
+
+/-! V108.1: bridge the actual reconstructed finite windows to the
+uniform C_N estimate, with a cofinal symmetric dyadic scale sequence.
+All declarations are source candidates pending pinned kernel verification. -/
+namespace OpenAI086.Native
+open MeasureTheory Set Filter Topology
+open scoped ENNReal BigOperators
+
+/-- Inject a physical-depth translate index into the original finite family. -/
+def v1081DepthEmbedding (d : ℤ) (k M : ℕ) : ℕ ↪ ℤ × ℤ where
+  toFun i := (d+(k:ℤ),(i:ℤ)-(M:ℤ))
+  inj' := by
+    intro i j h
+    have hh := congrArg Prod.snd h
+    simp at hh
+    exact_mod_cast hh
+
+def v1081DepthFamily (d : ℤ) (k M : ℕ) : Finset (ℤ × ℤ) :=
+  (Finset.range (2*M+1)).map (v1081DepthEmbedding d k M)
+
+def v1081WindowFamily (d : ℤ) (N : ℕ) (M : ℕ → ℕ) : Finset (ℤ × ℤ) :=
+  (Finset.range N).biUnion (fun k => v1081DepthFamily d k (M k))
+
+theorem v1081_depth_family_mem (d : ℤ) (k M : ℕ) (p : ℤ × ℤ)
+    (hp : p ∈ v1081DepthFamily d k M) : p.1 = d+(k:ℤ) := by
+  obtain ⟨i,_,hi⟩ := Finset.mem_map.mp hp
+  exact (congrArg Prod.fst hi).symm
+
+theorem v1081_family_depth (d : ℤ) (N : ℕ) (M : ℕ → ℕ) (p : ℤ × ℤ)
+    (hp : p ∈ v1081WindowFamily d N M) : d ≤ p.1 ∧ p.1 < d+(N:ℤ) := by
+  obtain ⟨k,hk,hp'⟩ := Finset.mem_biUnion.mp hp
+  rw [v1081_depth_family_mem d k (M k) p hp']
+  have hk' : k < N := Finset.mem_range.mp hk
+  constructor <;> omega
+
+/-- Exact regrouping; different depths have disjoint translate families. -/
+theorem v1081_signed_family (d : ℤ) (N : ℕ) (M : ℕ → ℕ)
+    (f : Fin 4 → ℝ → ℂ) (b : ℝ) :
+    v104SignedTranslateSum (v1081WindowFamily d N M) f b =
+      ∑ k ∈ Finset.range N, ∑ i ∈ Finset.range (2*M k+1),
+        (outerDyadicScale (128*b) (d+(k:ℤ)):ℂ) *
+        fourLinearLocalForm (outerDyadicScale (128*b) (d+(k:ℤ)))
+          (outerRescaledKernel v98OmegaJet v97PhiJet 128
+            (v104Scale b (d+(k:ℤ))) ((i:ℤ)-(M k:ℤ))) f := by
+  classical
+  have hdis : ((Finset.range N : Finset ℕ) : Set ℕ).PairwiseDisjoint
+      (fun k => v1081DepthFamily d k (M k)) := by
+    intro k hk l hl hkl
+    apply Finset.disjoint_left.mpr
+    intro p hp hpl
+    have h1 := v1081_depth_family_mem d k (M k) p hp
+    have h2 := v1081_depth_family_mem d l (M l) p hpl
+    exact hkl (by omega)
+  unfold v104SignedTranslateSum v1081WindowFamily
+  rw [Finset.sum_biUnion hdis]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [v1081DepthFamily,Finset.sum_map] <;> rfl
+
+/-- The exact integrand used by V108, before integrating in b. -/
+def v1081DepthSlice (n : ℤ) (M : ℕ) (f : Fin 4 → ℝ → ℂ) (b : ℝ) : ℂ :=
+  (b:ℂ)⁻¹ * ∑ i ∈ Finset.range (2*M+1), (outerDyadicScale (128*b) n:ℂ) *
+    fourLinearLocalForm (outerDyadicScale (128*b) n)
+      (outerRescaledKernel v98OmegaJet v97PhiJet 128 (v104Scale b n) ((i:ℤ)-(M:ℤ))) f
+
+/-- Pointwise version of V108's depth identity on the b interval. -/
+theorem v1081_depth_slice_eq (n : ℤ) (M : ℕ) (f : Fin 4 → ℝ → ℂ)
+    (hf : ∀ j, Measurable (f j)) (B R : ℝ) (hB : 0 ≤ B)
+    (hb : ∀ j x, ‖f j x‖ ≤ B) (hzero : ∀ x, R < |x| → f 0 x = 0)
+    (hw : ∀ b ∈ Icc (1:ℝ) 2, ∀ x, |x| ≤ R → ∀ t : ℝ,
+      (∑ i ∈ Finset.range (2*M+1), outerKernel v98OmegaJet v97PhiJet
+        (x/v104Scale b n + (M:ℝ) - (i:ℝ)) (t/v104Scale b n)) =
+        v97PhiJet 4 (t/v104Scale b n)) (b : ℝ) (hbi : b ∈ Icc (1:ℝ) 2) :
+    v1081DepthSlice n M f b = ∫ z : ℝ × ℝ,
+      (v105ScaleSlice (v97PhiJet 4) ((2:ℝ)^(-n:ℤ)) z.2 b:ℂ) * v108Progression f z := by
+  have hbp : 0 < b := by linarith [hbi.1]
+  have ha : 0 < v104Scale b n := by rw [v104_scale_eq]; positivity
+  have hr : outerDyadicScale (128*b) n = 128*v104Scale b n := by
+    unfold v104Scale
+    ring
+  unfold v1081DepthSlice
+  rw [hr, v108_fixed_scale_integral _ ha M f hf B R hB hb hzero (hw b hbi)]
+  rw [← mul_assoc, ← integral_const_mul]
+  apply integral_congr_ae
+  filter_upwards [] with z
+  rw [← mul_assoc,v108_scale_weight_identity b z.2 n hbp]
+
+/-- Integrability of each depth as a function of b, from the joint density. -/
+theorem v1081_depth_slice_integrable (n : ℤ) (M : ℕ) (f : Fin 4 → ℝ → ℂ)
+    (hf : ∀ j, Measurable (f j)) (B R : ℝ) (hB : 0 ≤ B)
+    (hb : ∀ j x, ‖f j x‖ ≤ B) (hzero : ∀ x, R < |x| → f 0 x = 0)
+    (hw : ∀ b ∈ Icc (1:ℝ) 2, ∀ x, |x| ≤ R → ∀ t : ℝ,
+      (∑ i ∈ Finset.range (2*M+1), outerKernel v98OmegaJet v97PhiJet
+        (x/v104Scale b n + (M:ℝ) - (i:ℝ)) (t/v104Scale b n)) =
+        v97PhiJet 4 (t/v104Scale b n)) :
+    IntegrableOn (v1081DepthSlice n M f) (Icc (1:ℝ) 2) := by
+  have h := v108_joint_scale_integrable ((2:ℝ)^(-n:ℤ)) (by positivity)
+    f hf B R hB hb hzero
+  rw [Measure.volume_eq_prod] at h
+  have hi := h.integral_prod_left
+  have he : (fun b => ∫ z : ℝ × ℝ, v108ScaleDensity ((2:ℝ)^(-n:ℤ)) f (b,z)) =
+      (Icc (1:ℝ) 2).indicator (v1081DepthSlice n M f) := by
+    funext b
+    by_cases hbi : b ∈ Icc (1:ℝ) 2
+    · simp only [v108ScaleDensity,Set.indicator_of_mem hbi]
+      exact (v1081_depth_slice_eq n M f hf B R hB hb hzero hw b hbi).symm
+    · simp [v108ScaleDensity,hbi]
+  rw [he] at hi
+  exact (integrable_indicator_iff measurableSet_Icc).mp hi
+
+/-- Unpaired scale window with the exact signed endpoint convention. -/
+def v1081RawKernel (A B t : ℝ) : ℂ :=
+  (((v97PhiJet 3 (t/A) - v97PhiJet 3 (t/B))/t : ℝ):ℂ)
+
+def v1081RawWindow (A B : ℝ) (f : Fin 4 → ℝ → ℂ) : ℂ :=
+  ∫ z : ℝ × ℝ, v1081RawKernel A B z.2 * v108Progression f z
+
+/-- Choose the actual spatial windows and use ONE uniform C_N estimate,
+not a sum of N individual estimates. -/
+theorem v1081_reconstructed_uniform (d : ℤ) (N : ℕ)
+    (q : ℝ) (hq : 2 ≤ q) (C : ℝ≥0∞)
+    (hC : ∀ n, v41CN (1/6) v106RegularConstant q n ≤ C)
+    (f : Fin 4 → ℝ → ℂ) (hf : ∀ j, Measurable (f j))
+    (hlp : ∀ j, MemLp (f j) (ENNReal.ofReal q) volume)
+    (B R : ℝ) (hB : 0 ≤ B) (hR : 0 ≤ R) (hb : ∀ j x, ‖f j x‖ ≤ B)
+    (hzero : ∀ x, R < |x| → f 0 x = 0) (ht : v41MaximalIntegral q f ≠ ⊤) :
+    ENNReal.ofReal ‖v1081RawWindow (2*(2:ℝ)^(-(d+(N:ℤ)):ℤ))
+      (2*(2:ℝ)^(-d:ℤ)) f‖ ≤ 387 * (C * v41MaximalIntegral q f) := by
+  classical
+  let M (k : ℕ) := Classical.choose (v104_uniform_spatial_window R hR (d+(k:ℤ)))
+  have hw (k : ℕ) := Classical.choose_spec (v104_uniform_spatial_window R hR (d+(k:ℤ)))
+  have hi (k : ℕ) : IntegrableOn (v1081DepthSlice (d+(k:ℤ)) (M k) f) (Icc (1:ℝ) 2) :=
+    v1081_depth_slice_integrable _ _ f hf B R hB hb hzero (hw k)
+  have he := v108_consecutive_reconstruction d N M f hf B R hB hb hzero (fun k _ => hw k)
+  have hs : (∫ b in Icc (1:ℝ) 2, (b:ℂ)⁻¹ *
+      v104SignedTranslateSum (v1081WindowFamily d N M) f b) =
+      ∑ k ∈ Finset.range N, v108DepthIntegral (d+(k:ℤ)) (M k) f := by
+    have heq (b : ℝ) : (b:ℂ)⁻¹ * v104SignedTranslateSum (v1081WindowFamily d N M) f b =
+        ∑ k ∈ Finset.range N, v1081DepthSlice (d+(k:ℤ)) (M k) f b := by
+      rw [v1081_signed_family,Finset.mul_sum] <;> rfl
+    simp_rw [heq]
+    rw [integral_finset_sum _ (fun k _ => hi k)] <;> rfl
+  have hr : (∫ b in Icc (1:ℝ) 2, (b:ℂ)⁻¹ *
+      v104SignedTranslateSum (v1081WindowFamily d N M) f b) =
+      v1081RawWindow (2*(2:ℝ)^(-(d+(N:ℤ)):ℤ)) (2*(2:ℝ)^(-d:ℤ)) f :=
+    hs.trans he
+  rw [← hr]
+  exact v106_signed_uniform_bound _ N d q hq C hC f hlp R hR hzero ht
+    (v1081_family_depth d N M)
+
+/-- Raw integrability obtained from the integrated scale slices themselves. -/
+theorem v1081_raw_integrable (d : ℤ) (N : ℕ) (f : Fin 4 → ℝ → ℂ)
+    (hf : ∀ j, Measurable (f j)) (B R : ℝ) (hB : 0 ≤ B)
+    (hb : ∀ j x, ‖f j x‖ ≤ B) (hzero : ∀ x, R < |x| → f 0 x = 0) :
+    Integrable (fun z : ℝ × ℝ => v1081RawKernel
+      (2*(2:ℝ)^(-(d+(N:ℤ)):ℤ)) (2*(2:ℝ)^(-d:ℤ)) z.2 * v108Progression f z) := by
+  let G (k : ℕ) (z : ℝ × ℝ) := ∫ b in Icc (1:ℝ) 2,
+    (v105ScaleSlice (v97PhiJet 4) ((2:ℝ)^(-(d+(k:ℤ)):ℤ)) z.2 b:ℂ) * v108Progression f z
+  have hG (k : ℕ) : Integrable (G k) (volume : Measure (ℝ × ℝ)) := by
+    have h := v108_joint_scale_integrable ((2:ℝ)^(-(d+(k:ℤ)):ℤ)) (by positivity)
+      f hf B R hB hb hzero
+    rw [Measure.volume_eq_prod] at h
+    have hi := h.integral_prod_right
+    simpa only [G,v108ScaleDensity,integral_indicator measurableSet_Icc] using hi
+  have hi : Integrable (fun z => ∑ k ∈ Finset.range N, G k z) :=
+    integrable_finset_sum _ (fun k _ => hG k)
+  apply hi.congr
+  filter_upwards [] with z
+  simp only [G,integral_mul_const,← Finset.sum_mul,integral_complex_ofReal,← Complex.ofReal_sum]
+  rw [v108_scalar_window] <;> rfl
+
+end OpenAI086.Native
+
+namespace OpenAI086.Native
+open MeasureTheory Set Filter Topology
+open scoped ENNReal BigOperators
+
+/-- Compact bounded test in slot zero and the original Schwartz inputs. -/
+def v1081TestInputs (f : ℝ → ℂ) (a b c : V25S) : Fin 4 → ℝ → ℂ :=
+  ![f,(fun x => a x),(fun x => b x),(fun x => c x)]
+
+theorem v1081_test_measurable (f : ℝ → ℂ) (hf : Measurable f) (a b c : V25S) :
+    ∀ j, Measurable (v1081TestInputs f a b c j) := by
+  intro j
+  fin_cases j <;> simp [v1081TestInputs] <;> first | exact hf | exact Continuous.measurable (by fun_prop)
+
+theorem v1081_test_bounded (f : ℝ → ℂ) (hb : ∀ x, ‖f x‖ ≤ 1) (a b c : V25S) :
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ j x, ‖v1081TestInputs f a b c j x‖ ≤ B := by
+  let A := (SchwartzMap.seminorm ℝ 0 0) a
+  let B := (SchwartzMap.seminorm ℝ 0 0) b
+  let C := (SchwartzMap.seminorm ℝ 0 0) c
+  have ha : 0 ≤ A := by positivity
+  have hb' : 0 ≤ B := by positivity
+  have hc : 0 ≤ C := by positivity
+  refine ⟨1+A+B+C,by positivity,?_⟩
+  intro j x
+  fin_cases j
+  · exact (hb x).trans (by linarith)
+  · exact (schwartz_value_bounded_by_seminorm a x).trans (by linarith)
+  · exact (schwartz_value_bounded_by_seminorm b x).trans (by linarith)
+  · exact (schwartz_value_bounded_by_seminorm c x).trans (by linarith)
+
+/-- Compact support supplies the finite-measure hypothesis of MemLp.of_bound. -/
+theorem v1081_compact_test_memLp (f : ℝ → ℂ) (hf : Measurable f)
+    (hb : ∀ x, ‖f x‖ ≤ 1) (R : ℝ) (hz : ∀ x, R < |x| → f x = 0)
+    (p : ℝ≥0∞) : MemLp f p volume := by
+  let S := Icc (-R) R
+  have hS : MeasurableSet S := measurableSet_Icc
+  letI : IsFiniteMeasure ((volume : Measure ℝ).restrict S) :=
+    ⟨by simpa [Measure.restrict_apply MeasurableSet.univ] using
+      (isCompact_Icc.measure_lt_top (μ := (volume : Measure ℝ)) : volume S < ⊤)⟩
+  have hi : MemLp f p ((volume : Measure ℝ).restrict S) :=
+    MemLp.of_bound hf.aestronglyMeasurable 1 (Eventually.of_forall hb)
+  have he : S.indicator f = f := by
+    funext x
+    by_cases hx : x ∈ S
+    · simp [Set.indicator_of_mem hx]
+    · rw [Set.indicator_of_notMem hx]
+      apply (hz x _).symm
+      exact lt_of_not_ge (fun h => hx (abs_le.mp h))
+  rw [← he]
+  exact (memLp_indicator_iff_restrict hS).2 hi
+
+theorem v1081_test_memLp (f : ℝ → ℂ) (hf : Measurable f)
+    (hb : ∀ x, ‖f x‖ ≤ 1) (R : ℝ) (hz : ∀ x, R < |x| → f x = 0)
+    (a b c : V25S) (p : ℝ≥0∞) : ∀ j, MemLp (v1081TestInputs f a b c j) p volume := by
+  intro j
+  fin_cases j
+  · exact v1081_compact_test_memLp f hf hb R hz p
+  · exact ⟨a.continuous.aestronglyMeasurable,a.eLpNorm_lt_top⟩
+  · exact ⟨b.continuous.aestronglyMeasurable,b.eLpNorm_lt_top⟩
+  · exact ⟨c.continuous.aestronglyMeasurable,c.eLpNorm_lt_top⟩
+
+/-- Reflect the raw plus progression: the minus-oriented multiplier is
+psi(t/B)-psi(t/A), with precisely one half of the paired numerator. -/
+def v1081Multiplier (A B t : ℝ) : ℝ := v97PhiJet 3 (t/B) - v97PhiJet 3 (t/A)
+
+def v1081PairedWindow (A B : ℝ) (f : ℝ → ℂ) (a b c : V25S) : ℂ :=
+  (2:ℂ)⁻¹ * ∫ z : ℝ × ℝ, (v1081Multiplier A B z.2 : ℂ) *
+    (f z.1 * v25Pair a b c z.1 z.2) ∂((volume : Measure ℝ).prod volume)
+
+theorem v1081_reflect_pointwise (A B : ℝ) (f : ℝ → ℂ) (a b c : V25S) (x t : ℝ) :
+    v1081RawKernel A B t * v108Progression (v1081TestInputs f a b c) (x,t) +
+    v1081RawKernel A B (-t) * v108Progression (v1081TestInputs f a b c) (x,-t) =
+      (v1081Multiplier A B t:ℂ) * (f x * v25Pair a b c x t) := by
+  simp [v1081RawKernel,v1081Progression,v1081TestInputs,v1081Multiplier,
+    Fin.prod_univ_succ,progressionCoordinate,v25Pair,pairedHilbertKernel,
+    symmetricTripleNumerator,neg_div,v97_phi_third_even,div_eq_mul_inv,mul_neg,add_neg_eq_sub] <;> ring
+
+/-- Fubini and measure-preserving reflection, with raw integrability supplied
+by the finite scale-density theorem (not by totalized integration). -/
+theorem v1081_raw_eq_paired (A B : ℝ) (f : ℝ → ℂ) (a b c : V25S)
+    (hf : Measurable f) (hb : ∀ x, ‖f x‖ ≤ 1)
+    (hi : Integrable (fun z : ℝ × ℝ => v1081RawKernel A B z.2 *
+      v108Progression (v1081TestInputs f a b c) z)) :
+    v1081RawWindow A B (v1081TestInputs f a b c) = v1081PairedWindow A B f a b c := by
+  let K (z : ℝ × ℝ) := v1081RawKernel A B z.2 * v108Progression (v1081TestInputs f a b c) z
+  let G (z : ℝ × ℝ) := (v1081Multiplier A B z.2:ℂ) * (f z.1 * v25Pair a b c z.1 z.2)
+  have hK : Integrable K ((volume : Measure ℝ).prod volume) := by
+    rw [← Measure.volume_eq_prod]; exact hi
+  have hslice : ∀ᵐ x ∂(volume : Measure ℝ), Integrable (fun t => K (x,t)) := by
+    first | exact hK.prod_right_ae | exact hK.ae_integrable_prod_right | exact?
+  have hG : Integrable G ((volume : Measure ℝ).prod volume) := by
+    have hbase := outer_test_pair_integrable f hf hb a b c
+    obtain ⟨M,hM0,hM⟩ := v98_phi_third_bounded
+    have hc : Continuous (v97PhiJet 3) :=
+      ContDiff.continuous_iteratedDeriv 3 (v97_phi_smooth 3) (by rfl)
+    have hm : Measurable (fun z : ℝ × ℝ => (v1081Multiplier A B z.2:ℂ)) := by
+      unfold v1081Multiplier
+      fun_prop
+    apply (hbase.norm.const_mul (2*M)).mono' (hm.aestronglyMeasurable.mul hbase.aestronglyMeasurable)
+    filter_upwards [] with z
+    rw [G,norm_mul,Complex.norm_real,Real.norm_eq_abs]
+    apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
+    unfold v1081Multiplier
+    have hh := abs_sub_le (v97PhiJet 3 (z.2/B)) 0 (v97PhiJet 3 (z.2/A))
+    rw [sub_zero,zero_sub,abs_neg] at hh
+    exact hh.trans (by linarith [hM (z.2/B),hM (z.2/A)])
+  have he : (∫ z, G z ∂((volume : Measure ℝ).prod volume)) = 2 * ∫ z, K z ∂((volume : Measure ℝ).prod volume) := by
+    rw [integral_prod _ hG,integral_prod _ hK,← integral_const_mul]
+    apply integral_congr_ae
+    filter_upwards [hslice] with x hx
+    have hp : (fun t => G (x,t)) = fun t => K (x,t) + K (x,-t) := by
+      funext t
+      exact (v1081_reflect_pointwise A B f a b c x t).symm
+    rw [hp,integral_add hx hx.comp_neg,integral_neg_eq_self (fun t => K (x,t)) volume]
+    ring
+  unfold v1081RawWindow v1081PairedWindow
+  rw [Measure.volume_eq_prod]
+  change (∫ z, K z ∂((volume : Measure ℝ).prod volume)) = _
+  rw [show (fun z : ℝ × ℝ => (v1081Multiplier A B z.2:ℂ) * (f z.1 * v25Pair a b c z.1 z.2)) = G from rfl,he]
+  ring
+
+/-- Exact symmetric dyadic endpoints: depths [1-n,1+n) give scales
+[2^(-n),2^n]. No rounding of an arbitrary continuous window is needed. -/
+theorem v1081_dyadic_endpoints (n : ℕ) :
+    2*(2:ℝ)^(-((1-(n:ℤ))+((2*n:ℕ):ℤ)):ℤ) = ((2:ℝ)^n)⁻¹ ∧
+    2*(2:ℝ)^(-(1-(n:ℤ)):ℤ) = (2:ℝ)^n := by
+  constructor
+  · have he : (-((1-(n:ℤ))+((2*n:ℕ):ℤ)):ℤ) = -1-(n:ℤ) := by push_cast; ring
+    rw [he,sub_eq_add_neg,zpow_add₀ (by norm_num : (2:ℝ) ≠ 0),zpow_neg,zpow_natCast]
+    norm_num <;> ring
+  · have he : (-(1-(n:ℤ)):ℤ) = -1+(n:ℤ) := by ring
+    rw [he,zpow_add₀ (by norm_num : (2:ℝ) ≠ 0),zpow_natCast]
+    norm_num <;> ring
+
+/-- Pointwise cofinal multiplier convergence, using actual compact support. -/
+theorem v1081_dyadic_multiplier_limit (t : ℝ) (ht : t ≠ 0) :
+    Tendsto (fun n : ℕ => v1081Multiplier ((2:ℝ)^n)⁻¹ ((2:ℝ)^n) t) atTop
+      (𝓝 (v97PhiJet 3 0)) := by
+  have hr : Tendsto (fun n : ℕ => (2:ℝ)^n) atTop atTop :=
+    tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1:ℝ) < 2)
+  have hs : Tendsto (fun n : ℕ => t/(2:ℝ)^n) atTop (𝓝 0) := by
+    simpa [div_eq_mul_inv] using (tendsto_const_nhds (x := t)).mul
+      (tendsto_inv_atTop_zero.comp hr)
+  have hc : Continuous (v97PhiJet 3) :=
+    ContDiff.continuous_iteratedDeriv 3 (v97_phi_smooth 3) (by rfl)
+  have h1 := hc.continuousAt.tendsto.comp hs
+  have hz : ∀ᶠ n : ℕ in atTop, v97PhiJet 3 (t/((2:ℝ)^n)⁻¹) = 0 := by
+    filter_upwards [(tendsto_atTop.1 hr) (3/|t|+1)] with n hn
+    apply v97_phi_jet_support 3
+    rw [div_inv_eq_mul,abs_mul,abs_of_pos (by positivity : 0 < (2:ℝ)^n)]
+    have hh : 3/|t| ≤ (2:ℝ)^n := by linarith
+    simpa [mul_comm] using (div_le_iff₀ (abs_pos.mpr ht)).1 hh
+  have h2 : Tendsto (fun n : ℕ => v97PhiJet 3 (t/((2:ℝ)^n)⁻¹)) atTop (𝓝 0) :=
+    tendsto_const_nhds.congr' (hz.mono (fun n hn => hn.symm))
+  simpa [v1081Multiplier] using h1.sub h2
+
+/-- Dominated convergence on the cofinal dyadic windows. The integrable
+majorant is the original paired Schwartz kernel, independent of n. -/
+theorem v1081_dyadic_paired_limit (f : ℝ → ℂ) (hf : Measurable f)
+    (hb : ∀ x, ‖f x‖ ≤ 1) (a b c : V25S) :
+    Tendsto (fun n : ℕ => v1081PairedWindow ((2:ℝ)^n)⁻¹ ((2:ℝ)^n) f a b c)
+      atTop (𝓝 ((6:ℂ)* ∫ x, f x * v25T a b c x)) := by
+  let μ := (volume : Measure ℝ).prod volume
+  let G (z : ℝ × ℝ) := f z.1 * v25Pair a b c z.1 z.2
+  obtain ⟨M,hM0,hM⟩ := v98_phi_third_bounded
+  have hG : Integrable G μ := outer_test_pair_integrable f hf hb a b c
+  have hc : Continuous (v97PhiJet 3) :=
+    ContDiff.continuous_iteratedDeriv 3 (v97_phi_smooth 3) (by rfl)
+  have hlim : Tendsto (fun n : ℕ => ∫ z, (v1081Multiplier ((2:ℝ)^n)⁻¹ ((2:ℝ)^n) z.2:ℂ) * G z ∂μ)
+      atTop (𝓝 (∫ z, (6:ℂ)*G z ∂μ)) := by
+    apply tendsto_integral_of_dominated_convergence (fun z => (2*M)*‖G z‖)
+    · intro n
+      have hm : Measurable (fun z : ℝ × ℝ => (v1081Multiplier ((2:ℝ)^n)⁻¹ ((2:ℝ)^n) z.2:ℂ)) := by
+        unfold v1081Multiplier
+        fun_prop
+      exact hm.aestronglyMeasurable.mul hG.aestronglyMeasurable
+    · exact hG.norm.const_mul _
+    · intro n
+      filter_upwards [] with z
+      rw [norm_mul,Complex.norm_real,Real.norm_eq_abs]
+      apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
+      unfold v1081Multiplier
+      have hh := abs_sub_le (v97PhiJet 3 (z.2/(2:ℝ)^n)) 0 (v97PhiJet 3 (z.2/((2:ℝ)^n)⁻¹))
+      rw [sub_zero,zero_sub,abs_neg] at hh
+      exact hh.trans (by linarith [hM (z.2/(2:ℝ)^n),hM (z.2/((2:ℝ)^n)⁻¹)])
+    · filter_upwards [] with z
+      by_cases ht : z.2 = 0
+      · have h0 : G z = 0 := by simp [G,v25Pair,ht,pairedHilbertKernel_zero]
+        simp [h0]
+      · have h := v1081_dyadic_multiplier_limit z.2 ht
+        have h' := Complex.continuous_ofReal.continuousAt.tendsto.comp h
+        simpa [v97_phi_third_at_zero] using h'.mul (tendsto_const_nhds (x := G z))
+  have he : (2:ℂ)⁻¹ * (∫ z, (6:ℂ)*G z ∂μ) = (6:ℂ)* ∫ x, f x * v25T a b c x := by
+    rw [integral_const_mul,integral_prod _ hG]
+    simp only [G,v25T,integral_const_mul]
+    rw [show (fun x => f x * ((2:ℂ)⁻¹ * ∫ t, v25Pair a b c x t)) =
+      fun x => (2:ℂ)⁻¹ * (f x * ∫ t, v25Pair a b c x t) from by funext x; ring,integral_const_mul]
+    ring
+  rw [← he]
+  exact (tendsto_const_nhds (x := (2:ℂ)⁻¹)).mul hlim
+
+end OpenAI086.Native
+
+namespace OpenAI086.Native
+open MeasureTheory Set Filter Topology
+open scoped ENNReal BigOperators
+
+/-- The exact Schwartz test class, with the scalar maximal estimate V107. -/
+theorem v1081_test_maximal (q : ℝ) (hq : 0 < q) (hq3 : q < 3)
+    (f : ℝ → ℂ) (hf : Measurable f) (hb : ∀ x, ‖f x‖ ≤ 1) (a b c : V25S) :
+    v41MaximalIntegral q (v1081TestInputs f a b c) ≤
+      v107StrongConstant (3/q) * ENNReal.ofReal ‖v24SchwartzEmbedding a‖ *
+        ENNReal.ofReal ‖v24SchwartzEmbedding b‖ * ENNReal.ofReal ‖v24SchwartzEmbedding c‖ := by
+  have hm (j : Fin 4) : Measurable (outerDensity q (v1081TestInputs f a b c j)) := by
+    unfold outerDensity
+    have h := v1081_test_measurable f hf a b c j
+    fun_prop
+  have hb' (x : ℝ) : ENNReal.ofReal ‖v1081TestInputs f a b c 0 x‖ ≤ 1 := by
+    simpa [v1081TestInputs] using ENNReal.ofReal_le_ofReal (hb x)
+  have h := v107_maximal_integral_cubic q hq hq3 (v1081TestInputs f a b c) 1 hb' hm
+  simpa [v1081TestInputs,v104_schwartz_cubic_norm] using h
+
+/-- Uniform paired-window bound deduced from Theorem 2.2, with the same
+constant for every depth range. No extra window bound is a hypothesis. -/
+theorem v1081_uniform_dyadic_windows (q : ℝ) (hq : 2 < q) (hq3 : q < 3)
+    (C : ℝ≥0∞) (hCfin : C < ⊤)
+    (hC : ∀ n, v41CN (1/6) v106RegularConstant q n ≤ C)
+    (f : ℝ → ℂ) (hf : Measurable f) (hb : ∀ x, ‖f x‖ ≤ 1)
+    (R : ℝ) (hR : 0 ≤ R) (hz : ∀ x, R < |x| → f x = 0) (a b c : V25S) (n : ℕ) :
+    ‖v1081PairedWindow ((2:ℝ)^n)⁻¹ ((2:ℝ)^n) f a b c‖ ≤
+      (387 * (C * v107StrongConstant (3/q))).toReal *
+        ‖v24SchwartzEmbedding a‖ * ‖v24SchwartzEmbedding b‖ * ‖v24SchwartzEmbedding c‖ := by
+  let g := v1081TestInputs f a b c
+  have hq0 : 0 < q := by linarith
+  have hg := v1081_test_measurable f hf a b c
+  obtain ⟨B,hB,hgB⟩ := v1081_test_bounded f hb a b c
+  have hgz (x : ℝ) (hx : R < |x|) : g 0 x = 0 := hz x hx
+  have hlp := v1081_test_memLp f hf hb R hz a b c (ENNReal.ofReal q)
+  have hmax := v1081_test_maximal q hq0 hq3 f hf hb a b c
+  have hs : v107StrongConstant (3/q) ≠ ⊤ :=
+    (v107_strong_constant_finite _ ((lt_div_iff₀ hq0).2 (by simpa using hq3))).ne
+  have hfinite : v41MaximalIntegral q g ≠ ⊤ := by
+    apply ne_of_lt (lt_of_le_of_lt hmax _)
+    exact lt_top_iff_ne_top.mpr (ENNReal.mul_ne_top (ENNReal.mul_ne_top
+      (ENNReal.mul_ne_top hs ENNReal.ofReal_ne_top) ENNReal.ofReal_ne_top) ENNReal.ofReal_ne_top)
+  have hw := v1081_reconstructed_uniform (1-(n:ℤ)) (2*n) q hq.le C hC g hg hlp B R hB hR hgB hgz hfinite
+  have hi := v1081_raw_integrable (1-(n:ℤ)) (2*n) g hg B R hB hgB hgz
+  obtain ⟨hA,hD⟩ := v1081_dyadic_endpoints n
+  rw [hA,hD] at hw hi
+  rw [v1081_raw_eq_paired _ _ f a b c hf hb hi] at hw
+  let K : ℝ≥0∞ := 387 * (C * v107StrongConstant (3/q))
+  have hK : K ≠ ⊤ := ENNReal.mul_ne_top (by norm_num) (ENNReal.mul_ne_top hCfin.ne hs)
+  have he : ENNReal.ofReal ‖v1081PairedWindow ((2:ℝ)^n)⁻¹ ((2:ℝ)^n) f a b c‖ ≤
+      K * ENNReal.ofReal ‖v24SchwartzEmbedding a‖ * ENNReal.ofReal ‖v24SchwartzEmbedding b‖ *
+        ENNReal.ofReal ‖v24SchwartzEmbedding c‖ := by
+    calc
+      _ ≤ 387*(C*v41MaximalIntegral q g) := hw
+      _ ≤ 387*(C*(v107StrongConstant (3/q) * ENNReal.ofReal ‖v24SchwartzEmbedding a‖ *
+          ENNReal.ofReal ‖v24SchwartzEmbedding b‖ * ENNReal.ofReal ‖v24SchwartzEmbedding c‖)) :=
+        mul_le_mul_left' (mul_le_mul_left' hmax C) 387
+      _ = _ := by dsimp [K]; ac_rfl
+  have hright : K * ENNReal.ofReal ‖v24SchwartzEmbedding a‖ * ENNReal.ofReal ‖v24SchwartzEmbedding b‖ *
+        ENNReal.ofReal ‖v24SchwartzEmbedding c‖ ≠ ⊤ :=
+    ENNReal.mul_ne_top (ENNReal.mul_ne_top (ENNReal.mul_ne_top hK ENNReal.ofReal_ne_top)
+      ENNReal.ofReal_ne_top) ENNReal.ofReal_ne_top
+  have hreal := ENNReal.toReal_mono hright he
+  simpa [ENNReal.toReal_mul,ENNReal.toReal_ofReal (norm_nonneg _),K] using hreal
+
+/-- The exact second implication of Lemma 2.4, conditional ONLY on its
+stated Theorem 2.2 premise at the chosen concrete admissibility constants. -/
+theorem v1081_compact_tests_of_uniform (h : V41UniformLocalGoal (1/6) v106RegularConstant) :
+    CompactTestingBound := by
+  obtain ⟨q,hq,hq3,C,hCfin,hC⟩ := h
+  let K : ℝ := (387 * (C * v107StrongConstant (3/q))).toReal
+  refine ⟨K/6,by positivity,?_⟩
+  intro a b c f hf hb hk
+  obtain ⟨r,hr⟩ := hk
+  have hz (x : ℝ) (hx : (r:ℝ) < |x|) : f x = 0 := by
+    apply hr x
+    intro hm
+    exact (not_le_of_gt hx) (abs_le.mpr hm)
+  have hw (n : ℕ) := v1081_uniform_dyadic_windows q hq hq3 C hCfin hC f hf hb r (by positivity) hz a b c n
+  have hlim := le_of_tendsto (v1081_dyadic_paired_limit f hf hb a b c).norm
+    (Eventually.of_forall hw)
+  rw [norm_mul,show ‖(6:ℂ)‖ = 6 by norm_num] at hlim
+  change 6*‖∫ x, f x * v25T a b c x‖ ≤ K*‖v24SchwartzEmbedding a‖*‖v24SchwartzEmbedding b‖*‖v24SchwartzEmbedding c‖ at hlim
+  calc
+    _ ≤ (K*‖v24SchwartzEmbedding a‖*‖v24SchwartzEmbedding b‖*‖v24SchwartzEmbedding c‖)/6 := by linarith
+    _ = _ := by ring
+
+theorem v1081_full_main_of_uniform (h : V41UniformLocalGoal (1/6) v106RegularConstant) :
+    V41FullMainGoal := outer_full_main_of_compact_tests (v1081_compact_tests_of_uniform h)
+
+end OpenAI086.Native
+
+namespace OpenAI086.Native
+
+/-- Both implications of Lemma 2.4 composed at the concrete admissibility
+constants. Proposition 2.3 is still the unproved mathematical premise. -/
+theorem v1081_full_main_of_normalized
+    (h : V41NormalizedAbsorptionGoal (1/6) v106RegularConstant) : V41FullMainGoal :=
+  v1081_full_main_of_uniform (outer_uniform_of_normalized _ _ (by norm_num) h)
 
 end OpenAI086.Native

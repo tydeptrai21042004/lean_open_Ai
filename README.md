@@ -1,3 +1,123 @@
+# OpenAI086 — V111.1 development candidate
+
+Base: V111. V111.1 integrates the nonempty projection-product compression estimate on real dyadic cells, derives the quantitative cutoff, and includes the empty-product case. The declarations are uncompiled candidates; full Lemma 3.4 (including complements and integrated compositions) and the unconditional main theorem are not certified. See the V111.1 section below.
+
+---
+
+# OpenAI086 — V110 development candidate (V109.2 + V110)
+
+Base: V109.1. Target: the spatial moment representatives and stopping-anchor construction in Lemma 3.4, pp. 10–13 of the supplied manuscript. This release contains 41 new theorem declarations, 19 new definitions, and two finite-index instances. All are uncompiled source-level candidates.
+
+## V109.2 — concrete dyadic geometry and root-energy assembly
+
+- `V1092CutIndex`, `V1092RowIndex` and their sets are constructed from the actual recursive size-stop rule; the former consists of nonempty cut cells, including the added terminal generation. The latter consists of retained cells owned by the root. Prove disjointness, coverage and alignment, not just a numerical finite model.
+- `v1092_root_representative` supplies the local projection support, moment-energy identity, average bound and first-layer refit identity. The cut mass, cut averages, mask count and active column bounds are derived using measured terminal cells, the stopping rule and the column birth budget. The a.e. path budget is retained as in the paper.
+- `v1092_root_energy` constructs every selected representative and sums its squared norm. The local representative inputs of the V109.1 assembly are discharged by V109.2 candidates.
+- `v1092RealLeaf`, `v1092WordAncestor` and the interval lemmas instantiate the measured tree using recursive left/right bisection on an arbitrary half-open Lebesgue root. They target exact fiber identities, positive leaf measures and the exact parent/child mass relation. This is actual Lebesgue geometry, not a discretization of the input functions. `v1092_real_root_energy` composes this with the representative-energy candidate. It still takes the paper's column masks, private amplitudes, L² column membership, and a.e. column/birth budgets as inputs. Outside-root birth sets are enlarged only on a null set to avoid an extraneous global containment assumption.
+
+## V110 — first-motion anchor stages and restart budgets
+
+- `v110NextDepth`, `v110StageDepth` construct the first threshold-crossing or terminal-cut stage with the terminal atom frozen thereafter. Stage fibers are proved to be whole physical cells. The stage partition refines, and retained-cell motion is below the threshold before the next cut.
+- `v110_stage_column_refinement` constructs the parent map and stage masks, deriving the pointwise old-column decomposition for the actual local stage spans from inherited physical masks. Empty atoms contribute zero columns. `v110_stage_lemma33` applies the existing Hilbert-space lemma for row-prefix and variation bounds.
+- `v110_private_motion_sq` derives the coercive increment bound without any bound on the total number of labels; only the private-coordinate lower bound is needed. `v110_restricted_energy_cap` and `v110_increment_cost` work on actual Bochner L² equivalence classes and almost-everywhere estimates. `v110_restart_budgets` derives both restart estimates from the actual representative cap, stage-variation bound and the a.e. identification of projection increments with coefficient movements.
+
+## Outstanding obligations (not claimed solved)
+
+1. Kernel-check all previous and new candidates with the pinned Lean and Mathlib. The authoring environment has neither Lean nor Elan and cannot resolve GitHub. Static checks do not certify a proof.
+2. Instantiate V110's coefficient field with the actual last-layer projection-product coefficient vector for every cell of a size segment. Identify the terminal predicate with V109.2's size cuts, construct attempts at the T-th active anchor, and derive the a.e. increment synthesis identities, disjoint restart roots and their row-owner partitions.
+3. Connect the restart coefficient to the paper's numerical cutoff, sum attempts and size segments, handle complements and averaging; finish the exact Lemma 3.4 target (V111).
+4. Sections 4–10, Proposition 2.3, external LSS input and the unconditional Theorem 1.1 remain open. The strict final theorem gate is unchanged. No later roadmap milestone is claimed complete.
+
+Three files modified; no added files. The complete archive and the patch preserve the original file limits. Run `bash verify.sh build` for the full pinned build and `bash verify.sh verify` for the strict main theorem gate. Axiom commands added to `OpenAI086Whole.lean` are requests, not a certificate.
+
+---
+
+# OpenAI086 — V109.1: stopping cuts and root-to-depth assembly
+
+Base: V109. Target: Lemma 3.4, pp. 10–11 of the supplied manuscript (October 5, 2026). All added proof bodies are uncompiled source candidates.
+
+## Mathematical changes
+
+- Construct the first proper size-stopping cut (or the extra terminal generation) with `v1091NextCut`. Prove selection depends only on the path prefix; prove root persistence, whole-cell cut fibers, containment in the root, and alignment with retained segment cells. A nonterminal cut is a genuine stop. The additional terminal generation is explicitly below all row depths.
+- `v1091_next_cut_average`: derive the fourfold average bound from the recursive size rule and the child-average inequality. `v1091_weighted_child_average`, `v1091_ancestor_mass` and `v1091_measured_child_average` derive the child-average inequality from nonnegative terminal integrals, refinement, positive child mass and the actual half-mass equality. The mass geometry of the concrete dyadic lattice must still be supplied.
+- `v1091_level_patch`, `v1091_level_inner`, `v1091_level_norm_sq`: glue the disjoint actual L² pieces at each depth, derive the a.e. equality with the single containing piece, the global moment-energy identity and exact squared-norm summation. No factor counting roots or depths is introduced.
+- `v1091SelectedPiece` zeros non-stopping cells. `v1091_measured_root_energy` derives the global logarithmic root-energy bound from local root support, moment-energy identities and local average caps. Selection is computed from the actual measured size-stopping rule; the conclusion sums over selected roots, not depth proxies. The coefficient is unchanged from V109: 8 D^(-2) + 3 + 7 log(D)/log(2).
+
+## Remaining obligations
+
+V109.1 establishes candidate cut geometry and disjoint root assembly separately. It does not yet instantiate a finite positive-mass cut index family for every selected root, prove the actual dyadic interval mass equalities in that family, or apply `v109_private_segment_bounds` to construct all the local pieces passed to `v1091_measured_root_energy`. These are explicit outstanding premises, not completed results. The anchor stopping construction and full Lemma 3.4 remain open. The V108.1 outer reduction is retained as an uncompiled candidate; Proposition 2.3 and Theorem 1.1 remain unresolved.
+
+18 new theorem candidates, 2 definitions. Three modified files; no added files. Requested axiom checks are not executed. Kernel compilation is blocked because Elan is unavailable.
+
+---
+
+# OpenAI086 — V109: actual spatial moment representatives
+
+Base: V108.1. Target: Lemma 3.4, pp. 10–11 of the supplied October 5, 2026 manuscript. All new proof bodies are uncompiled source candidates, not kernel-certified theorems.
+
+## V109 developments
+
+Extended `OpenAI086/PaperProofs/PaperV98CompressionColumnEnergy.lean` in place:
+
+- `v109CutMask`, `v109MaskedColumn`, `v109Representative`: collect the labels of all segment cells containing a cut atom, restrict columns to the cut and take actual orthogonal refits in the ambient Bochner L² space.
+- `v109_row_column_split` and `v109_segment_refit`: derive the coarse first-layer projection equality from the cut tiling, alignment and inherited mask construction. No coarse-column decomposition is assumed.
+- `v109_ambient_refit_bound`: derive the D^5 local normalized average bound directly in the ambient measure using projection energy and the private synthesis bounds; no equality between normalized and ambient projections is assumed.
+- `v109_masked_private_bounds`, `v109_private_segment_bounds`: derive the synthesis inequalities for selected labels retaining their original global private coordinates; obtain support, exact energy identity and the 4 D^5 a_K cap of the actual representative. `v109_cut_mask_card` derives the mask cardinality from the birth-label availability and a path budget.
+- `v109_L2_stopping_energy`: bridge the actual L² norm and pairing identities to the V104 logarithmic estimate, allowing almost-everywhere bounds. `v109_measured_stopping_energy` supplies the finite measured-tree maximal estimate, nonnegativity, and integrability using actual terminal integrals. The resulting coefficient is 8 D^(-2) + 3 + 7 log(D)/log(2).
+
+## Remaining obligations
+
+The concrete dyadic stopping roots and their terminal cut families still need to be instantiated together in a single spatial construction: prove the cut alignment and positive masses, derive the cut average bound from the dyadic child relation and stopping rule, and assemble the disjoint representatives at each depth to discharge the cap, vanishing and energy identities in `v109_measured_stopping_energy`. The generic segment results do not by themselves prove this root-to-depth assembly. The anchor construction and Lemma 3.4 final compression remain open. V108.1 and all later section targets are preserved.
+
+12 new theorem candidates and 4 definitions; 525 added lines in the mathematical module (plus two imports). Three modified files, no added files. Static archive checks: 300 files, largest direct directory 89 files, no missing internal imports or import cycles, no new explicit axiom or admitted tactic. `bash verify.sh build` is blocked because Elan is unavailable. Requested axiom checks are not executed. Lean syntax, Mathlib API and tactic correctness have not been validated. No completion claim for Lemma 3.4, Proposition 2.3 or Theorem 1.1. Next: V109.1 (root-to-depth spatial assembly), then V110 (stopping anchors).
+
+---
+
+# OpenAI086 — V108.1: paired scale reconstruction and outer reduction
+
+Base: V108. Reference: supplied October 5, 2026 paper, Lemma 2.4, pp. 5–6. This is a source-level candidate for both implications of Lemma 2.4, not a kernel-verified proof.
+
+## Mathematical changes
+
+- `Native/OuterConcreteWindow.lean`: construct one disjoint finite translate family across all consecutive depths (`v1081_signed_family`), derive the integrability of every depth slice from the V108 joint density, and invoke the uniform C_N estimate **once** on the entire family (`v1081_reconstructed_uniform`). This avoids an artificial factor N. `v1081_raw_integrable` identifies the raw kernel with the finite sum of integrated scale densities, so reflection is not performed on an assumed-integrable raw PV.
+- Construct the exact compact bounded/Schwartz test class and its L^q membership. `v1081_reflect_pointwise` and `v1081_raw_eq_paired` target the minus-oriented paired kernel with multiplier psi(t/B)-psi(t/A) and factor 1/2. The latter uses product Fubini and invariance of the one-dimensional integral under t -> -t.
+- The depth range [1-n,1+n) gives A=2^(-n), B=2^n. `v1081_dyadic_paired_limit` uses a uniformly bounded multiplier and the already developed integrable paired Schwartz kernel for dominated convergence. The limiting coefficient is psi(0)=6.
+- `v1081_uniform_dyadic_windows` combines the finite local estimate and V107 scalar maximal bound; `v1081_compact_tests_of_uniform` passes to the limit and divides by 6. `v1081_full_main_of_uniform` has exactly the intended uniform-local hypothesis at the concrete admissibility constants. `v1081_full_main_of_normalized` composes the existing first implication with this candidate second implication. **Proposition 2.3 remains an unproved premise.** No declaration of `Theorem1_1_Proved` has been added.
+- `OpenAI086Whole.lean`: adds 11 requested axiom checks (not executed).
+
+## Verification and next work
+
+21 theorem candidates and 9 definitions added to an existing source module. No new source file, explicit axiom, or intentionally admitted proof. Static internal import graph has no missing modules or cycles. `bash verify.sh build` returned exit 2 (`BLOCKED: install elan ... first.`). The new proof terms, earlier dependencies, and requested axiom checks have not been elaborated against the pinned Lean/Mathlib versions; API names, tactics, and types may require repairs. This candidate does not establish Proposition 2.3, Theorem 2.2 unconditionally, or Theorem 1.1 unconditionally. Sections 3–10 unchanged. Next mathematical milestone: V109, actual spatial moment representatives for Lemma 3.4; incremental kernel validation of the V108.1 chain is strongly recommended before treating Lemma 2.4 as closed.
+
+## Previous release notes
+
+# OpenAI086 — V108: finite continuous reconstruction
+
+Base: V107. Source specification: October 5, 2026 paper, Lemma 2.4, pp. 5–6. This release advances the actual continuous integral, not a finite proxy. The Lean toolchain is unavailable in the execution environment; all new declarations are uncompiled candidates. No main-theorem certificate is claimed.
+
+## Mathematical changes
+
+`Native/OuterConcreteWindow.lean` now develops the following chain:
+
+- `v108_integrable_compact_bound`: measurable bounded functions supported on a compact set are integrable.
+- `v108_progression_measurable`, `v108_progression_bound`, `v108_progression_zero`: the actual four-input progression product.
+- `v108_kernel_time_zero`, `v108_local_integrable`: genuine local integrability using compact slot-zero support and the concrete temporal support; no assumed Fubini premise.
+- `v108_fixed_scale_integral`: supplies the integrability premise of V104's fixed-scale spatial summation.
+- `v108_joint_scale_integrable`, `v108_scale_fubini`: bounded, compactly supported joint scale/spatial integrand; interchange of b and the two-dimensional Lebesgue integral.
+- `v108_scale_weight_identity`: the exact identity for db/b times a^(-1) at a=b*2^(-n).
+- `v108_phi_fourth_zero`, `v108_scalar_window`: treatment of the t=0 value and the signed consecutive-depth scalar telescope.
+- `v108_depth_integral_identity`, `v108_consecutive_reconstruction`, `v108_exists_consecutive_reconstruction`: the actual finite integrated translate sums give the difference of third jets divided by t. The final existence theorem chooses the spatial windows from V104; it does not assume their existence or joint integrability.
+
+The test class used in these candidates is bounded measurable data with compact support in slot zero (sufficient for bounded compact tests and Schwartz inputs). The reduction to the full Schwartz testing theorem is not yet assembled. In particular, a remaining proof must identify the sum of integrated depth contributions with a single `v104SignedTranslateSum` finite family, apply the V107 cubic bound, identify the reconstructed raw window with the reflected paired PV window, and pass to a cofinal dyadic scale limit. No claim of a complete Lemma 2.4 or Theorem 1.1 is made. The uniform local bound (Theorem 2.2) is itself still unproved. Sections 3–10 are unchanged.
+
+`OpenAI086Whole.lean` adds eight requested axiom checks. Mathlib API documentation for `IntegrableOn.of_bound`, `IntegrableOn.integrable_of_forall_notMem_eq_zero`, and product-measure integration was consulted; the pinned revision has not been compiled, so API/elaboration repairs may be required.
+
+## Verification
+
+`bash verify.sh build` was attempted and returned exit 2: `BLOCKED: install elan ... first.` The strict verification gate is unchanged. The archive preserves every original file and both source-file limits (300 files total, at most 100 per direct folder). No new explicit placeholder proof or axiom was intentionally added. Build and axiom verification remain pending.
+
+## Previous release notes
+
 # OpenAI086 — V107: unweighted scalar maximal theorem
 
 Base: V106. Compilation is deliberately deferred at the user's request. All new proof bodies are uncompiled candidates, not kernel certificates.
@@ -536,3 +656,80 @@ V100 extends the existing V99 modules in place, retaining the original theorem t
 - `PaperProofs/PaperV98CompressionColumnEnergy.lean`: `v100_attempt_actual_rows` combines V99's actual row decomposition, V98's birth-label energy estimate and the squared triangle inequality. The resulting estimate has anchor term `2*U*‖1_R g‖^2` and coefficient-error term `2*τ^2*a^2*D^3*μ(R)`. The local refit identities, coefficient-motion bound and anchor energy from the nested stopping projections remain premises; construction and logarithmic summation are not completed.
 
 All five declarations are **uncompiled proof candidates**. Lean and Lake were absent from PATH and no local toolchain was found during inspection. The new axiom checks are included but have not run. This iteration does not claim verification of Lemma 2.1 or proof of Theorem 1.1. Sections 4–10 are unchanged. No intentionally admitted proof or explicit axiom was added. The next priorities remain kernel compilation, all-order Gevrey estimates, integration of the finite three-grid bound into the paired scale windows, construction of actual anchor partitions, and the later analytical dependencies.
+
+
+## V110.1 — Actual local coefficients and recursive restart paths (Lemma 3.4)
+
+The existing compression module is extended in place; no new source files or theorem targets replace the paper's originals. This release adds 25 theorem candidates and 8 definitions.
+
+- `v1101LocalProduct` constructs the noncommuting ordered product on the true ambient Bochner L² space. `v1101LocalCoeff` chooses actual last-layer projection coefficients and zeros unselected labels. `v1101_private_coeff_unique` proves candidate uniqueness on positive-mass cells using their private coordinates.
+- `v1101_stage_product_ae` and `v1101_stage_actual_synthesis` derive the a.e. stage-product synthesis from the disjoint local refits. The coefficient field `v1101ActualCoeff` is Euclidean, not the sup norm on functions. The stage rule uses that field rather than an arbitrary coefficient input.
+- `v1101_actual_restart_budget` connects the actual synthesis increments and all T strict first-motion transitions to the nested-prefix variation theorem. For m=k+1, its candidate factor is E=m² L_T^(2(m-1)) (4 D^5)^2 / [T (D^(-1) tau)^2]. The root restriction is applied to the representative before forming the products. `v1101_restart_factor_half` proves the numerical half-contraction conditional on the specified logarithmic envelope and cutoff; the concrete cutoff instantiation remains to be integrated.
+- `v1101_coeff_root_invariant` derives invariance of the coefficient field on a positive-mass subcell under input restriction to an enclosing root. `v1101AttemptPath` records successive active restart roots and returns `none` at termination; `v1101_attempt_path_terminates` bounds the path length. `v1101_attempt_path_cell`, `v1101_owner_generation`, and `v1101_eligible_cell_constant` develop whole-cell coherence and deepest-generation row ownership.
+
+Remaining for Lemma 3.4: instantiate the anchor terminal predicate using the concrete size-segment cuts, connect all root-specific stage products and coefficients to the actual nested restart tree, derive the per-attempt anchor-row/error-row estimate with its owner family, sum disjoint restart lengths and energies across that tree, and obtain the full logarithmic compression theorem (including complements and integration of compositions). The numerical logarithmic-envelope hypothesis must be discharged. No full Lemma 3.4 proof or later paper theorem is claimed.
+
+Validation: the source build command `bash verify.sh build` stops with `BLOCKED: install elan ... first.` GitHub DNS resolution failed. All new declarations and requested axiom checks are uncompiled. An independent finite complex-column Python model tested 1,093 local/global stage products, 744 local coefficient and root-restriction identities, 496 active restart transitions, 7,216 whole-cell root checks, 11,904 row-owner checks, and 384 finite terminations (21,837 checks in total). These are model tests, not Lean proofs or tests of the actual Lean executable. The pinned toolchain, original strict verification gate and all prior mathematical targets are retained.
+
+
+## V111 — Actual restart packing and owner-row estimates (Lemma 3.4, pp. 11–13)
+
+The existing compression module is extended in place. New theorem candidates: 22. New definitions: 2.
+
+- `v111AttemptPiece`, `v111AttemptLevel`: construct the finite generation families from the optional restart paths. Whole-cell coherence, measurability, disjointness and the exact next-generation union are derived. `v111_attempt_integral_packing` proves the resulting global bound for an arbitrary nonnegative integrable density.
+- `v111_stage_coeff_congr` and `v111_actual_piece_contract`: compare coefficients on descendants for a root-restricted input against the original representative; apply the V110.1 candidate for the actual local contraction on the same recursively constructed pieces. `v111_actual_segment_packing` obtains the length and restricted representative-energy budgets with factor 2, conditional on a positive segment average, the quantitative half-contraction inequality and the explicit geometric/column hypotheses.
+- `v111_owned_row_last_anchor` obtains the last stage index and coefficient-motion bound from the deepest eligible attempt for retained rows. `v111_actual_attempt_rows` obtains an actual row estimate by applying the nested-prefix bound and the synthesis identities. Its input includes the row-cell containment, retained-stage condition, birth support, column and Bessel hypotheses. The global error columns are extended by zero from their birth sets, not the raw private-coordinate columns.
+- `v111_segment_rows_of_packing` and `v111_global_square_bound` supply the final summation bridges. The latter still takes the segment row costs and stopping-average/representative budgets as premises. They do not yet constitute a theorem with the exact original Lemma 3.4 hypotheses.
+
+Remaining: instantiate the terminal predicate with the V109.2 size cuts, handle zero-average roots, join the actual owner subfamilies to the per-attempt bound and the actual packing budgets, apply the first-layer moment identities for the original input, derive the numerical logarithmic cutoff envelope, and prove the empty-product, complement and integrated-composition extensions. The external LSS and later paper dependencies remain unresolved.
+
+Independent Python geometry model: seed 111, 180 randomly generated binary trees of depths 3–8. Checked 20,924 active transitions, 14,976 terminations, 3,648 whole-cell pieces, 1,186 disjoint levels, 1,186 child-union identities, 2,372 weighted partition identities, 232 geometric packing inequalities (when maximum local contraction <1), and 89,740 last-anchor bounds. Total 134,264 assertions. These are tests of a finite independent model, not Lean execution or evidence of kernel certification.
+
+Build attempt: `bash verify.sh build` stopped with `BLOCKED: install elan ... first.` GitHub DNS resolution also failed. No axiom audit ran. The exact original main theorem gate remains untouched.
+
+
+## V111.1 — Integration of the projection-only compression argument
+
+New theorem candidates: 15. New definitions: 1. All additions extend the existing compression module; no new module is created.
+
+- `v1111Terminal` derives the terminal predicate from the actual last size-root index. `v1111_retained_nonterminal` identifies retained rows and their intervening ancestors.
+- `v1111_actual_segment_rows` chooses a deepest eligible owner for each row and uses the actual row subtype, coefficient invariance, and the two recursive restart packing budgets. `v1111_selected_segment_rows` instantiates the spatial representative and first-layer moments; the zero-average case has zero product, rather than requiring a positive average.
+- `v1111_selected_average_budget` converts the measured path energy estimate to the sum over actual selected roots. `v1111_measured_compression` combines it with the representative-energy estimate and the owner subfamily bounds.
+- `v1111_exists_cutoff` chooses `T = 2^(128*(m+1)^2*ceil(log_2(2*D*(m+1))))` and targets the half-contraction bound. `v1111_measured_log_compression` eliminates the separate cutoff premise. `v1111_real_log_compression` specializes the measured tree to real dyadic subdivisions of a half-open root interval. `v1111_empty_product` follows directly from the row Bessel hypothesis.
+
+For m>=1 put L=128*(m+1)^2*(log(2*D*(m+1))/log(2)+1)+2. The intended squared bound is `[4*L^(2*m)*(8/D^2+3+7*log(D)/log(2))+(64/3)/D^17]*||z||^2`. This depends neither on tree depth nor the total number of labels. It targets the projection-only portion of Lemma 3.4 under the explicit column, inherited-mask and row hypotheses.
+
+Remaining: compile and repair all dependencies, compare the real-wrapper hypotheses with the paper's exact formulation (including arbitrary finite subtrees), derive the uniform C(m+1)^C log(2D)^(C(m+1)) display, and extend to complements and finite-measure integrated compositions. Later sections and the strict main-theorem gate are unchanged. No kernel-verified Lemma 3.4 or unconditional Theorem 1.1 is claimed.
+
+Independent Python model checks (seed 1111): 1000 numerical cutoff parameter cases using log-domain arithmetic; 90,394 last-root checks; 90,394 retained-average checks; 200 stopping-energy checks on random finite dyadic trees with zero leaves allowed. These are independent mathematical sanity checks, not execution of Lean code. `bash -n verify.sh` succeeded; `bash verify.sh build` stopped before compilation because Elan is absent. Requested axiom audits were not run.
+
+## V111.2 — Ordered complements, integrated row compositions, and paper-shaped constant
+
+Base: V111.1. New source candidates are added in the existing compression module. No theorem below is kernel-certified in this environment.
+
+- `v1112PureWord` and `v1112MixedWord` retain ordered composition (outermost factor first, tail applied first). The Bool flag chooses `1-P` when true. `v1112_mixed_of_pure` bounds the row energy by `4^m K`, assuming the common squared bound `K` for pure words of length at most `m`. This is a noncommutative expansion argument, not an assumption that all projections commute.
+- `v1112WordIndex`, `v1112_prefix_congr`, `v1112_pure_local` connect each pure word to V111.1's actual ordered local column products. `v1112_real_mixed_compression` reindexes the masks into `v1111_real_log_compression`; the original Bessel row condition, inherited masks and birth-path budget are retained. The empty word uses the row contraction. The uniform squared envelope is `U(D,m)=1+sum_{k=1}^m S(D,k)`, where `S` is V111.1's explicit squared constant. The bound is `4^m U(D,m)||z||²`.
+- The original PDF p.10 states `(C(m+1)^C log(2D))^(C(m+1))`, with the exponent on the ENTIRE parenthesized base. The text extraction alone obscures this grouping. `v1112_base_bounds`, `v1112_paper_square_envelope`, `v1112_paper_norm_bound` target `4^m U(D,m) <= A(D,m)^(4(m+1))` for `A(D,m)=2048(m+1)^3 log(2D)`. `v1112_real_paper_compression` gives the norm constant `A(D,m)^(2(m+1))`, which is within the actual paper's form, with a larger common absolute C. No claim of a polynomial-only prefactor in m is made.
+- `v1112_integrated_rows` establishes the candidate squared norm estimate for Bochner integrals of heterogeneous row components via Cauchy--Schwarz, without a row-count cost. `v1112_finite_measure_rows` specializes to a positive finite measure, whose total variation is its mass. `v1112_weighted_rows` handles a complex scalar density relative to a positive control measure, with cost `integral |a|`. A general signed/complex measure's polar-density representation and the interchange between operator-valued integrals and rows are not formalized here; componentwise Bochner integrability is explicit. No use of undefined integrals is intended.
+
+Exact statement audit: the paper permits arbitrary finite dyadic subtrees; the V111.1/V111.2 real wrapper works on the complete dyadic subdivision of a half-open root to a finite horizon. Extending inherited masks to missing descendants (and proving that the selected rows and local products are unchanged), extending birth-supported scalar columns off their birth cells to discharge the ambient MemLp premise, and passing from a fixed positive control measure/density to general finite variation measures remain formal bridges. The real wrapper still uses globally indexed masks and the full-root `MemLp` premise. The private amplitude in code is the paper's square-root private coefficient. A kernel check of all accumulated candidates is still necessary before claiming Lemma 3.4. Sections 4–10 and the unconditional main theorem remain open. No source target or verification gate has been weakened.
+
+Independent finite model checks (seed 1112): 483 noncommuting ordered complement expansion identities; 160 row-square bounds using the maximum over pure words; 500 weighted complex row-average estimates; 1500 scalar-envelope checks using log-domain arithmetic (2643 checks total). These tests are not Lean execution. `bash -n verify.sh` succeeded; `bash verify.sh build` stopped at the existing Elan preflight. Axiom requests have not been executed. Three files modified; no added or removed files.
+
+## V111.3 — finite subtree and measure bridges (partial)
+
+Base V111.2. The existing compression module now defines `v1113ExtendMask`: at any cell take the union of the original masks of its retained ancestors, including itself if retained. `v1113_extend_mem`, `v1113_extend_inherit`, `v1113_extend_agrees` and `v1113_extend_birth` target membership, inheritance, preservation on the original subtree, and birth containment. `v1113_subtree_compression` applies the V111.2 real mixed-word theorem to these completed masks and rewrites the row masks back to the original ones. The ambient MemLp hypothesis remains in this wrapper. `v1113ExtendPhysical` zero-extends the physical coordinate only; the private coordinate remains constant. `v1113_extended_private_memLp` derives ambient square integrability for this extension given measurability, the birth-cell bound and the private amplitude cap. It has not yet been integrated into the subtree wrapper. `v1113_birth_memLp` and `v1113_birth_restrict` give the corresponding birth-supported vector extension and cell-restriction identities. `v1113_polar_rows` derives the total mass bound under a unit-modulus density relative to a positive finite control measure; the existence of the density for an arbitrary complex measure is not proved. `v1113_integrated_row_maps` targets interchange of continuous linear row maps with Bochner integrals. These are uncompiled proof candidates, not a completed or kernel-certified Lemma 3.4.
+
+## V112 — quantitative Weyl alternative (advanced partial, not a full proof)
+
+Source: paper Lemma 4.3, pp.16–18. New components in `PaperWeylReturns`, `PaperWeylSubspace` and `PaperV53WeylIntegral` use the actual bilinear return pairing, rather than adding another finite proxy target.
+
+- `v112ReturnPair` is Ω(h,m) evaluated on z: `2*B z h + C (V z) (V h) - (C (V z) m - C m (V z))`. `v112_return_pair_skew`, `v112_short_return_skew_zero` and `v112_actual_return_span` connect the antisymmetrization and integral obstruction to isotropy of the real span of short return lattice directions. Small return pairings and integrality remain explicit. `v112_small_pair` obtains a small pairing from a continuous-linear functional norm bound.
+- `v112_geometric_minimum_gap` constructs an empty gap among the d+1 geometric intervals using only the d successive minima and a finite pigeonhole argument. `v112_product_to_individual` is the scalar step converting a product upper bound and opposite-minimum lower bounds into an individual upper bound; it does not prove Minkowski's theorem or polar transference.
+- `v112_floor_bin` constructs actual torus bins using integer floors. `v112_sampled_torus_return` uses M+1 samples with M>=q^d to produce a t in [b/M,b] and an integer vector m with coordinatewise |t*v_i-m_i|<=1/q. No upper bound on v is assumed. The geometric scaling from these sampled returns into the selected lattice body still needs integration.
+- `v112EffectivePair`, `v112_effective_return_identity`, `v112_effective_return_bound` isolate the precise effective quadratic pairing and its two slow correction terms. `v112_sample_column_bound` removes the sampling factor t with the lower bound b/M. These are conditional on the actual fast/slow splitting and slow estimates.
+- `v112FourierSample`, `v112_fourier_error`, `v112_fourier_lipschitz` give actual Fourier-integral norm perturbation and the first-moment Lipschitz estimate for unit characters under the stated integrability and character-difference hypotheses. The chart-specific L1 translation error, Haar translation covariance, the concrete Plancherel and ball-volume bounds, and their quantitative assembly remain open.
+
+Remaining for Lemma 4.3: construct the quantitative short-return threshold for the actual Gevrey chart; prove the lattice/polar successive-minima transference and the determinant-volume argument; construct the bounded-height rational orthogonal projector and prove the slow V bound; combine the actual sampled returns and effective quadratic estimates to bound Lambda* with the required quasipolynomial dependence; formulate and prove the exact full analytic Lemma 4.3 target (the original catalog entry remains a finite model). Handle d=0 within that exact statement. Do not treat the new conditional estimates as the entire Weyl alternative. V113 (LSS) and later milestones remain open. The strict unconditional main-theorem gate is unchanged.
+
+Independent exact-arithmetic Python checks (seed 112): 4,948 retained masks, 8,100 inheritance checks, 45,617 birth containments, 500 minimum gaps, 300 sample spacings, 300 torus residuals, 500 effective quadratic identities and 500 return skew identities (60,765 checks). These are finite mathematical model checks, not Lean compilation. The pinned toolchain is absent; the build preflight reported missing Elan. New proof bodies and requested axiom audits are uncompiled. No claim of kernel certification is made.

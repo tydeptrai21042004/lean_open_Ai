@@ -38,3 +38,60 @@ theorem v53_integrated_sample_propagation {X : Type*} [MeasurableSpace X]
     (u j) e (hF j hj.le) (hE j hj) (hid j hj) (herror j hj)⟩
 
 end OpenAI086
+
+namespace OpenAI086
+open MeasureTheory
+
+/-! V112: transfer an L¹ translation error through an actual Fourier
+integral. The Haar translation and character covariance identities are
+explicit inputs; this does not prove the chart-specific L¹ error. -/
+
+/-- Fourier integral with a unit-modulus character. Keeping the
+character abstract allows the same lemma for the paper's real coordinates. -/
+noncomputable def v112FourierSample {X E : Type*} [MeasurableSpace X]
+    (μ : Measure X) (F : X → ℂ) (χ : E → X → ℂ) (ξ : E) : ℂ :=
+  ∫ x, F x * χ ξ x ∂μ
+
+/-- Unit-modulus Fourier multipliers do not enlarge the L¹ error. -/
+theorem v112_fourier_error {X E : Type*} [MeasurableSpace X] (μ : Measure X)
+    (F G : X → ℂ) (χ : E → X → ℂ) (ξ : E)
+    (hχ : ∀ x, ‖χ ξ x‖ = 1)
+    (hF : Integrable (fun x => F x*χ ξ x) μ)
+    (hG : Integrable (fun x => G x*χ ξ x) μ)
+    (e : ℝ) (he : (∫ x, ‖F x-G x‖ ∂μ) ≤ e) :
+    ‖v112FourierSample μ F χ ξ-v112FourierSample μ G χ ξ‖ ≤ e := by
+  unfold v112FourierSample
+  rw [← integral_sub hF hG]
+  calc
+    _ ≤ ∫ x, ‖F x*χ ξ x-G x*χ ξ x‖ ∂μ := norm_integral_le_integral_norm _
+    _ = ∫ x, ‖F x-G x‖ ∂μ := by
+      apply integral_congr_ae
+      exact Filter.Eventually.of_forall (fun x => by rw [← sub_mul,norm_mul,hχ x,mul_one])
+    _ ≤ e := he
+
+/-- A pointwise character-difference bound yields Fourier Lipschitz
+control from the first absolute moment. This is the step before the
+Fourier-ball packing argument. -/
+theorem v112_fourier_lipschitz {X E : Type*} [MeasurableSpace X] [MetricSpace E]
+    (μ : Measure X) (F : X → ℂ) (χ : E → X → ℂ) (w : X → ℝ)
+    (hw : Integrable (fun x => ‖F x‖*w x) μ)
+    (hF : ∀ ξ, Integrable (fun x => F x*χ ξ x) μ)
+    (hc : ∀ ξ η x, ‖χ ξ x-χ η x‖ ≤ w x*dist ξ η)
+    (D : ℝ) (hD : (∫ x, ‖F x‖*w x ∂μ) ≤ D) :
+    ∀ ξ η, ‖v112FourierSample μ F χ ξ-v112FourierSample μ F χ η‖ ≤ D*dist ξ η := by
+  intro ξ η
+  unfold v112FourierSample
+  rw [← integral_sub (hF ξ) (hF η)]
+  have hf := ((hF ξ).sub (hF η)).norm
+  have hg : Integrable (fun x => (‖F x‖*w x)*dist ξ η) μ := hw.mul_const _
+  calc
+    _ ≤ ∫ x, ‖F x*χ ξ x-F x*χ η x‖ ∂μ := norm_integral_le_integral_norm _
+    _ ≤ ∫ x, (‖F x‖*w x)*dist ξ η ∂μ := by
+      apply integral_mono hf hg
+      intro x
+      rw [← mul_sub,norm_mul,mul_assoc]
+      exact mul_le_mul_of_nonneg_left (hc ξ η x) (norm_nonneg _)
+    _ = (∫ x, ‖F x‖*w x ∂μ)*dist ξ η := by rw [integral_mul_const]
+    _ ≤ _ := mul_le_mul_of_nonneg_right hD dist_nonneg
+
+end OpenAI086
