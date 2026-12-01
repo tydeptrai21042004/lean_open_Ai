@@ -243,3 +243,79 @@ theorem variable_first_success_ge_one_sub_geometric
 end OpenAI086
 
 end
+
+namespace OpenAI086
+
+/-- A trial assigned to role j fails there, and passes in every role
+strictly before j. Roles after j are unrestricted. -/
+def v227FirstBad {m : ℕ} (good : Fin m → Prop) (j : Fin m) : Prop :=
+  ¬ good j ∧ ∀ i, i < j → good i
+
+/-- The first failing role is unique. -/
+theorem v227_first_bad_unique {m : ℕ} (good : Fin m → Prop)
+    {i j : Fin m} (hi : v227FirstBad good i) (hj : v227FirstBad good j) : i = j := by
+  rcases lt_trichotomy i j with h | h | h
+  · exact (hi.1 (hj.2 i h)).elim
+  · exact h
+  · exact (hj.1 (hi.2 j h)).elim
+
+/-- A failing finite trial has an actual first failing role. -/
+theorem v227_first_bad_exists {m : ℕ} (good : Fin m → Prop)
+    (hfail : ∃ j, ¬ good j) : ∃ j, v227FirstBad good j := by
+  classical
+  let bad : Finset (Fin m) := Finset.univ.filter (fun j => ¬ good j)
+  have hne : bad.Nonempty := by
+    obtain ⟨j, hj⟩ := hfail
+    exact ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj⟩⟩
+  let j := bad.min' hne
+  have hj : j ∈ bad := Finset.min'_mem bad hne
+  refine ⟨j, (Finset.mem_filter.mp hj).2, ?_⟩
+  intro i hij
+  by_contra hi
+  have hib : i ∈ bad := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩
+  exact (not_le_of_gt hij) (Finset.min'_le bad i hib)
+
+/-- Exact role-wise mask for a fixed assignment of the failed trials.
+A role passes at trials assigned to a later role, not an earlier one.
+The final successful height requires every role to pass. -/
+def v227RoleMask {m n : ℕ} (good : Fin n → Fin m → Prop)
+    (finalGood : Fin m → Prop) (assigned : Fin n → Fin m) (j : Fin m) : Prop :=
+  finalGood j ∧ (∀ t, assigned t = j → ¬ good t j) ∧
+    ∀ t, j < assigned t → good t j
+
+/-- Section 9.1: the joint first-failure event factors into independent
+role predicates, with no probability or analytical assumption. -/
+theorem v227_first_failure_role_factorization {m n : ℕ}
+    (good : Fin n → Fin m → Prop) (finalGood : Fin m → Prop)
+    (assigned : Fin n → Fin m) :
+    ((∀ t, v227FirstBad (good t) (assigned t)) ∧ (∀ j, finalGood j)) ↔
+      ∀ j, v227RoleMask good finalGood assigned j := by
+  constructor
+  · rintro ⟨hf, hs⟩ j
+    refine ⟨hs j, ?_, ?_⟩
+    · intro t ht
+      simpa only [ht] using (hf t).1
+    · intro t ht
+      exact (hf t).2 j ht
+  · intro h
+    refine ⟨?_, fun j => (h j).1⟩
+    intro t
+    exact ⟨(h (assigned t)).2.1 t rfl, fun i hi => (h i).2.2 t hi⟩
+
+/-- All failed trials followed by a successful trial admit exactly one
+assignment of first failing roles. Thus the masks partition the event. -/
+theorem v227_first_success_unique_assignment {m n : ℕ}
+    (good : Fin n → Fin m → Prop) (finalGood : Fin m → Prop)
+    (hf : ∀ t, ∃ j, ¬ good t j) (hs : ∀ j, finalGood j) :
+    ∃! a : Fin n → Fin m, ∀ j, v227RoleMask good finalGood a j := by
+  classical
+  have he : ∀ t, ∃ j, v227FirstBad (good t) j :=
+    fun t => v227_first_bad_exists (good t) (hf t)
+  choose a ha using he
+  refine ⟨a, (v227_first_failure_role_factorization good finalGood a).mp ⟨ha, hs⟩, ?_⟩
+  intro b hb
+  funext t
+  exact v227_first_bad_unique (good t)
+    (((v227_first_failure_role_factorization good finalGood b).mpr hb).1 t) (ha t)
+
+end OpenAI086

@@ -48,7 +48,7 @@ theorem v41_height_bin_explicit (d B : ℕ) (ξ : Fin d → ℝ)
   linarith [v35_height_width_bound d B hd hB]
 
 /-- The explicit two-window obstruction is kept as a negative result.
-It is not replaced by a proof of the printed, false coefficient. -/
+It is not replaced by a proof of a hypothetical false coefficient (not the printed statement). -/
 theorem v41_printed_width_obstruction (K : ℕ) :
     ∃ L : ℕ, ∃ S : Finset ℤ, K+L+1 < S.card ∧
       ∀ n ∈ S, v31LogWindow 0 n L ∨ v31LogWindow (3*(L:ℤ)) n L :=

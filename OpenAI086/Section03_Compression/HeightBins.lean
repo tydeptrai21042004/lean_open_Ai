@@ -1,7 +1,7 @@
 import OpenAI086.PaperProofs.PaperHeightFinalWrappers
 
-/-! V114: actual rational-coordinate counterexample to the printed
-Lemma 3.5(2), and explicit quantitative envelopes for the corrected
+/-! V114/V232: rational-coordinate counterexample to a hypothetical dimension-free
+annulus estimate (not the printed Lemma 3.5(2)), and sharper envelopes for the
 scalar, supremum and vector estimates. All are proof candidates until
 checked by the pinned Lean kernel. No bound on ξ or on depths is added. -/
 noncomputable section
@@ -90,7 +90,9 @@ theorem v114_actual_two_windows (L : ℕ) (hL : 0 < L) :
       v114_log_window_actual _ _ n L (by positivity) hlog hb⟩
 
 /-- No fixed additive constant K can save the coefficient one in front
-of the width log₂(2β/α)=L+1 in the printed Lemma 3.5(2). -/
+of the width log₂(2β/α)=L+1 in a hypothetical coefficient-one bound.
+The historical declaration name is retained for compatibility; the PDF has
+C(d+1)^4 multiplying BOTH logarithms, and is not refuted. -/
 theorem v114_printed_scale_bound_false (K : ℝ) :
     ∃ (L : ℕ) (ξ : Fin 2 → ℝ),
       K+Real.log (2*((2:ℝ)^L))/Real.log 2 <
@@ -231,5 +233,109 @@ theorem v114_vector_tail {I : Type*} [Fintype I] (d B h : ℕ)
     _ ≤ (v114BinBudget d B+(d:ℝ)*Real.log (h:ℝ)/(2*Real.log 2))*(4*ε) :=
       mul_le_mul_of_nonneg_right (add_le_add_right hb _) (by positivity)
     _ = _ := by ring
+
+/-! V232: paper-faithful supremum estimates and exact vector-tail semantics.
+The printed Lemma 3.5(2) already has the dimension-dependent factor
+outside the sum of logarithms. The sharper estimates below retain the
+per-packet annulus cost. -/
+
+/-- A family of finite suprema has the same explicit scalar bin budget,
+with no dependence on the number of members of the family. -/
+theorem v232_sup_height_bins {I : Type*} (d B : ℕ) (ξ : Fin d → ℝ)
+    (F : I → Finset ℝ) (hd : 1 ≤ d) (hB : 2 ≤ B)
+    (hF : ∀ i, ∀ v ∈ F i, v = 0 ∨ v34HeightValue d B ξ v) :
+    (∃ P : Finset ℝ, P.card ≤ d ∧ ∀ i, 0 < v36SupMagnitude (F i) →
+      ∃ p ∈ P, |Real.log (v36SupMagnitude (F i))/Real.log 2-p| ≤
+        v114WidthBudget d B) ∧
+    (((v36SupValues d B ξ F).image v35Bin).card : ℝ) ≤ v114BinBudget d B ∧
+    (∀ (r α β : ℝ) (l : ℕ), 0 < r → 0 < α → α ≤ β → (l=1 ∨ l=2) →
+      {n : ℤ | ∃ i, α ≤ v35Scale r l n*v36SupMagnitude (F i) ∧
+        v35Scale r l n*v36SupMagnitude (F i) ≤ β}.Finite ∧
+      ((v36Qualifying (v36SupValues d B ξ F) r α β l).card : ℝ) ≤
+        v114BinBudget d B+(d:ℝ)*((Real.log β-Real.log α)/Real.log 2)) ∧
+    (∀ (r ε : ℝ) (l : ℕ), 0 < r → 0 ≤ ε → (l=1 ∨ l=2) →
+      Summable (v35TailMax (v36SupValues d B ξ F) r l ε) ∧
+      (∑' n : ℤ, v35TailMax (v36SupValues d B ξ F) r l ε n) ≤
+        4*ε*v114BinBudget d B) := by
+  have hw := v35_height_width_bound d B hd hB
+  have hb := v114_bin_budget d B hd hB
+  obtain ⟨hc,hbins⟩ := v36_sup_log_bins d B ξ F hF
+  refine ⟨?_,hbins.trans hb,?_,?_⟩
+  · obtain ⟨P,hP,hcover⟩ := hc
+    refine ⟨P,hP,?_⟩
+    intro i hi
+    obtain ⟨p,hp,hclose⟩ := hcover i hi
+    exact ⟨p,hp,hclose.trans hw⟩
+  · intro r α β l hr hα hab hl
+    have hlpos : 0 < l := by rcases hl with h|h <;> omega
+    refine ⟨v36_sup_qualifying_finite d B l ξ F hF r α β hr hα hab hlpos,?_⟩
+    have hc := v36_sup_scale_count d B l ξ F r α β hr hα hab hlpos
+    let U := (Real.log β-Real.log α)/Real.log 2
+    have hu : 0 ≤ U := div_nonneg (sub_nonneg.mpr (Real.log_le_log hα hab)) (by positivity)
+    have hW := v34_width_nonneg d B
+    have hdiv : (2*v34Width d B+U)/(l:ℝ) ≤ 2*v34Width d B+U := by
+      rcases hl with h|h
+      · simp [h]
+      · rw [h]; norm_num <;> linarith
+    change _ ≤ v114BinBudget d B+(d:ℝ)*U
+    calc
+      _ ≤ (d:ℝ)*((2*v34Width d B+U)/(l:ℝ)+1) := hc
+      _ ≤ (d:ℝ)*(2*v34Width d B+U+2) :=
+        mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+      _ = (d:ℝ)*(2*v34Width d B+2)+(d:ℝ)*U := by ring
+      _ ≤ _ := add_le_add_right hb _
+  · intro r ε l hr he hl
+    obtain ⟨hs,ht⟩ := v36_sup_real_tail d B ξ F hF r ε l hr he hl
+    refine ⟨hs,ht.trans ?_⟩
+    calc
+      _ ≤ v114BinBudget d B*(4*ε) := mul_le_mul_of_nonneg_right hb (by positivity)
+      _ = _ := by ring
+
+/-- The vector-tail maximum is exactly the nonnegative least upper bound
+of the eligible scaled norms from the original indexed family. -/
+theorem v232_vector_tail_characterization {I : Type*} [Fintype I]
+    (h l : ℕ) (a : I → Fin h → ℝ) (r ε M : ℝ) (n : ℤ) :
+    v35TailMax (v35VectorValues h a) r l ε n ≤ M ↔
+      0 ≤ M ∧ ∀ i, v35Scale r l n*v35VectorNorm h (a i) ≤ ε →
+        v35Scale r l n*v35VectorNorm h (a i) ≤ M := by
+  classical
+  constructor
+  · intro hm
+    have hM := (v35_tail_nonneg (v35VectorValues h a) r l ε n).trans hm
+    refine ⟨hM,?_⟩
+    intro i hi
+    by_cases hp : 0 < v35VectorNorm h (a i)
+    · have hv : v35VectorNorm h (a i) ∈ v35VectorValues h a := by
+        unfold v35VectorValues
+        exact Finset.mem_filter.mpr ⟨Finset.mem_image.mpr ⟨i,Finset.mem_univ _,rfl⟩,hp⟩
+      exact (v35_tail_dominates _ r l ε n _ hv hi).trans hm
+    · have hz : v35VectorNorm h (a i) = 0 :=
+        le_antisymm (le_of_not_gt hp) (Real.sqrt_nonneg _)
+      simpa [hz] using hM
+  · rintro ⟨hM,hm⟩
+    by_cases hp : 0 < v35TailMax (v35VectorValues h a) r l ε n
+    · obtain ⟨v,hv,he,hval⟩ := v35_tail_witness _ r l ε n hp
+      unfold v35VectorValues at hv
+      obtain ⟨i,_,hi⟩ := Finset.mem_image.mp (Finset.mem_filter.mp hv).1
+      rw [hval,← hi]
+      apply hm i
+      rwa [hi]
+    · exact (le_of_not_gt hp).trans hM
+
+/-- Actual log packets expressed as intervals with left endpoints.
+Their width is twice the radius; the arbitrary frequency is unchanged. -/
+theorem v232_scalar_interval_cover (d B : ℕ) (ξ : Fin d → ℝ)
+    (hd : 1 ≤ d) (hB : 2 ≤ B) :
+    ∃ P : Finset ℝ, P.card ≤ d ∧ ∀ v, v34HeightValue d B ξ v →
+      ∃ p ∈ P, p ≤ Real.log v/Real.log 2 ∧
+        Real.log v/Real.log 2 ≤ p+2*v114WidthBudget d B := by
+  classical
+  obtain ⟨P,hP,hcover⟩ := (v114_scalar_height_bins d B ξ hd hB).1
+  refine ⟨P.image (fun p => p-v114WidthBudget d B),
+    Finset.card_image_le.trans hP,?_⟩
+  intro v hv
+  obtain ⟨p,hp,hclose⟩ := hcover v hv
+  rw [abs_le] at hclose
+  refine ⟨p-v114WidthBudget d B,Finset.mem_image.mpr ⟨p,hp,rfl⟩,?_,?_⟩ <;> linarith
 
 end OpenAI086

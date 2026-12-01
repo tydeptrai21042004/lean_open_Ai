@@ -972,3 +972,56 @@ It explicitly does NOT assert that Theorem 1.1 is proved.
 #print axioms OpenAI086.v223_double_increment
 #print axioms OpenAI086.v225_actual_cutoff
 #print axioms OpenAI086.v224_complex_submodule_rolling
+
+-- V227: corrected manuscript subarguments (source candidates until checked).
+#print axioms OpenAI086.v36_actual_qualifying_count
+#print axioms OpenAI086.v227_pre_path_current
+#print axioms OpenAI086.v227_pre_primary_subset_current_radii
+#print axioms OpenAI086.v227_private_residual_weighted_energy
+#print axioms OpenAI086.v227_first_bad_exists
+#print axioms OpenAI086.v227_first_failure_role_factorization
+#print axioms OpenAI086.v227_first_success_unique_assignment
+
+-- V228: paper-level statement candidates; #check does not prove the goals.
+#check OpenAI086.V228Lemma21VectorGoal
+#check OpenAI086.V228Chart.complexity
+#check OpenAI086.V228Lemma85Goal
+#check OpenAI086.V228HarmonicGoal
+#check OpenAI086.V228Lemma86CorrectedGoal
+#print axioms OpenAI086.v228_chart_bound
+#check OpenAI086.V228Lemma31Goal
+#print axioms OpenAI086.v228_lemma31_candidate
+
+-- V229: direct manuscript Section 2 estimates and reductions.
+#print axioms OpenAI086.v229_lemma21_vector
+#print axioms OpenAI086.v229_CN_regularized_spec
+#print axioms OpenAI086.v229_uniform_local_iff
+#print axioms OpenAI086.v229_normalized_implies_uniform
+#print axioms OpenAI086.v229_uniform_implies_main
+
+-- V230: actual local active-mask bounds and joint nested-prefix estimate.
+#print axioms OpenAI086.Native.paper_cell_lemma32
+#print axioms OpenAI086.v230_masked_synthesis
+#print axioms OpenAI086.v230_masked_memLp
+#print axioms OpenAI086.v230_masked_projection_bound
+#print axioms OpenAI086.v230_masked_refit_unique
+#print axioms OpenAI086.v230_masked_scalar_moment
+#print axioms OpenAI086.v230_lemma33
+
+-- V231: actual birth-local mixed words and finite-variation averaging.
+#print axioms OpenAI086.v231_compression_constant_mono
+#print axioms OpenAI086.v231_integrated_birth_compression
+
+-- V232: sharper actual height estimates; PDF grouping confirmed.
+#print axioms OpenAI086.v232_sup_height_bins
+#print axioms OpenAI086.v232_vector_tail_characterization
+#print axioms OpenAI086.v232_scalar_interval_cover
+
+-- Revisited V232: actual terminal regrouping and integrability.
+#print axioms OpenAI086.v232_remainder_integrable
+#print axioms OpenAI086.v232_terminal_residual_coordinate
+#print axioms OpenAI086.v232_terminal_integrand_five
+#print axioms OpenAI086.v232_terminal_integral_five
+#print axioms OpenAI086.v232_terminal_cost_bound
+#print axioms OpenAI086.v232_terminal_cost_tendsto
+#print axioms OpenAI086.v225_cutoff_data

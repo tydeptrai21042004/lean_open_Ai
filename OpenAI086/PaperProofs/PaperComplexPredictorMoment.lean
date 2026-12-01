@@ -63,3 +63,41 @@ theorem v34_predictor_increment_energy (ε : ℝ) (u v : ℂ) (hε : 0 ≤ ε) :
       nlinarith [mul_le_mul_of_nonneg_left hh hε]
 
 end OpenAI086
+
+noncomputable section
+namespace OpenAI086
+open scoped BigOperators
+
+/-- Write the corrected predictor moment in terms of the actual private
+output and input mean, rather than the coefficient. This is the complex
+square-energy bound needed when the private input is not zero. -/
+theorem v227_private_residual_increment_energy (ε : ℝ) (u v p q : ℂ)
+    (hε : 0 ≤ ε) :
+    ‖(Real.sqrt ε : ℂ) * ((v-q)-(u-p))‖^2 ≤
+      2*ε*(‖v-u‖^2+‖q-p‖^2) := by
+  have he : (v-q)-(u-p) = (v-u)-(q-p) := by ring
+  rw [he]
+  exact v34_predictor_increment_energy ε (v-u) (q-p) hε
+
+/-- Sum over actual disjoint-cell weights. Here u,v are private output
+coordinates and p,q are private-input conditional means at the two depths.
+The private-input contribution cannot be discarded without a hypothesis. -/
+theorem v227_private_residual_weighted_energy {ι : Type*} (S : Finset ι)
+    (ε : ℝ) (hε : 0 ≤ ε) (w : ι → ℝ) (hw : ∀ i ∈ S, 0 ≤ w i)
+    (u v p q : ι → ℂ) :
+    (∑ i ∈ S, w i * ‖(Real.sqrt ε : ℂ)*((v i-q i)-(u i-p i))‖^2) ≤
+      2*ε*((∑ i ∈ S, w i * ‖v i-u i‖^2) +
+        (∑ i ∈ S, w i * ‖q i-p i‖^2)) := by
+  calc
+    _ ≤ ∑ i ∈ S, w i * (2*ε*(‖v i-u i‖^2+‖q i-p i‖^2)) := by
+      apply Finset.sum_le_sum
+      intro i hi
+      exact mul_le_mul_of_nonneg_left
+        (v227_private_residual_increment_energy ε (u i) (v i) (p i) (q i) hε) (hw i hi)
+    _ = _ := by
+      rw [← Finset.sum_add_distrib, Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      ring
+
+end OpenAI086

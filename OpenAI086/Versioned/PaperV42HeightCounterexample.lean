@@ -58,7 +58,7 @@ theorem v42_window_is_qualifying (L : ℕ) (n : ℤ) (k : ℕ)
     nlinarith [mul_nonneg h1 hlog.le]
 
 /-- For any fixed additive natural bound K, the *actual* qualifying
-set exceeds K+L+1. This refutes the printed coefficient-one estimate
+set exceeds K+L+1. This refutes a hypothetical coefficient-one estimate (not the PDF)
 with d=B=2, even though the frequency vector is finite dimensional. -/
 theorem v42_actual_height_obstruction (K : ℕ) :
     ∃ L : ℕ, K+L+1 <

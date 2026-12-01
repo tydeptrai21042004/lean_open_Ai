@@ -19,7 +19,8 @@ def v114ExceptionalBlock (d B : ℕ) (ξ : Fin d → ℝ)
 
 /-- A whole packet contributes at most five K-spaced starts if its
 width plus twice the gap log is at most K. The proof uses the packet
-cover, not the incorrect dimension-free annulus bound in Lemma 3.5(2). -/
+cover, not a hypothetical dimension-free annulus bound. The actual Lemma 3.5(2)
+already has a dimension-dependent multiplier. -/
 theorem v114_exceptional_block_count (d B : ℕ) (ξ : Fin d → ℝ)
     (R K τ : ℝ) (hK : 0 < K) (hτ : 0 ≤ τ)
     (hgap : 2*v34Width d B+2*τ ≤ K)

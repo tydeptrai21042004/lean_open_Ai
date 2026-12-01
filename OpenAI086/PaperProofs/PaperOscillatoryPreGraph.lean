@@ -93,3 +93,48 @@ theorem v22_fourier_pair_budget {I : Type*} [Fintype I]
     _ ≤ _ := add_le_add_right (mul_le_mul_of_nonneg_right hcoeff hA) _
 
 end OpenAI086
+
+namespace OpenAI086
+
+/-- Equation (22): every PRE path on a retained cell is also a CURRENT
+path on that cell, when the CURRENT threshold is at least the PRE one.
+The two graphs use the same shift set and frozen mode list. -/
+theorem v227_pre_path_current {M : Type*} (J shifts : Set ℝ) (A B : ℝ)
+    (λ γ : M → ℝ) (hAB : A ≤ B) {m m' : M}
+    (h : Relation.ReflTransGen (v22PreEdge J shifts A λ γ) m m') :
+    Relation.ReflTransGen (v22PreEdge J shifts B λ γ) m m' := by
+  induction h with
+  | refl => exact Relation.ReflTransGen.refl
+  | tail _ he ih =>
+      exact ih.tail (v22_pre_edge_persistent J J shifts shifts A B λ γ _ _
+        (fun _ hx => hx) (fun _ hx => hx) hAB he)
+
+/-- Taking the primary-label image of the actual graph component preserves
+PRE ⊆ CURRENT, including at the final spatial position of a chain.
+The inequality of the two thresholds follows from the block radii. -/
+theorem v227_pre_primary_subset_current {M V : Type*} (J shifts : Set ℝ)
+    (A B : ℝ) (λ γ : M → ℝ) (primary : M → V) (m : M) (hAB : A ≤ B) :
+    primary '' {u | Relation.ReflTransGen (v22PreEdge J shifts A λ γ) m u} ⊆
+    primary '' {u | Relation.ReflTransGen (v22PreEdge J shifts B λ γ) m u} := by
+  rintro v ⟨u, hu, rfl⟩
+  exact ⟨u, v227_pre_path_current J shifts A B λ γ hAB hu, rfl⟩
+
+/-- A positive smaller CURRENT radius gives the larger CURRENT threshold
+in the exact radius convention of Equation (22). -/
+theorem v227_current_threshold (Ξ rv rt : ℝ) (hΞ : 0 ≤ Ξ)
+    (ht : 0 < rt) (htr : rt ≤ rv) : Ξ / rv ≤ Ξ / rt := by
+  have hv : 0 < rv := ht.trans_le htr
+  apply (div_le_div_iff₀ hv ht).mpr
+  exact mul_le_mul_of_nonneg_left htr hΞ
+
+/-- Actual primary inclusion using the paper's two radii. No extra terminal
+inclusion assumption is required at a block where (22) is instantiated. -/
+theorem v227_pre_primary_subset_current_radii {M V : Type*} (J shifts : Set ℝ)
+    (Ξ rv rt : ℝ) (λ γ : M → ℝ) (primary : M → V) (m : M)
+    (hΞ : 0 ≤ Ξ) (ht : 0 < rt) (htr : rt ≤ rv) :
+    primary '' {u | Relation.ReflTransGen (v22PreEdge J shifts (Ξ / rv) λ γ) m u} ⊆
+    primary '' {u | Relation.ReflTransGen (v22PreEdge J shifts (Ξ / rt) λ γ) m u} :=
+  v227_pre_primary_subset_current J shifts _ _ λ γ primary m
+    (v227_current_threshold Ξ rv rt hΞ ht htr)
+
+end OpenAI086

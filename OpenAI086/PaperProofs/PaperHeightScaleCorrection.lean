@@ -1,7 +1,8 @@
 import Mathlib
 import OpenAI086.Finite.FiniteMultifamilyStops
 
-/-! Lemma 3.5(2) has an omitted dimension factor. The log-coordinate
+/-! The hypothetical dimension-free annulus bound is false; the printed Lemma
+3.5(2) already multiplies both logarithms by C(d+1)^4. The log-coordinate
 counterexample below is exact. The corrected covering estimate is stated
 for actual integer scales; rational packet construction is separate. -/
 namespace OpenAI086
@@ -44,7 +45,7 @@ theorem v31_two_scale_windows (L : ℕ) (hL : 0 < L) :
       unfold v31LogWindow
       omega
 
-/-- No fixed additive constant can give the printed coefficient one in
+/-- No fixed additive constant can give a hypothetical coefficient one in
 front of the logarithmic annulus width, even for d=B=2. -/
 theorem v31_no_dimension_free_width (K : ℕ) :
     ∃ L : ℕ, ∃ S : Finset ℤ,

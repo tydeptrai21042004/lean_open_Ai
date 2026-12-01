@@ -1,3 +1,92 @@
+# V232 — Lemma 3.5 (uncompiled source candidates)
+
+The rendered PDF p.13 states C(d+1)^4(log(2B)+log(2β/α)), with the
+dimension factor multiplying both logarithms. Earlier errata claims about
+this formula were based on flattened PDF text and are withdrawn. The
+two-window counterexample remains valid for the hypothetical bound K+log₂(2β/α),
+not for the actual paper. Historical declaration names remain for compatibility.
+The existing sharper bounds and downstream packet applications are retained.
+V232 adds the explicit supremum assembly, exact vector-tail characterization,
+and scalar interval-cover formulation in the existing HeightBins module.
+No kernel certification is claimed. The V226 compiler gate remains mandatory.
+
+# V228 — manuscript-level statement targets (partial, uncompiled)
+
+This cumulative patch does not certify V226 or V227. It introduces a single
+new Lean module `OpenAI086/PaperTargets/ExactStatements.lean` containing:
+
+* Lemma 2.1 vector-valued local norms and integral estimate target.
+* Lemma 3.1 finite-generation packing target linked to the existing proof.
+* Definition 4.1 rational chart matrix, unrestricted real frequencies,
+  actual lattice sum, smooth amplitude and coordinate Gevrey bounds;
+  a pointwise amplitude estimate candidate (not the full chart calculus).
+* Lemma 8.5 arbitrary nested finite-set statement and harmonic bound target.
+* Lemma 8.6 corrected finite chain statement with explicit endpoint inclusion.
+
+The statement forms still need kernel elaboration and manuscript-equivalence
+review, including coordinate partials vs. multi-index derivatives and the
+reduction of real cardinality caps to natural ones. `V228Lemma85Goal`,
+`V228HarmonicGoal`, `V228Lemma86CorrectedGoal` and `V228Lemma21VectorGoal` are
+unproved obligations. The corrected 8.6 graph application remains open.
+
+Run `python3 scripts/audit_v228_targets.py` for the 59-item static inventory
+(`.verification/v228/target_inventory.json`). It labels model mappings and
+records individually classified candidates without inferring proof completion.
+Run `python3 scripts/verify_v226.py --bootstrap` for the cumulative verification
+pipeline. No proof status is upgraded before Lean/Lake succeeds. V228 remains
+partial; do not proceed to later certification milestones on a static pass.
+
+# V227 — manuscript corrections (source candidates; V226 gate pending)
+
+This cumulative patch preserves the pinned toolchain and existing modules.
+It extends three existing Lean files, rather than introducing new modules.
+
+- Lemma 3.5(2), pp. 13–14: retain the existing corrected actual rational-height
+  scale count `v36_actual_qualifying_count`. The width cost is paid once per logarithmic packet. V232 PDF review
+  confirms the original statement already includes the dimension factor. Added an explicit axiom audit request.
+  The exact-arithmetic tests exercise actual coordinate evaluations and
+  integer-scale windows; the source proof still needs elaboration.
+- Lemma 5.3, pp. 32–33: the physical moment is sqrt(epsilon) times the
+  difference of the private output coordinate and private input mean. The
+  complex weighted increment estimate retains both contributions. Full
+  conditional-expectation and delayed tensor-replacement estimates remain open.
+- Lemma 8.6, pp. 67, 70: the final P subset C follows from the common frozen
+  mode list, shift set and PRE/CURRENT thresholds in (22), by path inclusion
+  and taking the primary image. New lemmas prove that implication for the
+  actual derivative edge predicate. Identifying all P/C lists with those
+  components in the chronological chain remains to be done.
+- Section 9.1, p. 78: a role must pass at trials assigned to a later role,
+  fail at trials assigned to itself, and pass at the final successful trial.
+  The first-failure event has an exact role-wise factorization and unique
+  assignment for arbitrary finite arity and trial count. The probabilistic
+  and analytical applications are still separate obligations.
+
+Run `python3 scripts/verify_v226.py --bootstrap` to execute source and model
+checks, the actual pinned Lean build, and the selected-declaration axiom audit.
+V226 has not been certified locally: Lean and Lake are absent. V227 is not
+claimed complete. No new paper item or main theorem is certified by this patch.
+
+---
+
+# V226 — baseline verification (blocked, not certified)
+
+Run `python3 scripts/verify_v226.py --bootstrap` on a network-enabled Linux
+machine, or `python3 scripts/verify_v226.py` with the pinned toolchain installed.
+The runner executes the static audit, V225 model regressions, existing pinned
+build and requested-declaration axiom audit, stopping on the first failed stage.
+It records a fresh report and logs in `.verification/v226/`. The first compiler
+diagnostic is preserved when available. `baseline_verified` is set only after
+both the build and requested-declaration audit succeed; it never certifies the
+paper or the main theorem.
+
+Local execution: static audit passed (356 modules, 59 mapped items); all 1300
+V225 model checks passed; exit 2 because Lean/Lake are missing. GitHub DNS was
+unavailable, so no elaboration repairs or new mathematical proofs are claimed.
+Do not mark V226 or any later mathematical result verified until the baseline builds and the audit passes.
+The existing Lean source and dependency pins remain unchanged.
+
+---
+
 # V225 — greedy fitting and actual chronological cutoff (source candidate)
 
 Continuation of V220. This is not a completed paper formalization. No new
@@ -772,7 +861,7 @@ V94 adds three native modules following Lemma 2.4 on pp. 4–5:
 
 All V94 declarations are uncompiled proof candidates. Lean and Lake are not installed in the current authoring environment. The use of Mathlib lemma names, tactic searches and elaboration has not been verified. A successful build and axiom audit are required; no completed machine-verified result is claimed. The full exponent polytope of Lemma 2.1, the Gevrey kernel and principal-value reconstruction, Lemma 3.4, and the analytic dependencies of Proposition 2.3 remain open. No new finite proxy target or explicit axiom is introduced.
 
-The original main theorem and bounded extension targets remain in `PaperStatement.lean` and `PaperV41MainGoal.lean`. There is no unconditional native proof of the main theorem yet. The exact LSS inverse theorem, full interpolation, compression, adaptive localization, weighted maximal estimates, side/core counting, and final absorption remain incomplete. The printed Lemma 3.5(2) needs the dimension factor correction; the terminal inclusion in Lemma 8.6 must be justified. The LSS interface remains an external assumption.
+The original main theorem and bounded extension targets remain in `PaperStatement.lean` and `PaperV41MainGoal.lean`. There is no unconditional native proof of the main theorem yet. The exact LSS inverse theorem, full interpolation, compression, adaptive localization, weighted maximal estimates, side/core counting, and final absorption remain incomplete. V232 PDF review confirms Lemma 3.5(2) needs no dimension-factor correction; the terminal inclusion in Lemma 8.6 must be justified. The LSS interface remains an external assumption.
 
 The archive contains source and build configuration only. All original V91 mathematical modules are retained; the two aggregate entrypoints import/check the V92–V94 additions. Static import checks are not kernel verification. Lean and Lake were unavailable in the authoring environment and dependency fetching was blocked by network/DNS access; no successful build is claimed. Build with the pinned toolchain, and inspect the V92–V94 `#print axioms` output after successful compilation. Even a successful development build would not certify the whole paper until the original main theorem is established without paper-specific hypotheses.
 
@@ -925,7 +1014,7 @@ See [V113 progress and remaining obligations](docs/V113_PROGRESS.md). Seven unco
 
 ## V114 — corrected height bins and exceptional block estimate (uncompiled)
 
-See [V114 progress](docs/V114_PROGRESS.md). The actual rational-evaluation counterexample to the printed Lemma 3.5(2) is now represented by a source proof candidate, along with corrected quantitative scalar and vector bounds and a packet-based exceptional-block count for Lemma 8.2. The existing V31–V36 results are preserved. The original paper's dimension-free annulus-width term is false, and no literal full-paper certification is claimed. Static and arithmetic checks pass; the Lean kernel remains unavailable.
+See [V114 progress](docs/V114_PROGRESS.md). The actual rational-evaluation counterexample to a hypothetical dimension-free annulus bound (not the printed Lemma 3.5(2)) is now represented by a source proof candidate, along with corrected quantitative scalar and vector bounds and a packet-based exceptional-block count for Lemma 8.2. The existing V31–V36 results are preserved. The hypothetical dimension-free annulus-width term is false; the original PDF does not assert it, and no literal full-paper certification is claimed. Static and arithmetic checks pass; the Lean kernel remains unavailable.
 
 ## V115 — chart translation and uniform Fourier return threshold (uncompiled)
 
@@ -1005,3 +1094,57 @@ bash scripts/verify_requested_axioms.sh
 ## V202 partial — uniform reserves and local combination count
 
 See [V202 progress](docs/V202_PROGRESS.md). Corrects the transcription of the seventh power of the cover budget on p.87; develops uniform finite-neighborhood reserves, actual per-role growth, local slab counting and future-key restrictions. The uniform geometric theorem, full paper and kernel verification remain incomplete.
+
+### V229 — Section 2 statement-to-proof connections
+
+This cumulative source revision adds five manuscript-facing proof candidates in
+`OpenAI086/PaperTargets/ExactStatements.lean`, without creating a new Lean module.
+
+* `v229_lemma21_vector` chooses the constant before the value spaces, then
+  applies the existing scalar local estimate to the complex embeddings of the
+  pointwise norms. The reciprocal-exponent polytope and extended-real norm
+  cases are inherited from `Native.v99_lemma21_scalar`.
+* `v229_CN_regularized_spec` gives the defining local estimate with
+  `C_N + ε` for every `ε > 0`, including the infinite maximal-integral case.
+  The exact finite-denominator estimate remains `Native.CN_spec_finite_native`.
+* `v229_uniform_local_iff` connects the infimum-based Theorem 2.2 target to
+  the actual uniform local inequality over finite collections; the forward
+  implication uses a harmless positive slack of one.
+* `v229_normalized_implies_uniform` and `v229_uniform_implies_main` connect
+  the two implications of Lemma 2.4 at the manuscript-facing targets.
+
+These are source candidates until the pinned Lean/Mathlib build and axiom
+checks succeed. The regularized specification does not claim attainment of
+`C_N` when the maximal integral is infinite. Proposition 2.3 remains open;
+Theorem 2.2 and Theorem 1.1 are not established unconditionally. The earlier
+V226 compiler blocker and V227/V228 outstanding obligations remain unchanged.
+Run `python3 scripts/verify_v226.py --bootstrap` to verify the cumulative code.
+
+### V230 — Lemmas 3.1–3.3 (uncompiled proof candidates)
+
+The existing `v228_lemma31_candidate` represents both length and cost packing.
+Lemma 3.2 now has candidates for an arbitrary active subset of a finite global
+label set: synthesis, actual L² membership, D^5 normalized projection bound,
+unique zero-extended coefficients, and the scalar residual moment on active
+labels. Only the active cardinality is bounded by D; the ambient dimension
+is unrestricted. The new proofs reuse the V109 cut-mask and actual Bochner
+projection estimates. Lemma 3.3 reuses `v43_lemma33`, with both conclusions
+and the exact binary envelope, for actual nested orthogonal projections.
+
+No Lean compilation or axiom verification has been obtained in this environment.
+V226 remains blocked, and none of these candidates is certified. V231 should
+connect the actual active masks and inherited projections to Lemma 3.4, rather
+than introduce additional standalone model variants.
+
+
+## V231 — Birth-local compression and integration (Lemma 3.4)
+
+The existing `v212_subtree_birth_compression` already supplies a candidate for the actual pointwise mixed-word bound on retained dyadic cells, with birth-supported columns, ordinary Lebesgue L², no ambient label-count bound, and the explicit constant `(2048 * (m+1)^3 * log(2D))^(2*(m+1))`. V231 reuses that chain rather than rebuilding the stopping argument. `v231_compression_constant_mono` extends the same envelope to shorter words (omitted identity factors). `v231BirthWord` names the actual local mixed composition, and `v231_integrated_birth_compression` derives the averaged row bound using V212 and the weighted Bochner row estimate, not an assumed pointwise row bound. Mask families and word lengths may vary with the integration parameter, with the same column budget and maximum word length. The cost is the integral of the absolute complex density against a positive control measure. The theorem assumes integrability of the input words after weighting and of the row images; the latter is automatic mathematically for continuous linear rows but is explicit in the candidate. For a finite positive measure, the density is 1, and for a polar representation the density has modulus 1. Existence of a polar representation for an arbitrary complex measure is not established here.
+
+All new and reused Lean proof scripts remain uncompiled until the pinned toolchain and Mathlib build are available. The static inventory now links Lemma 3.4 to these proof candidates, not to a verified certificate. V231 is not marked complete; check the entire V212 dependency chain, the exact finite-measure interface and the original hypotheses before certification. No new Lean module, custom axiom or altered theorem target is introduced.
+
+## V232 review — closing existing obligations (no new milestone)
+
+The chronological cutoff no longer assumes integrability of the whole terminal remainder: `v232_remainder_integrable` derives it from the original integrand and finite pair integrands using the exact expansion. `v225_actual_cutoff` and `v225_cutoff_data` now omit this redundant premise. The five terminal contributions are actual real-line local forms (all residuals or one full fit and three residuals). The new exact regrouping, cost bound and squeeze-limit candidates show that a common error e tending to zero on a fixed finite tree yields terminal cost at most `5*e*sum_I |I|`, hence convergence. The per-form integrability and decay still need to be derived from Section 5; the leading 12-level cost and uniform later tuple estimates still need Sections 5–10. No proof of V219ExpansionInput, Proposition 2.3 or Theorem 2.2 is claimed.
+
+The V231 averaging candidate now derives row-image integrability via continuity of the row maps instead of accepting it as an extra premise. The general complex-measure polar representation remains open. The mathematical verification of Lemmas 2.4 and 3.1–3.5 remains blocked pending the pinned Lean/Mathlib build. Run `python3 scripts/verify_v226.py --bootstrap` and retain the build and requested-axiom logs. The new exact-integer test is only a regression check of the algebraic regrouping, not a kernel certificate.

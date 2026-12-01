@@ -1,8 +1,7 @@
 import OpenAI086.Versioned.PaperV41Section3
 
 /-! Lemma 8.2, first assertion. Apply the logarithmic packet cover from
-Lemma 3.5(1) to the actual K-spaced block schedule. The erroneous printed
-scale-count assertion 3.5(2) is not used. -/
+Lemma 3.5(1) to the actual K-spaced block schedule. The packet cover alone suffices; the printed scale count is valid. -/
 noncomputable section
 namespace OpenAI086
 open scoped BigOperators
