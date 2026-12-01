@@ -1,3 +1,184 @@
+# V225 — greedy fitting and actual chronological cutoff (source candidate)
+
+Continuation of V220. This is not a completed paper formalization. No new
+axioms are introduced. Lean kernel verification is blocked locally by the
+missing Elan/Lean/Lake toolchain. Static and model tests are not certification.
+
+## Changes
+
+- `Section05_Adaptive/GreedyTermination.lean`: constructs the actual projection
+  onto a finite selected set in a complex Hilbert space; proves nested energy,
+  contraction, moment-triggered insertion gain, finite greedy termination and a
+  local fit from a detection implication. This is a single-space argument; the
+  private birth labels, simultaneous refits and inherited dyadic tree still need
+  to be constructed from Lemma 4.12.
+- `Section05_Adaptive/PairComparison.lean`: groups the terminal single-increment
+  terms into four slots, proves staggered pair comparison and residual pair
+  bounds for a complex bilinear form. Still requires analytic norm tests and
+  uniform rates, plus the actual local bilinear form construction.
+- `Section07_08_Sides/RollingEnergy.lean`: adds the actual complex-submodule
+  rolling projection estimate using Mathlib orthogonal projections.
+- `Section10_Completion/ChronologicalCutoff.lean`: constructs actual tuple and
+  remainder costs via the chronological Bochner integrals and derives the
+  triangular cutoff inequality. Constructs V219CutoffData from explicit
+  integrability, leading-level cost, later tuple bounds and residual convergence.
+  Does not prove the uniform analytic hypotheses or V219ExpansionInput.
+
+## Checks and remaining gate
+
+`python3 scripts/audit_source.py` and `python3 scripts/test_v225_models.py`
+pass (1,300 exact-arithmetic model cases). `bash verify.sh build` reports
+missing Elan. No Lean declaration is newly kernel-certified here.
+
+Theorem1_1_Proved remains absent. The principal missing inputs are the full
+Weyl and Fourier chart analysis, LSS inverse theorem, continuous inverse and
+detection, inherited adaptive projections and predictors, curvature localization,
+short-block side estimates, actual component geometry and full progression
+counting application. The existing strict main theorem gate is unchanged.
+
+---
+
+# V220 partial source continuation of V215
+
+Source-only changes; no Lean compiler or kernel checks were run. The version
+label identifies the work on the roadmap, not completion of those milestones.
+
+## New proofs and bridges (20 declarations)
+
+- `Section05_Adaptive/ChronologicalExpansion.lean` (V216): exact chronological
+  two-earliest-increment expansion, residual telescope, triangular tuple count,
+  progression-coordinate identity and local Bochner integral identity under
+  explicit integrability assumptions. Lemma 5.5's analytic pair-smallness,
+  residual decay and actual adaptive fits are still open.
+- `Section06_Localization/NearBandTransfer.lean` (V217): exact near/far split
+  for equation (15), including terminal band, and the W/P near-band weight
+  estimate. The coupled near-band analytic sum, graph localization and far-band
+  cancellation are not proved by this coefficient estimate.
+- `Section07_08_Sides/RollingEnergy.lean` (V218): rolling square budget for
+  genuine nested orthogonal projections on an arbitrary real Hilbert space,
+  with linear lag K and selected depth sets. It does not construct the side
+  stacks, short-block comparison, or Section 8 component graph.
+- `Section10_Completion/ActualAbsorptionBridge.lean` (V219–V220): exact real
+  representation of the original local sum, uniform starting accuracy, limit
+  passage on the finite tree, Proposition 2.3 and Theorem 1.1 implications from
+  the explicit `V219ExpansionInput`. This input is NOT proved. It requires the
+  actual Sections 5–10 decomposition and analytic estimates, and must not be
+  installed as a global axiom. The existing strict main gate is unchanged.
+
+## Remaining mathematical obligations
+
+1. Compile and repair all source candidates, including V208 and subsequent
+   candidates; no candidate can be certified from static checks.
+2. Finish the Weyl Fourier-return argument, polar successive-minima
+   transference, projector selection and all quantitative heights.
+3. Complete Lemmas 4.4–4.6 (periodic Fourier inversion, Gevrey tails, exact
+   separation) and establish the actual Leng–Sah–Sawhney inverse theorem or
+   import a kernel-verified formal proof. The abstract V51 witness is not
+   enough. Complete continuous cube convergence, Fejer approximation and
+   detection.
+4. Finish actual adaptive approximations, delayed predictor estimates, pair
+   smallness, terminal residual decay, active collection and restart packing.
+5. Complete curvature localization, color history, helper catalog closure,
+   binary localization, coupled band transfer and short-block side estimates.
+6. Construct actual linearized components, hereditary representatives,
+   square energy and top counts. Complete the application of Lemma 9.1 to
+   the actual frequency tests and the full group/amplitude/frequency budgets.
+7. Discharge V219ExpansionInput using those constructions with uniform
+   constants; only then use the V220 implication to prove the unconditional
+   theorem at the existing strict verification gate.
+8. Run full Lean build, axiom audit and offline bundle verification. A source
+   archive is not an offline dependency bundle.
+
+## Checks
+
+`python3 scripts/audit_source.py` and `python3 scripts/test_v220_models.py`
+are static and exact-arithmetic regressions. They do not certify any proof.
+For actual verification run `bash verify.sh build`, then `bash verify.sh verify`.
+
+---
+
+# V215 partial source continuation of V213
+
+This release addresses parts of V213.1, V213.2 and V215. It does not establish the full Weyl alternative, LSS theorem, continuous inverse theorem, or the main theorem. Compilation is deferred per user request. All proof scripts are unverified candidates.
+
+- `PolarProjector.lean`: integral polar annihilation, Gram entry bound, constructed solutions of the integer normal equations, rational projector numerators and determinant bounds, orthogonality of the residual, and bounded slow image from bounded polar pairings. The selection of a full independent polar family by lattice transference and Gram nonsingularity are still inputs. The abstract dimension argument and the complete quasipolynomial bookkeeping remain to be integrated.
+- `ExactPhaseSplitting.lean`: symmetric and skew phase identities, rational slow-lattice cutoff selection, integer quadratic residue invariance, and integer progression lift identity. Periodic smooth amplitude construction, Fourier inversion, uniform Gevrey derivative bounds and shell/pooling convergence are open. Lemmas 4.4–4.6 are not completed.
+- `InverseTransfer.lean`: third right difference, right lattice coset translation, nilsequence phase algebra, floor interpolation identity and exact finite cutoff selection, and final separated-moment extraction. Continuous cube convergence, quantitative nilsequence construction, Fejér approximation, Gevrey interpolation and full analytic detection remain open. The LSS external interface remains an explicit unresolved input; in particular its abstract predicates are not a concrete formalization of the cited nilmanifold theorem.
+
+Verification performed: `python3 scripts/audit_source.py` (349 modules, 1916 theorem/lemma tokens, no missing imports, cycles, unreachable modules or flagged placeholders); `python3 scripts/test_v215_models.py` (2388 exact arithmetic model regressions). No kernel verification was performed. Neither V208 nor later candidate chains are certified. V216–V221 are still pending. The main theorem gate is unchanged and no mathematical assumptions were added as global axioms.
+
+To verify, use the existing pinned toolchain and `bash verify.sh build`, then `bash verify.sh verify`. Source checks and numerical regressions are not substitutes for Lean verification.
+
+---
+
+# V213 — source-only continuation of V211
+
+## V212: birth-local compression (Lemma 3.4)
+
+`OpenAI086/Section03_Compression/LocalBirthBridge.lean` constructs an auxiliary ambient column from the genuine birth-supported column by adding a constant private-coordinate vector outside the birth cell. It derives ambient square integrability from the local cap and measurability of the genuine extension, proves equality of the masked Bochner L² columns, and transfers the existing V111.3 compression candidate to the birth-supported local projections. The estimate retains the original pathwise budget D (not a bound on the total number of labels), mixed projection/complement words and real dyadic subtree. It relies on the earlier, still unverified V111.3 chain.
+
+## V213: short returns for Lemma 4.3
+
+`OpenAI086/Section04_QuadraticCharts/ActualShortReturns.lean` derives actual returns modulo P Z^d with a common integer sample count, including a coordinate representation in the scaled Minkowski body. It constructs the lattice skew integer witness from the denominator-cleared matrix, derives a common isotropy threshold from the skew-form bound, and transfers the effective quadratic return estimate to an unscaled coordinate. The Fourier-return functional bound remains an explicit input; the quantitative Fourier error, successive-minima and polar transference, rational projector heights, and complete Fourier chart expansion/detection are not discharged by this release.
+
+## Verification and remaining work
+
+- 346 Lean modules; 1891 theorem/lemma tokens; 59 catalog entries. Static audit: no missing internal imports, unreachable modules, cycles or explicit proof-placeholder tokens detected.
+- 1920 independent exact arithmetic/model checks pass; these do not verify the Lean proofs.
+- Compilation and kernel axiom verification are deferred as requested. Neither the new proof scripts nor their dependencies have been certified in this environment. Elaboration repairs may be required.
+- V210 and V211 remain partial application candidates. V212 is a new full-shaped birth-local compression candidate; V213 is partial. V214–V221 and the unconditional Theorem 1.1 are open. No external inverse-theorem proof or offline Mathlib dependencies are supplied.
+- The exact original main-goal interface and strict acceptance gate are unchanged.
+
+Run `python3 scripts/audit_source.py`, `python3 scripts/test_v213_models.py`, `bash verify.sh build`, and `bash verify.sh verify` on the pinned toolchain when ready. The cumulative patch is relative to V203; the incremental patch is relative to V211.
+
+---
+
+# V211 — source-only continuation of V208
+
+New modules:
+- `OpenAI086/Section09_SparseCounting/ProgressionApplication.lean`: derives pair determination from the annular relations and hereditary separation, with the integer shift bound `72*B`; obtains pair multiplicity from the corrected height-bin theorem applied to one fixed tuple and the horizontal coordinates; constructs the sparse hypotheses with both pair fields derived; handles unequal role cardinalities and the side budget; uses the V208 sparse-mass candidate for the powered estimate at `p0=1-1/4160`.
+- `OpenAI086/PaperProofs/PaperCoreSummation.lean`: negative amplitude-gap ratios, finite geometric series, common-shift summation, subadditivity of the original cell minimum, powered principal contributions with unpowered errors, and integration of the finite path sum against the actual measure.
+
+These are uncompiled proof candidates. No kernel verification, no new mathematical axioms, no completed Theorem 1.1, and no claim of full Propositions 9.2/9.3. In particular the construction of `V210FrequencyTests`, side-window incidence, gap and reserve hypotheses from equations (25), (31), (32) and the earlier analytic objects is still open. The application of Hölder interpolation to the actual configuration data, all group/amplitude/frequency budgets, and their path assembly still require work. The existing V111.2/V111.3 compression candidates are retained, including complement and integral bounds; no new compression proof is claimed. V208.1/V209 kernel work is deferred at the user's request; V212–V221 are not completed. Use `bash verify.sh build` and subsequently `bash verify.sh verify` on the pinned toolchain. The strict unconditional main theorem gate is unchanged.
+
+Static source audit only: run `python scripts/audit_source.py`. A passing audit is not a Lean proof.
+
+---
+
+# V208 — Lemma 9.1 full-statement source candidate
+
+Base: V203, supplied October 5, 2026 manuscript, pp. 81–87. This release provides a source-level proof chain for the exact existing `V131UniformGeometryGoal` and `V116SparseMassGoal`, not a new weakened goal. None of the new Lean proof terms has been kernel checked. Earlier imported proof candidates also remain unverified.
+
+## Mathematical changes
+
+- V204: construct one indexed cover family for every actual counting block and core role, using the common grid. Empty blocks/noncore roles cannot introduce future keys. Derive the distinct-tuple occurrence bound and the last-range lower bound `rho*M^2/(8*L)`.
+- V205: use the maximum reciprocal scale of the second range and minimum reciprocal scale of the last range to derive the common radius inequalities. Select all three actual role-growth witnesses with the same budget `16*K*L/rho`.
+- V206: assemble the selected translator and last-range tuples, the three role-growth witnesses, and actual annular/separation inputs into the existing slab-count theorem. Handle the small-mass key branch separately. The key bound is `rho <= C*ell*K*L*delta^(1/10)`.
+- V207: construct all covers internally and sum the uncovered, nonfuture-pair and future-key counts. The exact cardinality of the key type is `4*J^4*K^3`. The global exponent is `L^29/(alpha^4*kappa^24)`.
+- V208: transport the sparse mass back to the original unrounded data, control the logarithmic cost by a factor of three, and choose `alpha=delta^(1/1040)`, `kappa=alpha^2`, `delta0=1/4`.
+
+New no-extra-premise source candidates:
+
+```lean
+ theorem v208_uniform_geometry_candidate : V131UniformGeometryGoal := by ...
+ theorem v208_sparse_mass_candidate : V116SparseMassGoal := ...
+```
+
+The ellipses in this README are illustrative only; the Lean source contains explicit proof scripts, not admitted tactics. These declarations may contain elaboration or mathematical errors; no successful build is claimed. They must be checked together with their entire import chain before declaring Lemma 9.1 proved.
+
+## Verification in the authoring environment
+
+- Static source audit: 342 Lean modules, 1860 theorem/lemma tokens, 59 catalog items; no missing internal imports, unreachable modules, cycles, missing catalog paths, or explicit banned proof-placeholder tokens.
+- `python scripts/test_v203_models.py`: 5201 finite model checks passed.
+- `python scripts/test_v208_models.py`: 2000 finite model checks passed. These are independent arithmetic regressions, not Lean proofs.
+- `bash verify.sh build`: blocked, exit 2 (Elan not installed; GitHub DNS unavailable).
+- `python scripts/audit_requested_axioms.py`: 743 requested declarations, audit not executed (Lean/Lake absent).
+- `Theorem1_1_Proved` remains absent. Proposition 9.2's application to the actual progression tests, Proposition 9.3, the unresolved Sections 2–8 and Section 10, and the full main theorem remain separate proof obligations. No offline dependencies are bundled.
+
+Run `bash verify.sh build` with the original pinned toolchain, repair all elaboration errors in dependency order, and then run the requested-axiom audit. Do not treat a source-only candidate or a passing numerical test as proof certification. The strict final theorem gate is unchanged.
+
+---
+
 ## V203 partial development
 
 See [V203_PROGRESS](docs/V203_PROGRESS.md) for the corrected absolute annular hypothesis, indexed block and cover construction, actual key-range and thinning candidates, and unresolved integration obligations. This is not a kernel-certified release.

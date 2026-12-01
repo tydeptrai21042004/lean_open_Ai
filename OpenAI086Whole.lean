@@ -868,3 +868,107 @@ It explicitly does NOT assert that Theorem 1.1 is proved.
 #print axioms OpenAI086.v203_large_middle_gap
 #print axioms OpenAI086.v203_tuple_witnesses
 #print axioms OpenAI086.v203_future_radius_gap
+
+-- V204–V208 source candidates; requests are not a certificate.
+#print axioms OpenAI086.v204_radius_mono
+#print axioms OpenAI086.v204_radius_pos
+#print axioms OpenAI086.v204_block_radius_witness
+#print axioms OpenAI086.v204_block_radius_bounds
+#print axioms OpenAI086.v204_all_block_covers
+#print axioms OpenAI086.v204_distinct_tuple_mass
+#print axioms OpenAI086.v204_last_range_count
+#print axioms OpenAI086.v204_range_members
+#print axioms OpenAI086.v205_three_role_growth
+#print axioms OpenAI086.v205_key_scale_geometry
+#print axioms OpenAI086.v206_large_key_count
+#print axioms OpenAI086.v206_key_bound
+#print axioms OpenAI086.v207_key_card
+#print axioms OpenAI086.v207_rounded_geometry
+#print axioms OpenAI086.v208_grid_log_bound
+#print axioms OpenAI086.v208_original_geometry
+#print axioms OpenAI086.v208_uniform_geometry_candidate
+#print axioms OpenAI086.v208_sparse_mass_candidate
+
+-- V210–V211: actual pair determination, height-based multiplicity,
+-- application of the V208 sparse candidate and powered cell assembly.
+#print axioms OpenAI086.v210_pair_unique
+#print axioms OpenAI086.v210_annular_height
+#print axioms OpenAI086.v210_pair_occurs
+#print axioms OpenAI086.v210_sparse_hypotheses
+#print axioms OpenAI086.v210_core_pair_mass
+#print axioms OpenAI086.v210_core_side_mass
+#print axioms OpenAI086.v210_powered_count_candidate
+#print axioms OpenAI086.v211_amplitude_gap_ratios
+#print axioms OpenAI086.v211_three_gap_sum
+#print axioms OpenAI086.v211_common_shift_sum
+#print axioms OpenAI086.v211_cell_powered
+#print axioms OpenAI086.v211_weighted_core_bound
+#print axioms OpenAI086.v211_path_integral
+#print axioms OpenAI086.v211_integrated_core_budget
+
+-- V212–V213: birth-local compression and actual denominator-cleared returns.
+#print axioms OpenAI086.v212_auxiliary_measurable
+#print axioms OpenAI086.v212_auxiliary_memLp
+#print axioms OpenAI086.v212_local_columns_eq
+#print axioms OpenAI086.v212_subtree_birth_compression
+#print axioms OpenAI086.v213_scaled_torus_return
+#print axioms OpenAI086.v213_small_coordinate_return
+#print axioms OpenAI086.v213_lattice_skew_integral
+#print axioms OpenAI086.v213_uniform_isotropic_span
+#print axioms OpenAI086.v213_effective_sample_bound
+#print axioms OpenAI086.v213_minkowski_coordinate_return
+
+-- V213.1–V215 source candidates, not a certified inverse theorem.
+#check OpenAI086.v2131_construct_rational_projector
+#print axioms OpenAI086.v2131_construct_rational_projector
+#print axioms OpenAI086.v2131_normal_residual
+#print axioms OpenAI086.v2131_polar_annihilation
+#print axioms OpenAI086.v2132_full_phase_split
+#print axioms OpenAI086.v2132_equality_cutoff
+#print axioms OpenAI086.v2132_residue_quadratic
+#print axioms OpenAI086.v2132_progression_lift
+#print axioms OpenAI086.v215_third_right_difference
+#print axioms OpenAI086.v215_right_lattice_translation
+#print axioms OpenAI086.v215_floor_bilinear_identity
+#print axioms OpenAI086.v215_floor_selector
+#print axioms OpenAI086.v215_separated_detection
+#print axioms OpenAI086.v2131_bounded_system_solution
+#print axioms OpenAI086.v2131_slow_image_bound
+
+-- V216–V220 partial source continuation; conditional final bridge.
+#print axioms OpenAI086.v216_product_step
+#print axioms OpenAI086.v216_single_step
+#print axioms OpenAI086.v216_residual_eq
+#print axioms OpenAI086.v216_remainder_step
+#print axioms OpenAI086.v216_two_earliest_expansion
+#print axioms OpenAI086.v216_tuple_count
+#print axioms OpenAI086.v216_progression_expansion
+#print axioms OpenAI086.v216_local_integrand_expansion
+#print axioms OpenAI086.v216_local_form_expansion
+#print axioms OpenAI086.v217_near_band_weight
+#print axioms OpenAI086.v217_coupled_near_bound
+#print axioms OpenAI086.v217_transfer_split
+#print axioms OpenAI086.v218_shifted_energy
+#print axioms OpenAI086.v218_lag_energy
+#print axioms OpenAI086.v218_rolling_projection_energy
+#print axioms OpenAI086.v218_selected_rolling_energy
+#print axioms OpenAI086.v219_real_local_sum_eq
+#print axioms OpenAI086.v219_cutoff_residual_absorb
+#print axioms OpenAI086.v219_normalized_of_expansion
+#print axioms OpenAI086.v220_full_main_of_base_expansion
+
+-- V222–V225: candidate proofs, not certification.
+#print axioms OpenAI086.v222_span_mono
+#print axioms OpenAI086.v222_fit_moment
+#print axioms OpenAI086.v222_fit_energy
+#print axioms OpenAI086.v222_fit_contract
+#print axioms OpenAI086.v222_insert_gain
+#print axioms OpenAI086.v222_greedy_fit
+#print axioms OpenAI086.v222_local_fit_of_detection
+#print axioms OpenAI086.v223_one_linear
+#print axioms OpenAI086.v223_remainder_four_slots
+#print axioms OpenAI086.v223_pair_replacement
+#print axioms OpenAI086.v223_terminal_pair
+#print axioms OpenAI086.v223_double_increment
+#print axioms OpenAI086.v225_actual_cutoff
+#print axioms OpenAI086.v224_complex_submodule_rolling
