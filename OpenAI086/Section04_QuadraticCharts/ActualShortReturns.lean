@@ -171,3 +171,94 @@ theorem v213_effective_sample_bound {E : Type*} [AddCommGroup E] [Module ℝ E]
     (by exact_mod_cast hM) ((abs_nonneg _).trans h) ht h
 
 end OpenAI086
+
+namespace OpenAI086
+
+/-- Derive both slow terms of the effective quadratic identity from a
+single skew norm bound, using the actual fast/slow splitting. The fast
+coordinates need not be bounded. -/
+theorem v235_effective_slow_bound {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (q : ℝ) (fz sz fh sh m : E)
+    (K R : ℝ) (hK : 0 ≤ K)
+    (hff : C fz fh = C fh fz) (hm : C fz (m-fh) = C (m-fh) fz)
+    (hskew : ∀ x y, |C x y-C y x| ≤ K*‖x‖*‖y‖)
+    (hR : |2*q+C (fz+sz) (fh+sh)-(C (fz+sz) m-C m (fz+sz))| ≤ R) :
+    |v112EffectivePair C q fz sz fh sh| ≤
+      R+K*‖sz‖*(‖sh‖/2+‖m-fh‖) := by
+  have hS : |(C sz sh-C sh sz)/2| ≤ K*‖sz‖*‖sh‖/2 := by
+    rw [abs_div, abs_of_pos (by norm_num : (0:ℝ) < 2)]
+    exact div_le_div_of_nonneg_right (hskew sz sh) (by norm_num)
+  have h := v112_effective_return_bound C q fz sz fh sh m hff hm R
+    (K*‖sz‖*‖sh‖/2) (K*‖sz‖*‖m-fh‖) hR hS (hskew sz (m-fh))
+  calc
+    _ ≤ R+K*‖sz‖*‖sh‖/2+K*‖sz‖*‖m-fh‖ := h
+    _ = _ := by ring
+
+/-- A sampled coordinate estimate in the actual bilinear convention.
+Isotropy on the fast subspace supplies both vanishing skew pairings.
+The residual and slow horizontal norms enter, not the fast norms. -/
+theorem v235_effective_coordinate {X E : Type*}
+    [AddCommGroup X] [Module ℝ X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (B : X →ₗ[ℝ] X →ₗ[ℝ] ℝ)
+    (V Vf Vs : X →ₗ[ℝ] E) (U : Submodule ℝ E)
+    (hsplit : ∀ x, V x = Vf x+Vs x)
+    (hfast : ∀ x, Vf x ∈ U)
+    (hiso : ∀ x ∈ U, ∀ y ∈ U, C x y = C y x)
+    (z e : X) (m : E) (hm : m ∈ U)
+    (t b M K R : ℝ) (hb : 0 < b) (hM : 0 < M) (ht : b/M ≤ t)
+    (hK : 0 ≤ K) (hskew : ∀ x y, |C x y-C y x| ≤ K*‖x‖*‖y‖)
+    (hR : |v112ReturnPair C B V z (t • e) m| ≤ R) :
+    |v112EffectivePair C (B z e) (Vf z) (Vs z) (Vf e) (Vs e)| ≤
+      (R+K*‖Vs z‖*(‖Vs (t • e)‖/2+‖m-Vf (t • e)‖))*M/b := by
+  have hp : |2*B z (t • e)+C (Vf z+Vs z) (Vf (t • e)+Vs (t • e))-
+      (C (Vf z+Vs z) m-C m (Vf z+Vs z))| ≤ R := by
+    simpa only [v112ReturnPair, hsplit] using hR
+  have h := v235_effective_slow_bound C (B z (t • e)) (Vf z) (Vs z)
+    (Vf (t • e)) (Vs (t • e)) m K R hK
+    (hiso _ (hfast z) _ (hfast _))
+    (hiso _ (hfast z) _ (U.sub_mem hm (hfast _))) hskew hp
+  have he : v112EffectivePair C (B z (t • e)) (Vf z) (Vs z)
+      (Vf (t • e)) (Vs (t • e)) =
+      t*v112EffectivePair C (B z e) (Vf z) (Vs z) (Vf e) (Vs e) := by
+    unfold v112EffectivePair
+    simp only [map_smul, LinearMap.smul_apply, smul_eq_mul, map_add, LinearMap.add_apply]
+    ring
+  rw [he] at h
+  exact v112_sample_column_bound t b M _ _ hb hM ((abs_nonneg _).trans h) ht h
+
+/-- The zero-horizontal-dimension case of the final Weyl step. A short
+return bound on 2B controls the full ordinary quadratic pairing. -/
+theorem v235_zero_horizontal {X : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (B : X →ₗ[ℝ] X →ₗ[ℝ] ℝ) (a : ℝ) (ha : 0 < a)
+    (hreturn : ∀ h, ‖h‖ ≤ a → ∀ z, |2*B z h| ≤ ‖z‖)
+    (z e : X) (he : ‖e‖ ≤ 1) : |B z e| ≤ ‖z‖/a := by
+  have ht : ‖(a/2) • e‖ ≤ a := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity : 0 < a/2)]
+    calc
+      _ ≤ (a/2)*1 := mul_le_mul_of_nonneg_left he (by positivity)
+      _ ≤ a := by linarith
+  have h := hreturn ((a/2) • e) ht z
+  have hid : 2*B z ((a/2) • e) = a*B z e := by
+    simp only [map_smul, smul_eq_mul]
+    ring
+  rw [hid, abs_mul, abs_of_pos ha] at h
+  apply (le_div_iff₀ ha).mpr
+  simpa [mul_comm] using h
+
+/-- At an actual return, the fast residual is the negative fast
+projection of the return error. The bound uses only contractivity of
+the fast projection, never the size of the original horizontal map. -/
+theorem v235_fast_residual {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (P : E →ₗ[ℝ] E) (u m err : E) (hu : u = m+err)
+    (hm : P m = m) (hP : ∀ x, ‖P x‖ ≤ ‖x‖) :
+    m-P u = -P err ∧ ‖m-P u‖ ≤ ‖err‖ := by
+  have he : m-P u = -P err := by
+    rw [hu, map_add, hm]
+    abel
+  exact ⟨he, by rw [he, norm_neg]; exact hP err⟩
+
+end OpenAI086

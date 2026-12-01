@@ -63,7 +63,14 @@ def main():
                       ('v225_models', [sys.executable, 'scripts/test_v225_models.py']),
                       ('v227_models', [sys.executable, 'scripts/test_v227_models.py']),
                       ('v228_targets', [sys.executable, 'scripts/audit_v228_targets.py']),
-                      ('v232_terminal', [sys.executable, 'scripts/test_v232_terminal.py'])]:
+                      ('v232_terminal', [sys.executable, 'scripts/test_v232_terminal.py']),
+                      ('v233_atomic', [sys.executable, 'scripts/test_v233_atomic.py']),
+                      ('v235_models', [sys.executable, 'scripts/test_v235_models.py']),
+                      ('v236_models', [sys.executable, 'scripts/test_v236_models.py']),
+                      ('v2361_models', [sys.executable, 'scripts/test_v2361_models.py']),
+                      ('v2364_models', [sys.executable, 'scripts/test_v2364_models.py']),
+                      ('v2367_models', [sys.executable, 'scripts/test_v2367_models.py']),
+                      ('v23681_models', [sys.executable, 'scripts/test_v23681_models.py'])]:
         if stage(name, cmd):
             return stop(1, f'Repair {name} before compiling.')
     if args.bootstrap:
@@ -94,6 +101,10 @@ def main():
     if rc:
         return stop(rc, 'Repair the requested-declaration axiom audit; do not advance V226.')
     report['baseline_verified'] = True
+    rc = stage('v234_sections23', [sys.executable, 'scripts/audit_requested_axioms.py', '--sections23'])
+    if rc:
+        return stop(rc, 'Inspect V234 candidate audit; no Section 2–3 certification is claimed.')
+    report['sections23_candidate_audit_passed'] = True
     return stop(0, 'Baseline and requested-declaration audit passed. Review the V227 errata obligations; the paper is not certified.')
 
 

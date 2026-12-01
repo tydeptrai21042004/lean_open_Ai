@@ -298,3 +298,71 @@ theorem v2131_slow_image_bound {r d : ℕ} (S : Matrix (Fin r) (Fin d) ℤ)
     _ = _ := by simp [nsmul_eq_mul,D,B]; ring
 
 end OpenAI086
+
+namespace OpenAI086
+open scoped BigOperators
+
+/-- V235.1: extract the individual transference bounds from the two
+Minkowski product estimates and the lower volume-product estimate.
+The opposite dual indexing is already built into `mu`. The geometric
+Minkowski and volume premises are deliberately explicit. -/
+theorem v2351_transference_products {d : ℕ} (lam mu : Fin d → ℝ)
+    (v w A B : ℝ) (hv : 0 < v) (hw : 0 < w)
+    (hA : 0 ≤ A) (hB : 0 < B)
+    (hl : 0 ≤ ∏ i, lam i) (hm : 0 ≤ ∏ i, mu i)
+    (hL : (∏ i, lam i) * v ≤ A)
+    (hM : (∏ i, mu i) * w ≤ A) (hvol : B ≤ v*w)
+    (hopp : ∀ i, 1 ≤ lam i * mu i) :
+    ∀ i, lam i * mu i ≤ A^2/B := by
+  intro i
+  apply v112_product_to_individual (fun j => lam j * mu j) (A^2/B) hopp
+  rw [Finset.prod_mul_distrib]
+  apply (le_div_iff₀ hB).mpr
+  calc
+    _ ≤ ((∏ j, lam j) * (∏ j, mu j)) * (v*w) :=
+      mul_le_mul_of_nonneg_left hvol (mul_nonneg hl hm)
+    _ = ((∏ j, lam j)*v)*((∏ j, mu j)*w) := by ring
+    _ ≤ A*A := mul_le_mul hL hM (mul_nonneg hm hw.le) hA
+    _ = A^2 := by ring
+
+/-- A gap in the primal minima forces the corresponding dual minimum
+below the polar radius used in the manuscript. -/
+theorem v2351_dual_gap (lam mu L b K : ℝ) (hL : 0 < L)
+    (hb : 0 < b) (hmu : 0 ≤ mu) (hgap : L*b < lam)
+    (htr : lam*mu ≤ K) : mu ≤ K/(L*b) := by
+  apply (le_div_iff₀ (mul_pos hL hb)).mpr
+  calc
+    mu*(L*b) ≤ mu*lam := mul_le_mul_of_nonneg_left hgap.le hmu
+    _ = lam*mu := by ring
+    _ ≤ K := htr
+
+/-- Actual integer lattice pairings vanish throughout a primal/dual
+pair of short-return families if their polar bound is below one. -/
+theorem v2351_short_dual_rows {r s d : ℕ}
+    (S : Matrix (Fin r) (Fin d) ℤ) (N : Fin s → Fin d → ℤ)
+    (b K L : ℝ) (hb : 0 < b) (hL : 0 < L) (hKL : K < L)
+    (hpair : ∀ i j, |∑ a, (S i a : ℝ)*(N j a : ℝ)| ≤ b*(K/(L*b))) :
+    ∀ i j, ∑ a, (S i a : ℝ)*(N j a : ℝ) = 0 := by
+  intro i j
+  apply v2131_polar_annihilation (S i) (N j)
+  have he : b*(K/(L*b)) = K/L := by
+    field_simp [hb.ne', hL.ne'] <;> ring
+  have h := hpair i j
+  rw [he] at h
+  exact h.trans_lt ((div_lt_iff₀ hL).mpr (by simpa using hKL))
+
+end OpenAI086
+
+namespace OpenAI086
+
+/-- The two inscribed cross-polytopes of reciprocal determinants give
+this volume-product lower bound, once their geometric volume formulas
+and containment estimates have been established. -/
+theorem v2351_cross_volume_product (v w a det : ℝ) (ha : 0 ≤ a)
+    (hd : 0 < det) (hv : a*det ≤ v) (hw : a/det ≤ w) :
+    a^2 ≤ v*w := by
+  have he : a*det*(a/det) = a^2 := by field_simp [hd.ne'] <;> ring
+  rw [← he]
+  exact mul_le_mul hv hw (div_nonneg ha hd.le) ((mul_nonneg ha hd.le).trans hv)
+
+end OpenAI086

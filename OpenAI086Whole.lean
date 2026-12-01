@@ -1025,3 +1025,79 @@ It explicitly does NOT assert that Theorem 1.1 is proved.
 #print axioms OpenAI086.v232_terminal_cost_bound
 #print axioms OpenAI086.v232_terminal_cost_tendsto
 #print axioms OpenAI086.v225_cutoff_data
+
+-- V233: finite atomic and polar-density averaging on the actual birth words.
+#print axioms OpenAI086.v233_atomic_rows
+#print axioms OpenAI086.v233_polar_mass
+#print axioms OpenAI086.v233_atomic_birth_compression
+#print axioms OpenAI086.v233_polar_birth_compression
+
+-- V233.1: finite partition cost and row-wise limit.
+#print axioms OpenAI086.v2331_partition_birth_compression
+#print axioms OpenAI086.v2331_atomic_row_limit
+
+-- V235: effective quadratic bounds and zero-horizontal case.
+#print axioms OpenAI086.v235_effective_slow_bound
+#print axioms OpenAI086.v235_effective_coordinate
+#print axioms OpenAI086.v235_zero_horizontal
+#print axioms OpenAI086.v2331_positive_measure_birth_compression
+#print axioms OpenAI086.v235_fast_residual
+
+-- V235.1 and V236: transference and Fourier summation candidates.
+#print axioms OpenAI086.v2351_transference_products
+#print axioms OpenAI086.v2351_dual_gap
+#print axioms OpenAI086.v2351_short_dual_rows
+#print axioms OpenAI086.v2351_cross_volume_product
+#print axioms OpenAI086.v236_shell_decay
+#print axioms OpenAI086.v236_pool_envelope
+#print axioms OpenAI086.v236_finite_shell_tail
+#print axioms OpenAI086.v236_infinite_shell_tail
+#print axioms OpenAI086.v236_frequency_denominator
+
+#print axioms OpenAI086.v2361_periodic_shift
+#print axioms OpenAI086.v2361_local_finite
+#print axioms OpenAI086.v2361_slow_selector
+#print axioms OpenAI086.v2362_mode_phase
+#print axioms OpenAI086.v2362_mode_derivative
+#print axioms OpenAI086.v2362_fourier_ibp
+#print axioms OpenAI086.v2362_fourier_iterated
+#print axioms OpenAI086.v2362_fourier_decay
+#print axioms OpenAI086.v2362_coeff_sup
+#print axioms OpenAI086.v2362_fourier_decay_sup
+#print axioms OpenAI086.v2363_horizontal_separation
+#print axioms OpenAI086.v2363_linear_separation
+#print axioms OpenAI086.v2363_pure_phase_product
+
+#print axioms OpenAI086.v2364_shell_partition_summable
+#print axioms OpenAI086.v2364_torus_reconstruction
+#print axioms OpenAI086.v2364_torus_pointwise
+#print axioms OpenAI086.v2364_torus_truncation
+#print axioms OpenAI086.v2364_torus_real_lift
+#print axioms OpenAI086.v2364_chart_pullback_tail
+#print axioms OpenAI086.v2366_separated_product
+#print axioms OpenAI086.v2365_quadratic_phase_derivative
+#print axioms OpenAI086.v2365_quadratic_phase_derivative_bound
+
+#print axioms OpenAI086.v2364_torus_dyadic_cutoff
+
+-- V236.7–V236.8 concrete lattice and analytic derivative chain
+#print axioms OpenAI086.v2367_shell_bounds
+#print axioms OpenAI086.v2367_coordinate_bound
+#print axioms OpenAI086.v2367_encode_injective
+#print axioms OpenAI086.v2367_shell_card
+#print axioms OpenAI086.v2367_lattice_summable
+#print axioms OpenAI086.v2367_torus_from_shells
+#print axioms OpenAI086.v2368_jet_derivative
+#print axioms OpenAI086.v2368_jet_bound
+#print axioms OpenAI086.v2368_quadratic_jet_derivative
+#print axioms OpenAI086.v2368_quadratic_jet_bound
+#print axioms OpenAI086.v2367_concrete_shell_decay
+#print axioms OpenAI086.v2367_torus_from_pointwise_decay
+
+#print axioms OpenAI086.v23681_quadratic_iterated
+#print axioms OpenAI086.v23681_product_horizon
+#print axioms OpenAI086.v23681_quadratic_iterated_bound
+#print axioms OpenAI086.v23682_fubini_coefficient
+#print axioms OpenAI086.v23682_product_fourier_decay
+#print axioms OpenAI086.v23682_large_coordinate
+#print axioms OpenAI086.v23682_torus_from_coordinate_decay

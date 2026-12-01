@@ -310,3 +310,308 @@ theorem v231_integrated_birth_compression {S Row : Type*} [MeasurableSpace S]
     _ = _ := by rw [Real.sqrt_sq (mul_nonneg hK hv)]; rfl
 
 end OpenAI086
+
+
+/-! V233: finite simple compositions and polar-density integration. The
+finite atomic estimate uses the actual birth-supported words, without a
+measurability premise on the finite index set. The polar statement uses
+an existing representation; it does not assert a Radon--Nikodym theorem. -/
+namespace OpenAI086
+open MeasureTheory
+open scoped BigOperators
+local instance (p : Prop) : Decidable p := Classical.propDecidable p
+
+/-- Triangle inequality in the heterogeneous row Hilbert sum, proved
+by pairing the sum with its vector of norms. Complex atom masses enter
+only through their absolute values. -/
+theorem v233_atomic_rows {S Row : Type*} [Fintype S] [Fintype Row]
+    {Y : Row → Type*} [∀ r, NormedAddCommGroup (Y r)]
+    [∀ r, NormedSpace ℂ (Y r)]
+    (G : (r : Row) → S → Y r) (a : S → ℂ) (K : ℝ) (hK : 0 ≤ K)
+    (hG : ∀ t, Real.sqrt (∑ r, ‖G r t‖^2) ≤ K) :
+    Real.sqrt (∑ r, ‖∑ t, a t • G r t‖^2) ≤ K * ∑ t, ‖a t‖ := by
+  classical
+  let b : Row → ℝ := fun r => ‖∑ t, a t • G r t‖
+  let A : ℝ := Real.sqrt (∑ r, (b r)^2)
+  have hA0 : 0 ≤ A := Real.sqrt_nonneg _
+  have hb0 (r : Row) : 0 ≤ b r := norm_nonneg _
+  have hA : A^2 = ∑ r, (b r)^2 :=
+    Real.sq_sqrt (Finset.sum_nonneg (fun _ _ => sq_nonneg _))
+  have hsum (r : Row) : b r ≤ ∑ t, ‖a t‖ * ‖G r t‖ := by
+    simpa only [b, norm_smul] using
+      (norm_sum_le (Finset.univ : Finset S) (fun t => a t • G r t))
+  have hdot (t : S) : (∑ r, b r * ‖G r t‖) ≤ A*K := by
+    have ht := pow_le_pow_left₀ (Real.sqrt_nonneg _) (hG t) 2
+    rw [Real.sq_sqrt (Finset.sum_nonneg (fun _ _ => sq_nonneg _))] at ht
+    have hs := v1112_dot_square b (fun r => ‖G r t‖)
+    rw [← hA] at hs
+    have hs' := hs.trans (mul_le_mul_of_nonneg_left ht (sq_nonneg A))
+    apply (sq_le_sq₀ (Finset.sum_nonneg (fun r _ =>
+      mul_nonneg (hb0 r) (norm_nonneg _))) (mul_nonneg hA0 hK)).mp
+    simpa only [mul_pow] using hs'
+  have henergy : A^2 ≤ A * (K * ∑ t, ‖a t‖) := by
+    calc
+      A^2 = ∑ r, (b r)^2 := hA
+      _ ≤ ∑ r, b r * ∑ t, ‖a t‖ * ‖G r t‖ := by
+        apply Finset.sum_le_sum
+        intro r _
+        rw [pow_two]
+        exact mul_le_mul_of_nonneg_left (hsum r) (hb0 r)
+      _ = ∑ t, ‖a t‖ * ∑ r, b r * ‖G r t‖ := by
+        simp only [Finset.mul_sum]
+        rw [Finset.sum_comm]
+        apply Finset.sum_congr rfl
+        intro t _
+        apply Finset.sum_congr rfl
+        intro r _
+        ring
+      _ ≤ ∑ t, ‖a t‖ * (A*K) :=
+        Finset.sum_le_sum (fun t _ => mul_le_mul_of_nonneg_left (hdot t) (norm_nonneg _))
+      _ = A * (K * ∑ t, ‖a t‖) := by rw [← Finset.sum_mul]; ring
+  change A ≤ _
+  by_contra! hbad
+  have hpos : 0 < A := lt_of_le_of_lt
+    (mul_nonneg hK (Finset.sum_nonneg (fun _ _ => norm_nonneg _))) hbad
+  nlinarith [mul_pos hpos (sub_pos.mpr hbad)]
+
+/-- Exact variation mass for a polar density over a finite positive
+control measure. This is an a.e. condition, not a pointwise condition. -/
+theorem v233_polar_mass {S : Type*} [MeasurableSpace S]
+    (ν : Measure S) [IsFiniteMeasure ν] (a : S → ℂ)
+    (hunit : ∀ᵐ t ∂ν, ‖a t‖ = 1) :
+    (∫ t, ‖a t‖ ∂ν) = (ν Set.univ).toReal := by
+  calc
+    _ = ∫ _ : S, (1 : ℝ) ∂ν := integral_congr_ae hunit
+    _ = _ := by simp [integral_const, Measure.real]
+
+/-- Actual compression of a finite simple composition against complex
+masses. For distinct atoms, the sum of moduli is their total variation.
+The pointwise estimates are proved by V212 for the actual words. -/
+theorem v233_atomic_birth_compression {S Row : Type*} [Fintype S]
+    [Fintype Row] {n : ℕ} {Y : Row → Type*}
+    [∀ r, NormedAddCommGroup (Y r)] [∀ r, NormedSpace ℂ (Y r)]
+    (a : S → ℂ)
+    (l w : ℝ) (hw : 0 < w) (N : ℕ)
+    (μ : Measure ℝ) [IsFiniteMeasure μ] (hμ : μ = volume.restrict (Set.Ico l (l+w)))
+    (z : Lp (V44Value n) 2 μ)
+    (mask : S → ℕ → ℕ → (Fin (N+1) → Bool) → Finset (Fin n))
+    (active : S → ℕ → (Fin (N+1) → Bool) → Prop)
+    (birth : Fin n → Set ℝ) (hb : ∀ i, MeasurableSet (birth i))
+    (φ : ℝ → Fin n → ℂ) (ε : Fin n → ℝ)
+    (hm : ∀ i, AEStronglyMeasurable (v201BirthColumn birth φ ε i) μ)
+    (D : ℝ) (hD : 2 ≤ D) (hε : ∀ i, 1/D ≤ ε i)
+    (hbirth : ∀ t d j c i, active t d c → i ∈ mask t d j c →
+      {x | v1092WordAncestor d (v1092RealLeaf l w (N+1) x) = c} ∩ Set.Ico l (l+w) ⊆ birth i)
+    (hinherit : ∀ t d e, d ≤ e → ∀ j (p : Fin (N+1) → Bool),
+      active t d (v1092WordAncestor d p) → active t e (v1092WordAncestor e p) →
+      mask t d j (v1092WordAncestor d p) ⊆ mask t e j (v1092WordAncestor e p))
+    (hpath : ∀ᵐ x ∂μ, ((Finset.univ.filter (fun i => x ∈ birth i)).card : ℝ) ≤ D)
+    (hcol : ∀ i, ∀ᵐ x ∂μ, x ∈ birth i → ‖v44PrivateColumn φ ε i x‖ ≤ D)
+    (m : ℕ) (word : S → List (ℕ × Bool)) (hlen : ∀ t, (word t).length ≤ m)
+    (rdepth : Row → Fin (N+1)) (point : Row → ℝ)
+    (hactive : ∀ t r, active t (rdepth r).val
+      (v1092WordAncestor (rdepth r).val (v1092RealLeaf l w (N+1) (point r))))
+    (B : (r : Row) → Lp (V44Value n) 2 μ →L[ℂ] Y r)
+    (hB : ∀ g, (∑ r, ‖B r g‖^2) ≤ ‖g‖^2)
+    (hlocal : ∀ r g, B r (v23RestrictL2 μ
+      {x | v1092WordAncestor (rdepth r).val (v1092RealLeaf l w (N+1) x) =
+        v1092WordAncestor (rdepth r).val (v1092RealLeaf l w (N+1) (point r))}
+      (v1092_cell_measurable (v1092RealLeaf l w (N+1)) (v1092_real_leaf_measurable l w hw (N+1))
+        v1092WordAncestor _ _) g) = B r g)
+    : Real.sqrt (∑ r, ‖B r (∑ t, a t • v231BirthWord l w hw N μ z (mask t)
+      birth φ ε (v201_birth_column_memLp μ birth φ ε D (by linarith) hm hcol)
+      (rdepth r) (point r) (word t))‖^2) ≤
+      (v1112PaperBase D m)^(2*(m+1)) * ‖z‖ * (∑ t, ‖a t‖) := by
+  classical
+  let F : Row → S → Lp (V44Value n) 2 μ := fun r t =>
+    v231BirthWord l w hw N μ z (mask t) birth φ ε
+      (v201_birth_column_memLp μ birth φ ε D (by linarith) hm hcol)
+      (rdepth r) (point r) (word t)
+  let K : ℝ := (v1112PaperBase D m)^(2*(m+1)) * ‖z‖
+  have hb0 := (v1112_base_bounds D hD m m le_rfl).1
+  have hK : 0 ≤ K := mul_nonneg (pow_nonneg (by linarith) _) (norm_nonneg _)
+  have hp (t : S) : Real.sqrt (∑ r, ‖B r (F r t)‖^2) ≤ K := by
+    have h := v212_subtree_birth_compression l w hw N μ hμ z (mask t) (active t)
+      birth hb φ ε hm D hD hε (hbirth t) (hinherit t) hpath hcol
+      (word t) rdepth point (hactive t) B hB hlocal
+    have hh := v231_compression_constant_mono D hD (word t).length m (hlen t)
+    simpa only [F, K, v231BirthWord] using
+      h.trans (mul_le_mul_of_nonneg_right hh (norm_nonneg z))
+  have h := v233_atomic_rows (fun r t => B r (F r t)) a K hK hp
+  simpa only [F, K, map_sum, map_smul] using h
+
+/-- Actual birth-local compression against a polar density with unit
+modulus relative to a finite control measure. No new estimate on the
+number of rows, total labels, or depths is required. -/
+theorem v233_polar_birth_compression {S Row : Type*} [MeasurableSpace S]
+    [Fintype Row] {n : ℕ} {Y : Row → Type*}
+    [∀ r, NormedAddCommGroup (Y r)] [∀ r, NormedSpace ℂ (Y r)]
+    [∀ r, CompleteSpace (Y r)]
+    (ν : Measure S) [IsFiniteMeasure ν] (a : S → ℂ) (ha : Integrable a ν)
+    (hunit : ∀ᵐ t ∂ν, ‖a t‖ = 1)
+    (l w : ℝ) (hw : 0 < w) (N : ℕ)
+    (μ : Measure ℝ) [IsFiniteMeasure μ] (hμ : μ = volume.restrict (Set.Ico l (l+w)))
+    (z : Lp (V44Value n) 2 μ)
+    (mask : S → ℕ → ℕ → (Fin (N+1) → Bool) → Finset (Fin n))
+    (active : S → ℕ → (Fin (N+1) → Bool) → Prop)
+    (birth : Fin n → Set ℝ) (hb : ∀ i, MeasurableSet (birth i))
+    (φ : ℝ → Fin n → ℂ) (ε : Fin n → ℝ)
+    (hm : ∀ i, AEStronglyMeasurable (v201BirthColumn birth φ ε i) μ)
+    (D : ℝ) (hD : 2 ≤ D) (hε : ∀ i, 1/D ≤ ε i)
+    (hbirth : ∀ t d j c i, active t d c → i ∈ mask t d j c →
+      {x | v1092WordAncestor d (v1092RealLeaf l w (N+1) x) = c} ∩ Set.Ico l (l+w) ⊆ birth i)
+    (hinherit : ∀ t d e, d ≤ e → ∀ j (p : Fin (N+1) → Bool),
+      active t d (v1092WordAncestor d p) → active t e (v1092WordAncestor e p) →
+      mask t d j (v1092WordAncestor d p) ⊆ mask t e j (v1092WordAncestor e p))
+    (hpath : ∀ᵐ x ∂μ, ((Finset.univ.filter (fun i => x ∈ birth i)).card : ℝ) ≤ D)
+    (hcol : ∀ i, ∀ᵐ x ∂μ, x ∈ birth i → ‖v44PrivateColumn φ ε i x‖ ≤ D)
+    (m : ℕ) (word : S → List (ℕ × Bool)) (hlen : ∀ t, (word t).length ≤ m)
+    (rdepth : Row → Fin (N+1)) (point : Row → ℝ)
+    (hactive : ∀ t r, active t (rdepth r).val
+      (v1092WordAncestor (rdepth r).val (v1092RealLeaf l w (N+1) (point r))))
+    (B : (r : Row) → Lp (V44Value n) 2 μ →L[ℂ] Y r)
+    (hB : ∀ g, (∑ r, ‖B r g‖^2) ≤ ‖g‖^2)
+    (hlocal : ∀ r g, B r (v23RestrictL2 μ
+      {x | v1092WordAncestor (rdepth r).val (v1092RealLeaf l w (N+1) x) =
+        v1092WordAncestor (rdepth r).val (v1092RealLeaf l w (N+1) (point r))}
+      (v1092_cell_measurable (v1092RealLeaf l w (N+1)) (v1092_real_leaf_measurable l w hw (N+1))
+        v1092WordAncestor _ _) g) = B r g)
+    (hF : ∀ r, Integrable (fun t => a t • v231BirthWord l w hw N μ z (mask t)
+      birth φ ε (v201_birth_column_memLp μ birth φ ε D (by linarith) hm hcol)
+      (rdepth r) (point r) (word t)) ν) :
+    Real.sqrt (∑ r, ‖B r (∫ t, a t • v231BirthWord l w hw N μ z (mask t)
+      birth φ ε (v201_birth_column_memLp μ birth φ ε D (by linarith) hm hcol)
+      (rdepth r) (point r) (word t) ∂ν)‖^2) ≤
+      (v1112PaperBase D m)^(2*(m+1)) * ‖z‖ * (ν Set.univ).toReal := by
+  have h := v231_integrated_birth_compression ν a ha l w hw N μ hμ z mask active
+    birth hb φ ε hm D hD hε hbirth hinherit hpath hcol m word hlen rdepth point
+    hactive B hB hlocal hF
+  rw [v233_polar_mass ν a hunit] at h
+  exact h
+
+
+/-- For a simple word family on a finite partition, use any upper bound
+on the sum of the moduli of the partition masses (in particular the
+total variation). The partition-measure API is not assumed here. -/
+theorem v2331_partition_birth_compression {S Row : Type*} [Fintype S]
+    [Fintype Row] {n : ℕ} {Y : Row → Type*}
+    [∀ r, NormedAddCommGroup (Y r)] [∀ r, NormedSpace ℂ (Y r)]
+    (a : S → ℂ) (V : ℝ) (hV : (∑ t, ‖a t‖) ≤ V)
+    (l w : ℝ) (hw : 0 < w) (N : ℕ)
+    (μ : Measure ℝ) [IsFiniteMeasure μ] (hμ : μ = volume.restrict (Set.Ico l (l+w)))
+    (z : Lp (V44Value n) 2 μ)
+    (mask : S → ℕ → ℕ → (Fin (N+1) → Bool) → Finset (Fin n))
+    (active : S → ℕ → (Fin (N+1) → Bool) → Prop)
+    (birth : Fin n → Set ℝ) (hb : ∀ i, MeasurableSet (birth i))
+    (φ : ℝ → Fin n → ℂ) (ε : Fin n → ℝ)
+    (hm : ∀ i, AEStronglyMeasurable (v201BirthColumn birth φ ε i) μ)
+    (D : ℝ) (hD : 2 ≤ D) (hε : ∀ i, 1/D ≤ ε i)
+    (hbirth : ∀ t d j c i, active t d c → i ∈ mask t d j c →
+      {x | v1092WordAncestor d (v1092RealLeaf l w (N+1) x) = c} ∩ Set.Ico l (l+w) ⊆ birth i)
+    (hinherit : ∀ t d e, d ≤ e → ∀ j (p : Fin (N+1) → Bool),
+      active t d (v1092WordAncestor d p) → active t e (v1092WordAncestor e p) →
+      mask t d j (v1092WordAncestor d p) ⊆ mask t e j (v1092WordAncestor e p))
+    (hpath : ∀ᵐ x ∂μ, ((Finset.univ.filter (fun i => x ∈ birth i)).card : ℝ) ≤ D)
+    (hcol : ∀ i, ∀ᵐ x ∂μ, x ∈ birth i → ‖v44PrivateColumn φ ε i x‖ ≤ D)
+    (m : ℕ) (word : S → List (ℕ × Bool)) (hlen : ∀ t, (word t).length ≤ m)
+    (rdepth : Row → Fin (N+1)) (point : Row → ℝ)
+    (hactive : ∀ t r, active t (rdepth r).val
+      (v1092WordAncestor (rdepth r).val (v1092RealLeaf l w (N+1) (point r))))
+    (B : (r : Row) → Lp (V44Value n) 2 μ →L[ℂ] Y r)
+    (hB : ∀ g, (∑ r, ‖B r g‖^2) ≤ ‖g‖^2)
+    (hlocal : ∀ r g, B r (v23RestrictL2 μ
+      {x | v1092WordAncestor (rdepth r).val (v1092RealLeaf l w (N+1) x) =
+        v1092WordAncestor (rdepth r).val (v1092RealLeaf l w (N+1) (point r))}
+      (v1092_cell_measurable (v1092RealLeaf l w (N+1)) (v1092_real_leaf_measurable l w hw (N+1))
+        v1092WordAncestor _ _) g) = B r g)
+    : Real.sqrt (∑ r, ‖B r (∑ t, a t • v231BirthWord l w hw N μ z (mask t)
+      birth φ ε (v201_birth_column_memLp μ birth φ ε D (by linarith) hm hcol)
+      (rdepth r) (point r) (word t))‖^2) ≤
+      (v1112PaperBase D m)^(2*(m+1)) * ‖z‖ * V := by
+  have h := v233_atomic_birth_compression a l w hw N μ hμ z mask active
+    birth hb φ ε hm D hD hε hbirth hinherit hpath hcol m word hlen rdepth point
+    hactive B hB hlocal
+  have hb0 := (v1112_base_bounds D hD m m le_rfl).1
+  exact h.trans (mul_le_mul_of_nonneg_left hV
+    (mul_nonneg (pow_nonneg (by linarith) _) (norm_nonneg _)))
+
+/-- Stability of the finite-variation estimate under norm approximation
+of each row. The approximation of arbitrary complex-measure integrals
+by such simple sums is still a separate obligation. -/
+theorem v2331_atomic_row_limit {S : ℕ → Type*} [∀ n, Fintype (S n)] {Row : Type*} [Fintype Row]
+    {Y : Row → Type*} [∀ r, NormedAddCommGroup (Y r)]
+    [∀ r, NormedSpace ℂ (Y r)]
+    (G : (n : ℕ) → (r : Row) → S n → Y r) (a : (n : ℕ) → S n → ℂ)
+    (g : (r : Row) → Y r) (K V : ℝ) (hK : 0 ≤ K)
+    (hG : ∀ n t, Real.sqrt (∑ r, ‖G n r t‖^2) ≤ K)
+    (hV : ∀ n, (∑ t, ‖a n t‖) ≤ V)
+    (hlim : ∀ r, Filter.Tendsto (fun n => ∑ t, a n t • G n r t)
+      Filter.atTop (nhds (g r))) :
+    Real.sqrt (∑ r, ‖g r‖^2) ≤ K*V := by
+  classical
+  have hfinite (n : ℕ) := (v233_atomic_rows (G n) (a n) K hK (hG n)).trans
+    (mul_le_mul_of_nonneg_left (hV n) hK)
+  have hsum (T : Finset Row) : Filter.Tendsto
+      (fun n => ∑ r ∈ T, ‖∑ t, a n t • G n r t‖^2)
+      Filter.atTop (nhds (∑ r ∈ T, ‖g r‖^2)) := by
+    induction T using Finset.induction_on with
+    | empty => simpa using (show Filter.Tendsto (fun _ : ℕ => (0:ℝ)) Filter.atTop (nhds 0) from tendsto_const_nhds)
+    | @insert r T hr ih =>
+      simpa only [Finset.sum_insert hr] using ((hlim r).norm.pow 2).add ih
+  have hs := hsum (Finset.univ : Finset Row)
+  have ht : Filter.Tendsto (fun n => Real.sqrt (∑ r, ‖∑ t, a n t • G n r t‖^2))
+      Filter.atTop (nhds (Real.sqrt (∑ r, ‖g r‖^2))) :=
+    (Real.continuous_sqrt.continuousAt.tendsto).comp hs
+  exact le_of_tendsto ht (Filter.Eventually.of_forall hfinite)
+
+
+/-- Ordinary integration against a finite positive measure. This is the
+unit-density specialization with no extra variation representation
+premise; measurable integrability of the words remains explicit. -/
+theorem v2331_positive_measure_birth_compression {S Row : Type*} [MeasurableSpace S]
+    [Fintype Row] {n : ℕ} {Y : Row → Type*}
+    [∀ r, NormedAddCommGroup (Y r)] [∀ r, NormedSpace ℂ (Y r)]
+    [∀ r, CompleteSpace (Y r)]
+    (ν : Measure S) [IsFiniteMeasure ν]
+    (l w : ℝ) (hw : 0 < w) (N : ℕ)
+    (μ : Measure ℝ) [IsFiniteMeasure μ] (hμ : μ = volume.restrict (Set.Ico l (l+w)))
+    (z : Lp (V44Value n) 2 μ)
+    (mask : S → ℕ → ℕ → (Fin (N+1) → Bool) → Finset (Fin n))
+    (active : S → ℕ → (Fin (N+1) → Bool) → Prop)
+    (birth : Fin n → Set ℝ) (hb : ∀ i, MeasurableSet (birth i))
+    (φ : ℝ → Fin n → ℂ) (ε : Fin n → ℝ)
+    (hm : ∀ i, AEStronglyMeasurable (v201BirthColumn birth φ ε i) μ)
+    (D : ℝ) (hD : 2 ≤ D) (hε : ∀ i, 1/D ≤ ε i)
+    (hbirth : ∀ t d j c i, active t d c → i ∈ mask t d j c →
+      {x | v1092WordAncestor d (v1092RealLeaf l w (N+1) x) = c} ∩ Set.Ico l (l+w) ⊆ birth i)
+    (hinherit : ∀ t d e, d ≤ e → ∀ j (p : Fin (N+1) → Bool),
+      active t d (v1092WordAncestor d p) → active t e (v1092WordAncestor e p) →
+      mask t d j (v1092WordAncestor d p) ⊆ mask t e j (v1092WordAncestor e p))
+    (hpath : ∀ᵐ x ∂μ, ((Finset.univ.filter (fun i => x ∈ birth i)).card : ℝ) ≤ D)
+    (hcol : ∀ i, ∀ᵐ x ∂μ, x ∈ birth i → ‖v44PrivateColumn φ ε i x‖ ≤ D)
+    (m : ℕ) (word : S → List (ℕ × Bool)) (hlen : ∀ t, (word t).length ≤ m)
+    (rdepth : Row → Fin (N+1)) (point : Row → ℝ)
+    (hactive : ∀ t r, active t (rdepth r).val
+      (v1092WordAncestor (rdepth r).val (v1092RealLeaf l w (N+1) (point r))))
+    (B : (r : Row) → Lp (V44Value n) 2 μ →L[ℂ] Y r)
+    (hB : ∀ g, (∑ r, ‖B r g‖^2) ≤ ‖g‖^2)
+    (hlocal : ∀ r g, B r (v23RestrictL2 μ
+      {x | v1092WordAncestor (rdepth r).val (v1092RealLeaf l w (N+1) x) =
+        v1092WordAncestor (rdepth r).val (v1092RealLeaf l w (N+1) (point r))}
+      (v1092_cell_measurable (v1092RealLeaf l w (N+1)) (v1092_real_leaf_measurable l w hw (N+1))
+        v1092WordAncestor _ _) g) = B r g)
+    (hF : ∀ r, Integrable (fun t => v231BirthWord l w hw N μ z (mask t)
+      birth φ ε (v201_birth_column_memLp μ birth φ ε D (by linarith) hm hcol)
+      (rdepth r) (point r) (word t)) ν) :
+    Real.sqrt (∑ r, ‖B r (∫ t, v231BirthWord l w hw N μ z (mask t)
+      birth φ ε (v201_birth_column_memLp μ birth φ ε D (by linarith) hm hcol)
+      (rdepth r) (point r) (word t) ∂ν)‖^2) ≤
+      (v1112PaperBase D m)^(2*(m+1)) * ‖z‖ * (ν Set.univ).toReal := by
+  have h := v233_polar_birth_compression ν (fun _ : S => (1:ℂ))
+    (integrable_const _) (Filter.Eventually.of_forall (fun _ => norm_one))
+    l w hw N μ hμ z mask active birth hb φ ε hm D hD hε hbirth hinherit
+    hpath hcol m word hlen rdepth point hactive B hB hlocal
+    (fun r => by simpa only [one_smul] using hF r)
+  simpa only [one_smul] using h
+
+end OpenAI086

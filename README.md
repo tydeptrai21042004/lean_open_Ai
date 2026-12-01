@@ -1,3 +1,114 @@
+# V236.8.2 — Coordinate product derivatives and Fourier slicing
+
+**Status: uncompiled proof candidates.** The pinned toolchain and all existing
+Lean modules are retained. V226 compilation is still blocked locally.
+
+## Mathematical changes (Lemma 4.4, pp. 18–20)
+
+- `v23681_quadratic_iterated` identifies the previous quadratic jet with
+  Mathlib's actual iterated derivative; `v23681_quadratic_iterated_bound`
+  transfers its factorial bound. `v23681_product_horizon` uses the complex
+  Leibniz formula for real-coordinate slices, yielding M K (k+1)(2A)^k
+  for two factors with derivative envelopes M A^i and K A^i.
+- `v23682_fubini_coefficient` uses product-measure Fubini on an actual
+  unit-interval Fourier integral with remaining measured parameters.
+  `v23682_product_fourier_decay` combines the earlier coordinate IBP
+  estimate with a unit-norm remaining carrier and probability measure.
+  Product integrability, periodic derivative chains and their supremum
+  bounds are explicit hypotheses. The torus Haar measure identification
+  and actual chart derivative-chain construction are still open.
+- `v23682_large_coordinate` constructs a coordinate of magnitude at least
+  2^n in shell n+1. `v23682_torus_from_coordinate_decay` uses actual torus
+  coefficients and derives reconstruction from decay in each nonzero
+  coordinate, with order d+1 and envelope D=M0+2^(d+1) M. A global
+  coefficient bound M0 handles the zero mode. The coordinate Fourier
+  bound is still a premise of this reconstruction theorem; the product
+  integral theorem is not yet connected to the actual torus coefficients.
+
+## Verification
+
+`python3 scripts/test_v23681_models.py`: 2,000 finite exact-rational
+regressions passed (1,100 Leibniz, 300 Fourier polynomial slice,
+600 coordinate-shell cases). These are not Lean proofs. The cumulative
+`python3 scripts/verify_v226.py` passed all static/model stages, then
+exited 2 because Lean and Lake are unavailable. The static audit finds
+357 Lean modules, 2,049 theorem/lemma source tokens, no flagged placeholder
+tokens, and all 59 catalog paths present. Seven new declarations have
+requested-axiom audit entries. None has been kernel-checked here.
+
+Open: full chart periodization smoothness, mixed-coordinate Gevrey bounds,
+actual torus Haar/coordinate slice identification, exact infinite chart
+separation and Lemma 4.6, the full Weyl alternative and inverse theorem,
+and all remaining main-theorem dependencies. V236.9 is not complete.
+
+Run `python3 scripts/verify_v226.py --bootstrap` on a network-enabled
+machine. No new proof-completion or statement-equivalence certification
+is claimed.
+
+---
+
+# V236.8 — Concrete dyadic lattice partition and all-order quadratic derivatives
+
+**Status: uncompiled source candidates, not a formal proof of the manuscript.**
+The previous V236.6 source is retained. No new Lean module or custom axiom
+has been added. The actual pinned toolchain is unchanged. V226 remains the
+mandatory first verification milestone.
+
+## New mathematical candidates (Lemma 4.4, manuscript pp. 18–20)
+
+All additions are in `OpenAI086/Section04_QuadraticCharts/ExactPhaseSplitting.lean`.
+
+- V236.7: `v2367Radius`, `v2367ShellIndex`, `V2367Shell`, `v2367ShellEquiv`
+  construct the full signed integer lattice partition using max-coordinate
+  radius 1+max_j |v_j| and its natural-number base-two logarithm. The zero
+  mode, including the zero-dimensional lattice, is included in shell zero.
+  `v2367_shell_bounds`, `v2367_coordinate_bound`, `v2367_encode_injective`
+  and `v2367_shell_card` give a finite box encoding and the bound
+  `(2*2^(n+1)+1)^d <= (5*2^n)^d`. Max-coordinate radius is used instead of
+  Euclidean radius; a dimension-dependent norm comparison is still needed
+  for the manuscript's exact shell convention.
+- `v2367_lattice_summable`, `v2367_torus_from_shells` remove the assumed
+  shell-enumeration equivalence from the V236.4 summability and actual
+  torus reconstruction interfaces. `v2367_concrete_shell_decay`,
+  `v2367_torus_from_pointwise_decay` also discharge the shell counting
+  premise: a coefficient bound D/(2^n)^(d+q) gives a shell mass at most
+  5^d*D/(2^n)^q. The coefficient decay itself is not derived for the
+  full periodized chart; the reconstruction corollary uses q=1.
+- V236.8: `v2368Jet` gives the actual function-valued derivative chain for
+  an affine logarithmic derivative L with L'=mu, via D_0=f, D_1=L*f,
+  D_(n+2)=L*D_(n+1)+(n+1)*mu*D_n. `v2368_jet_derivative` uses
+  the product rule and induction on pairs of consecutive derivatives;
+  `v2368_jet_bound` derives ||D_n|| <= n! B^n when ||f||<=1, ||L||<=B,
+  and ||mu||<=B^2. The two `v2368_quadratic_jet_*` declarations
+  specialize this to the actual quadratic exponential, using the earlier
+  analytic first derivative. This is a coordinate derivative estimate,
+  not a proof of the full multidimensional Gevrey amplitude bound.
+
+## Verification and remaining gaps
+
+`python3 scripts/test_v2367_models.py`: 2,045 finite regression cases passed
+(19 complete shells, 76 shell mass comparisons, 1,950 exact rational-complex
+polynomial jet comparisons). These are model regressions, not Lean proofs.
+The cumulative `python3 scripts/verify_v226.py` run passes all static and
+model stages but exits 2 because Lean and Lake are unavailable locally.
+The network also cannot resolve GitHub. The current repository contains
+357 Lean modules, 2,042 theorem/lemma source tokens, 59 mapped manuscript
+items, 18 individually classified items, and no flagged placeholder tokens.
+All 12 new theorem declarations have explicit requested-axiom audit entries.
+No new declaration has been kernel verified in this environment.
+
+Open: full mixed-coordinate Gevrey product/periodization estimates,
+multidimensional Fubini and integration-by-parts on actual chart coefficients,
+exact infinite chart separation, Lemma 4.6 operator bound, full Lemma 4.3
+geometry, and the remaining dependencies of the unconditional main theorem.
+No statement-equivalence or proof-completion status is upgraded by this patch.
+
+Use `python3 scripts/verify_v226.py --bootstrap` on a network-enabled machine
+for the pinned Lean build and requested-axiom checks. Do not promote these
+candidates to certified results until the kernel checks pass.
+
+---
+
 # V232 — Lemma 3.5 (uncompiled source candidates)
 
 The rendered PDF p.13 states C(d+1)^4(log(2B)+log(2β/α)), with the
@@ -1148,3 +1259,287 @@ All new and reused Lean proof scripts remain uncompiled until the pinned toolcha
 The chronological cutoff no longer assumes integrability of the whole terminal remainder: `v232_remainder_integrable` derives it from the original integrand and finite pair integrands using the exact expansion. `v225_actual_cutoff` and `v225_cutoff_data` now omit this redundant premise. The five terminal contributions are actual real-line local forms (all residuals or one full fit and three residuals). The new exact regrouping, cost bound and squeeze-limit candidates show that a common error e tending to zero on a fixed finite tree yields terminal cost at most `5*e*sum_I |I|`, hence convergence. The per-form integrability and decay still need to be derived from Section 5; the leading 12-level cost and uniform later tuple estimates still need Sections 5–10. No proof of V219ExpansionInput, Proposition 2.3 or Theorem 2.2 is claimed.
 
 The V231 averaging candidate now derives row-image integrability via continuity of the row maps instead of accepting it as an extra premise. The general complex-measure polar representation remains open. The mathematical verification of Lemmas 2.4 and 3.1–3.5 remains blocked pending the pinned Lean/Mathlib build. Run `python3 scripts/verify_v226.py --bootstrap` and retain the build and requested-axiom logs. The new exact-integer test is only a regression check of the algebraic regrouping, not a kernel certificate.
+
+## V233 — Finite atomic and polar-density compression (Lemma 3.4)
+
+The supplied manuscript (pp. 9–13) requires a logarithmic bound for
+actual local mixed projection products, with the total variation cost
+for integration against a fixed finite measure. Four source candidates
+have been added to `Section03_Compression/LocalBirthBridge.lean`:
+
+* `v233_atomic_rows`: finite heterogeneous row-space triangle inequality
+  for arbitrary complex masses; no dependence on the number of rows.
+* `v233_atomic_birth_compression`: derives the finite weighted sum bound
+  using actual V212 birth-local mixed projection products, not an assumed
+  pointwise compression bound. Word length may vary up to the common m.
+* `v233_polar_mass`: exact equality between the integral of the modulus
+  of an a.e. unit density and the finite positive control measure's mass.
+* `v233_polar_birth_compression`: specializes V231 to that polar-density
+  representation, retaining the same logarithmic envelope and hypotheses.
+
+The finite atomic statement also applies to a simple family constant on
+finitely many measurable partition pieces, by taking their complex masses;
+its sum of moduli is at most the total variation of the original measure.
+The abstract representation theorem for an arbitrary complex measure and
+its connection to a native Mathlib complex-measure integration API have NOT
+been formalized. Neither the prior V212 chain nor these candidates has been
+kernel-checked in this environment. No manuscript item is promoted to
+certified. The original paper's p. 13 Lemma 3.5(2) parentheses were confirmed;
+no weakening of its target or of Theorem 1.1 is introduced.
+
+Run `python3 scripts/verify_v226.py --bootstrap` in a network-enabled
+Lean environment. The V233 regression is exact rational arithmetic only;
+it is not a verification of any Lean declaration. The new declarations
+are included in the requested-axiom audit.
+
+## V235 — Finite-measure compression, focused verification, Weyl coordinates
+
+This is a continuation of V233 on the existing source modules; it does not
+replace the pinned toolchain or create a second proof hierarchy.
+
+### V233.1 (Lemma 3.4, pp. 9–13)
+
+- `v2331_partition_birth_compression` uses the actual V233 finite word
+  family, with a variation upper bound on the moduli of the partition masses.
+- `v2331_atomic_row_limit` allows the finite index set to vary with the
+  approximation level and preserves the bound under row-wise norm convergence.
+- `v2331_positive_measure_birth_compression` specializes actual V233 polar
+  integration to unit density, for an arbitrary finite positive measure and
+  integrable word family. No polar representation is required in this case.
+
+These are source candidates. The construction of the polar density or the
+simple-sum approximation for a general complex measure has NOT been proved.
+The exact positive-measure and finite-partition forms are distinguished from
+this outstanding general representation. Lemma 3.4 is not certified.
+
+### V234 (Sections 2–3 verification)
+
+Run `python3 scripts/verify_v226.py --bootstrap` on a network-enabled host.
+After the full source build and requested-axiom audit, the pipeline now runs
+`python3 scripts/audit_requested_axioms.py --sections23` separately. This
+checks 24 named declarations plus four explicit target-type examples, and
+writes `.verification/v234_sections23.json`. It tests the current source types
+and axiom dependencies, not equivalence of all 59 manuscript items. The
+normalized absorption hypothesis remains unproved. A standalone focused
+check requires an already built project. The local environment lacks Lean
+and Lake, so neither the full build nor this gate has passed.
+
+### V235 (Lemma 4.3, pp. 16–18)
+
+- `v235_effective_slow_bound`: derives the two slow-error terms from one
+  skew bilinear bound, without bounding either fast vector.
+- `v235_effective_coordinate`: uses actual fast/slow linear maps, isotropy
+  of the fast subspace, and the lower sampled spacing to bound the unscaled
+  effective quadratic pairing.
+- `v235_zero_horizontal`: proves the scaling implication for the zero
+  horizontal dimension, once the short-return bound is available.
+- `v235_fast_residual`: derives the identity m - Pf(Vh) = -Pf(dh) and the
+  contraction bound on its norm.
+
+The geometry-of-numbers construction of the dual family (successive minima,
+polar transference and volume product), its connection to the actual Fourier
+return threshold, and the final complete Weyl alternative are not proved by
+these additions. V236–V247 remain open milestones.
+
+Local checks: static audit passed (357 modules, 1998 theorem/lemma source
+ tokens, zero flagged tokens or missing internal imports); 16 of 59 catalog
+ items individually classified, none kernel-certified by this audit. The new
+ exact-rational model suite passed 18,400 assertions; cumulative V226 pipeline
+ model checks: 129,482. Compilation and axiom checks blocked (no Lean/Lake).
+The model checks validate finite algebraic identities and inequalities only.
+
+## V236 — Polar transference reductions and Fourier shell estimates
+
+Continues V235 in the existing Section 4 modules; no new Lean modules.
+All nine declarations below are uncompiled candidates, not certified
+manuscript statements.
+
+### V235.1: Lemma 4.3, pp. 17–18
+
+- `v2351_cross_volume_product`: derives a² ≤ vol(K) vol(K°) from
+  the two reciprocal-determinant cross-polytope volume lower bounds.
+- `v2351_transference_products`: derives individual opposite-minimum
+  products ≤ A²/B from two Minkowski product bounds A and the lower
+  volume-product bound B, with the opposite products ≥ 1. In the paper,
+  A = 2^d and B = 4^d/(d!)², hence A²/B = (d!)².
+- `v2351_dual_gap`: derives the polar radius K/(Lb) from a primal
+  minimum > Lb and the transference inequality.
+- `v2351_short_dual_rows`: uses actual integer rows and the polar
+  pairing estimate to prove annihilation, not just smallness.
+
+**Still open:** construction of the maximal-determinant frame and its
+polar cross-polytope, geometric volume formulas, Minkowski's second
+theorem for the actual convex body, lower opposite-minimum product
+bound from independent lattice vectors, and construction/independence
+of the full selected dual family. V235.2 (the full Weyl theorem) is not
+proved. V233.1 arbitrary complex-measure representation remains open.
+
+### V236: Lemma 4.4, pp. 19–20
+
+- `v236_frequency_denominator`: common integer denominator for the
+  actual coordinate formula sigma_N + Ps^T p/P1 + ell/P0.
+- `v236_shell_decay`: the finite coefficient-counting estimate, deriving
+  C D / T^q from shell count ≤ C T^p and pointwise decay D/T^(p+q).
+- `v236_pool_envelope`: finite pooling at common frequency coordinates,
+  bounding absolute pooled mass by the number of families times the
+  uniform family envelope.
+- `v236_finite_shell_tail`: explicit uniform finite geometric tail bound.
+- `v236_infinite_shell_tail`: summability and infinite tail estimate
+  from a nonnegative geometric majorant of ratio ≤ 1/2.
+
+**Still open:** the actual smooth periodization and Fourier completeness,
+Gevrey derivative estimates, integration by parts for chart coefficients,
+integer shell-count and frequency-height estimates with the exact
+quasipolynomial budgets, and the full separated expansion of Lemma 4.5.
+The new results concern the summation after these estimates, rather than
+assuming that the full chart expansion has already been proved.
+
+The nine new declarations are included in the explicit requested-axiom
+checks. The V228 static inventory now individually classifies Lemma 4.4.
+Run `python3 scripts/test_v236_models.py` for 5,232 exact-rational model
+checks (including finite shell lattice enumeration). Run
+`python3 scripts/verify_v226.py --bootstrap` to attempt compilation and
+kernel audit. The static and regression stages passed in the authoring
+environment; the full pipeline stopped with exit code 2 because Lean and
+Lake are unavailable. Neither the theorem nor the manuscript is certified.
+
+## V236.1–V236.3 — Actual periodization, Fourier integration by parts, and progression phase separation
+
+Continues V236 in `Section04_QuadraticCharts/ExactPhaseSplitting.lean`.
+No new Lean module is introduced. The thirteen new theorem declarations
+are proof-script candidates; compilation and kernel checks remain blocked.
+
+### V236.1 — Residue periodization (Lemma 4.4, p. 19)
+
+- `v2361Periodization` defines the lattice sum over `a + P Z^d`, retaining
+  the independent slow variable in the summand.
+- `v2361_periodic_shift` proves exact horizontal periodicity by reindexing
+  the entire integer lattice with a translation equivalence.
+- `v2361_local_finite` proves that an unrestricted lattice sum with fixed
+  box support is represented by a single finite sum on each unit coordinate
+  neighborhood, uniformly in the slow variable.
+- `v2361_slow_selector` implements the exact equality cutoff after the slow
+  coordinate is evaluated on the rational lattice.
+
+Remaining: construct the full smooth periodized amplitude with its Gevrey
+bounds, verify smoothness across all residue classes and periodic seams,
+and prove the exact multidimensional Fourier completeness identity.
+
+### V236.2 — Actual Fourier integrals (Lemma 4.4, pp. 19–20)
+
+- `v2362Mode`, `v2362Rate`, and `v2362Coeff` define the actual complex
+  exponential carrier, its derivative factor, and its interval integral.
+- `v2362_mode_phase`, `v2362_mode_derivative` link the carrier to the chart
+  phase and give its analytic derivative.
+- `v2362_fourier_ibp` uses Mathlib's interval integration-by-parts theorem
+  and equal endpoint values, not a recurrence supplied as an assumption.
+- `v2362_fourier_iterated` iterates the identity for a periodic derivative
+  chain with derivative and interval-integrability hypotheses.
+- `v2362_fourier_decay`, `v2362_coeff_sup`, `v2362_fourier_decay_sup` derive
+  the nonzero-mode inverse-power estimate from the derivative supremum
+  bound on the unit interval.
+
+Remaining: derive the periodic derivative chain and its quantitative
+Gevrey bound for the actual constructed chart amplitude; transfer the
+coordinate result to multidimensional Fourier coefficients using Fubini;
+prove completeness and the precise pooled quasipolynomial budget.
+The public Mathlib API documentation was inspected for the interval IBP
+and complex-to-real derivative interfaces, but these APIs have not been
+checked against the repository's exact pinned toolchain by compilation.
+
+### V236.3 — Progression separation (Lemma 4.5, pp. 20–21)
+
+- `v2363_horizontal_separation` gives the chart-phase cancellation for a
+  coordinate pair with the actual progression weights and integer-lift
+  corrections; the scalar identity holds even for arbitrary real lifts.
+- `v2363_linear_separation` transfers the remaining linear phase into the
+  two remaining progression slots.
+- `v2363_pure_phase_product` establishes the exact three-factor ordinary
+  quadratic/linear phase separation (the zero-horizontal-dimension case).
+
+Remaining: assemble the general matrix phase and all lattice lifts into
+actual atoms, construct the smooth periodic coupled amplitude, prove its
+absolute Fourier expansion, combine the two selected atoms, and track
+uniform shell coefficient masses and complexity. The full Lemma 4.5
+and Lemma 4.6 are not asserted as proved.
+
+### Verification
+
+Run `python3 scripts/test_v2361_models.py` for 5,200 exact model checks:
+400 residue reindexing, 400 local support, 400 equality selector, 3,600
+phase identities, and 400 Gaussian-integer trigonometric-polynomial
+coefficient checks. These tests do not verify integration by parts for
+arbitrary functions or certify Lean proofs. The cumulative gate
+`python3 scripts/verify_v226.py` passed every static/model stage and
+returned exit code 2 because Lean/Lake are unavailable. The source audit
+reports 357 modules (including root modules), 2,020 theorem/lemma source
+tokens, 59 mapped items, zero flagged placeholder tokens, zero missing
+internal imports, zero cycles and zero unreachable modules. Eighteen
+manuscript items are individually classified, none certified by this
+static inventory. No arbitrary complex-measure representation, full
+Weyl alternative, unconditional absorption, or unconditional main theorem
+is claimed. V226 remains mandatory before promoting any proof candidate.
+
+## V236.4–V236.6 — Multidimensional Fourier reconstruction and truncation
+
+This update extends the existing `Section04_QuadraticCharts/ExactPhaseSplitting.lean`
+without adding modules. It uses Mathlib's actual multivariate Fourier series on
+`UnitAddTorus` (`Mathlib.Analysis.Fourier.AddCircleMulti`) and real nonnegative
+sigma-series summation (`Mathlib.Topology.Algebra.InfiniteSum.Real`). Public API
+signatures were inspected, but the exact pinned revision could not be built here.
+
+### V236.4 — Absolute summability, completeness and quantitative cutoff
+
+- `v2364_shell_partition_summable`: transfers finite shell masses with a
+  geometric envelope to summability and a bound on the entire index set via a
+  bijective sigma-index partition. The partition itself is a hypothesis.
+- `v2364_torus_reconstruction`, `v2364_torus_pointwise`: apply Mathlib's
+  Fourier completeness theorem to the actual integral coefficients of a
+  continuous finite-dimensional torus function, given absolute summability.
+- `v2364_torus_truncation`: bounds the supremum norm of the omitted Fourier
+  series by the omitted absolute coefficient mass.
+- `v2364_torus_real_lift`: identifies the actual Fourier monomial on real
+  lifts with a product of the manuscript's exponential phases.
+- `v2364_chart_pullback_tail`: retains the same truncation bound after an
+  arbitrary pullback into the torus, with no bound on horizontal frequencies.
+- `v2364_torus_dyadic_cutoff`: combines the preceding results into a bound
+  `2*M*r^K` for a cutoff with omitted shells satisfying the geometric
+  envelope `M*r^(K+n)`, `0 ≤ r ≤ 1/2`.
+
+Remaining for Lemma 4.4: construct the actual smooth periodized chart amplitude
+as a continuous torus map; construct the full dyadic partition of its integer
+index lattice and prove its shell cardinality estimates; derive actual
+coefficient decay via multidimensional integration by parts/Fubini and Gevrey
+bounds. The new completeness result does not establish these hypotheses.
+
+### V236.5 — Coordinate phase derivatives
+
+- `v2365_quadratic_phase_derivative`: applies the analytical chain rule to
+  the actual quadratic exponential carrier.
+- `v2365_quadratic_phase_derivative_bound`: bounds the first derivative by
+  `(2*A*R+B)*‖v2362Rate (-1)‖` for bounded quadratic/linear coefficients and
+  coordinate radius. This is not a full Gevrey bound. Iterated phase jets,
+  mixed derivatives of the amplitude, and uniform periodization derivative
+  estimates remain open.
+
+### V236.6 — Product of separated expansions
+
+- `v2366_separated_product`: exact finite two-chart product identity retaining
+  the two spatial slots and time slot separately. The full infinite expansion,
+  chart normalization, complexity and coefficient decay, and the L2 operator
+  estimate of Lemma 4.6 are still open.
+
+### Verification
+
+`python3 scripts/test_v2364_models.py` passes 820 finite model cases (20 finite
+lattice partitions, 300 rational coefficient tails, 300 derivative-factor
+bounds, and 200 finite product identities). The tests are not proofs of Fourier
+completeness or analytic differentiability. All static and finite-model stages
+of `python3 scripts/verify_v226.py` passed; the pipeline exited 2 because neither
+Lean nor Lake is installed. Network DNS resolution for the pinned source failed.
+The repository has 357 Lean modules, 2,030 theorem/lemma source tokens, 59 mapped
+manuscript items, 18 individually classified items, and no flagged source
+placeholder tokens. All ten new theorem declarations are included in the
+requested axiom audit; none has been kernel checked here. The unchanged
+unconditional main theorem gate is still absent. No certification of the paper
+is claimed. V226 remains the first verification priority.
