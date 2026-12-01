@@ -1,3 +1,7 @@
+## V203 partial development
+
+See [V203_PROGRESS](docs/V203_PROGRESS.md) for the corrected absolute annular hypothesis, indexed block and cover construction, actual key-range and thinning candidates, and unresolved integration obligations. This is not a kernel-certified release.
+
 # OpenAI086 — V111.1 development candidate
 
 Base: V111. V111.1 integrates the nonempty projection-product compression estimate on real dyadic cells, derives the quantitative cutoff, and includes the empty-product case. The declarations are uncompiled candidates; full Lemma 3.4 (including complements and integrated compositions) and the unconditional main theorem are not certified. See the V111.1 section below.
@@ -733,3 +737,90 @@ Source: paper Lemma 4.3, pp.16–18. New components in `PaperWeylReturns`, `Pape
 Remaining for Lemma 4.3: construct the quantitative short-return threshold for the actual Gevrey chart; prove the lattice/polar successive-minima transference and the determinant-volume argument; construct the bounded-height rational orthogonal projector and prove the slow V bound; combine the actual sampled returns and effective quadratic estimates to bound Lambda* with the required quasipolynomial dependence; formulate and prove the exact full analytic Lemma 4.3 target (the original catalog entry remains a finite model). Handle d=0 within that exact statement. Do not treat the new conditional estimates as the entire Weyl alternative. V113 (LSS) and later milestones remain open. The strict unconditional main-theorem gate is unchanged.
 
 Independent exact-arithmetic Python checks (seed 112): 4,948 retained masks, 8,100 inheritance checks, 45,617 birth containments, 500 minimum gaps, 300 sample spacings, 300 torus residuals, 500 effective quadratic identities and 500 return skew identities (60,765 checks). These are finite mathematical model checks, not Lean compilation. The pinned toolchain is absent; the build preflight reported missing Elan. New proof bodies and requested axiom audits are uncompiled. No claim of kernel certification is made.
+
+## V113 — analytic return covariance and source audit (partial)
+
+See [V113 progress and remaining obligations](docs/V113_PROGRESS.md). Seven uncompiled proof candidates connect the physical error to the Fourier recurrence, bound scalar cutoff and finite overlap errors, and establish auxiliary packing choices. Catalog paths are migrated to actual source paths. Static source audit and independent model tests pass; the kernel build remains blocked by the absent pinned toolchain. No claim of full Lemma 4.3, paper formalization, or main theorem is made. The previous file-count restrictions are no longer imposed.
+
+## V114 — corrected height bins and exceptional block estimate (uncompiled)
+
+See [V114 progress](docs/V114_PROGRESS.md). The actual rational-evaluation counterexample to the printed Lemma 3.5(2) is now represented by a source proof candidate, along with corrected quantitative scalar and vector bounds and a packet-based exceptional-block count for Lemma 8.2. The existing V31–V36 results are preserved. The original paper's dimension-free annulus-width term is false, and no literal full-paper certification is claimed. Static and arithmetic checks pass; the Lean kernel remains unavailable.
+
+## V115 — chart translation and uniform Fourier return threshold (uncompiled)
+
+See [V115 progress](docs/V115_PROGRESS.md). The new modules give source candidates for the actual complex phase, lattice integrality, shifted chart sums, local cutoff errors, support residual control, and a uniform Fourier return error threshold under explicit analytic hypotheses. The complete Lemma 4.3 remains open, as do the external inverse theorem and the later main-theorem dependencies. Independent model checks and the static audit pass; kernel compilation is blocked. No exact paper result is newly marked certified.
+
+## V116 — concrete chart support and sparse progression data (uncompiled)
+
+See [V116 progress](docs/V116_PROGRESS.md). This code-first release adds actual lattice-summed chart atoms and their local support estimates, and concrete real-frequency hypotheses for Lemma 9.1 with initial pair-mass bounds and a conditional powered-count bridge. The sparse-density saving itself remains open. Static checks pass; no kernel verification has occurred, and the main theorem gate remains unchanged.
+
+## V117 — counting blocks and colored progressions (uncompiled)
+
+See [V117 progress](docs/V117_PROGRESS.md). The code-first release instantiates the greedy sparse blocks and builds the actual colored progression graph with pair multiplicity, annular witnesses and four-edge cancellation. The full sparse-density theorem and the main theorem are still open. No new kernel certification is claimed.
+
+## V118–V122 — sparse counting proof development (uncompiled)
+
+See [V122 progress and remaining dependencies](docs/V122_PROGRESS.md). Five new modules contain 29 source proof candidates: finite difference packing, residual/future-cover bookkeeping, actual finite-sumset minimal-growth and iteration arguments, slab counting and separation, and the final sparse-mass exponent optimization under the explicit geometric premise. The exact sparse-density theorem remains open. Static and independent model checks pass; kernel compilation is blocked. The main-theorem gate is unchanged.
+
+## V123–V131 development snapshot
+
+See [V131 progress and exact open obligations](docs/V131_PROGRESS.md).
+The seven new Section 9 modules implement source-level candidates for grid rounding, residual data, range accounting, finite neighborhoods, additive packing, output geometry and final conditional accounting. The uniform geometry goal, complete sparse-density theorem and full paper remain open. No kernel verification has been performed for this snapshot. Both previous file-count constraints remain removed.
+
+```bash
+python3 scripts/test_v131_models.py
+python3 scripts/audit_source.py
+bash verify.sh build
+```
+
+## V132–V146 partial integration snapshot
+
+See [the exact progress and remaining obligations](docs/V146_PARTIAL_PROGRESS.md).
+This release integrates several finite constructions in Lemma 9.1 but does not prove the uniform geometry goal or close Lemma 9.1, Propositions 9.2–9.3, or the main theorem. All added proof bodies remain uncompiled.
+
+```bash
+python3 scripts/audit_source.py
+python3 scripts/test_v146_partial_models.py
+bash verify.sh build
+```
+
+## V147–V149 partial integration snapshot
+
+See [V149 progress and exact remaining obligations](docs/V149_PROGRESS.md).
+This release connects the common-grid transport, finite difference covers and separated scale-selection arguments to the existing Section 9 source. The exact Lemma 9.1 and the main theorem remain open. Proof candidates are uncompiled; the original theorem goal is unchanged.
+
+```bash
+python3 scripts/audit_source.py
+python3 scripts/test_v149_models.py
+bash verify.sh build
+```
+
+## V150–V151 partial integration
+
+See [V151 progress and unresolved proof obligations](docs/V151_PROGRESS.md). This snapshot includes V147–V149 grid transport and scale selection, plus actual occurrence classification, uncovered-mass accounting, and local slab coordinate bounds. It is not a completed proof of Lemma 9.1 or of Theorem 1.1.
+
+## V200 partial — global accounting and verification contracts
+
+See [V200 progress](docs/V200_PROGRESS.md). This source development integrates actual occurrence accounting in Section 9, corrects the counting-block direction, instantiates finite-neighborhood width/anchor-reserve candidates, and strengthens the uniformity of the external LSS interface. It also adds a fresh-process axiom audit for the explicitly requested declarations. The mathematical and kernel gates remain open.
+
+```bash
+python3 scripts/audit_source.py
+python3 scripts/test_v200_models.py
+bash scripts/verify_requested_axioms.sh
+bash verify.sh verify
+```
+
+## V201 partial — actual slab and birth-supported columns
+
+See [V201 progress](docs/V201_PROGRESS.md). This release derives local fiber covers and translated-output collision exclusion from actual finite neighborhoods and supplies the fully birth-supported augmented-column construction. Uniform geometry, other major mathematical dependencies and kernel verification remain open.
+
+```bash
+python3 scripts/audit_source.py
+python3 scripts/test_v201_models.py
+bash verify.sh build
+bash scripts/verify_requested_axioms.sh
+```
+
+## V202 partial — uniform reserves and local combination count
+
+See [V202 progress](docs/V202_PROGRESS.md). Corrects the transcription of the seventh power of the cover budget on p.87; develops uniform finite-neighborhood reserves, actual per-role growth, local slab counting and future-key restrictions. The uniform geometric theorem, full paper and kernel verification remain incomplete.
