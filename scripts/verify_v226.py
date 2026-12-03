@@ -17,12 +17,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--bootstrap', action='store_true',
                         help='Install Elan if absent, then install the pinned toolchain')
+    parser.add_argument('--require-main', action='store_true',
+                        help='After baseline build, require the unconditional main theorem gate')
+    parser.add_argument('--build-only', action='store_true',
+                        help='Prioritize actual Lean build and requested axiom audit; skip model regressions. Does not certify baseline or paper.')
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()
     env['PATH'] = str(Path.home() / '.elan' / 'bin') + os.pathsep + env.get('PATH', '')
     report = {'stages': {}, 'baseline_verified': False, 'paper_certified': False,
-              'main_theorem_verified': False}
+              'main_theorem_verified': False, 'build_only': args.build_only, 'kernel_build_passed': False}
 
     def save():
         (OUT / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
@@ -70,7 +74,22 @@ def main():
                       ('v2361_models', [sys.executable, 'scripts/test_v2361_models.py']),
                       ('v2364_models', [sys.executable, 'scripts/test_v2364_models.py']),
                       ('v2367_models', [sys.executable, 'scripts/test_v2367_models.py']),
-                      ('v23681_models', [sys.executable, 'scripts/test_v23681_models.py'])]:
+                      ('v23681_models', [sys.executable, 'scripts/test_v23681_models.py']),
+                      ('v2369_models', [sys.executable, 'scripts/test_v2369_models.py']),
+                      ('v23610_models', [sys.executable, 'scripts/test_v23610_models.py']),
+                      ('v23612_models', [sys.executable, 'scripts/test_v23612_models.py']),
+                      ('v23614_models', [sys.executable, 'scripts/test_v23614_models.py']),
+                      ('v23616_models', [sys.executable, 'scripts/test_v23616_models.py']),
+                      ('v23619_models', [sys.executable, 'scripts/test_v23619_models.py']),
+                      ('v23620_models', [sys.executable, 'scripts/test_v23620_models.py']),
+                      ('v23834_models', [sys.executable, 'scripts/test_v23834_models.py']),
+                      ('v23857_models', [sys.executable, 'scripts/test_v23857_models.py']),
+                      ('v23889_models', [sys.executable, 'scripts/test_v23889_models.py']),
+                      ('v2381011_models', [sys.executable, 'scripts/test_v2381011_models.py']),
+                      ('v2381314_models', [sys.executable, 'scripts/test_v2381314_models.py']),
+                      ('v2381516_models', [sys.executable, 'scripts/test_v2381516_models.py'])]:
+        if args.build_only and name not in ('source_audit', 'v228_targets'):
+            continue
         if stage(name, cmd):
             return stop(1, f'Repair {name} before compiling.')
     if args.bootstrap:
@@ -97,14 +116,24 @@ def main():
         if match is not None:
             report['first_reported_compiler_diagnostic'] = '\n'.join(lines[max(0, match-3):match+12])
         return stop(rc, 'Inspect build.log; repair the first reported failure and rerun. Do not advance V226.')
+    report['kernel_build_passed'] = True
+    save()
     rc = stage('requested_axioms', [sys.executable, 'scripts/audit_requested_axioms.py'])
     if rc:
         return stop(rc, 'Repair the requested-declaration axiom audit; do not advance V226.')
-    report['baseline_verified'] = True
+    report['baseline_verified'] = not args.build_only
     rc = stage('v234_sections23', [sys.executable, 'scripts/audit_requested_axioms.py', '--sections23'])
     if rc:
         return stop(rc, 'Inspect V234 candidate audit; no Section 2–3 certification is claimed.')
     report['sections23_candidate_audit_passed'] = True
+    if args.require_main:
+        rc = stage('main_gate', ['bash', 'verify.sh', 'verify'])
+        if rc:
+            return stop(rc, 'Main theorem gate failed. The source build does not certify the paper.')
+        report['main_theorem_verified'] = True
+        return stop(0, 'Main theorem gate passed. Full-paper statement-by-statement certification remains separate.')
+    if args.build_only:
+        return stop(0, 'Kernel build and requested-declaration audits passed; model regressions skipped and paper not certified.')
     return stop(0, 'Baseline and requested-declaration audit passed. Review the V227 errata obligations; the paper is not certified.')
 
 

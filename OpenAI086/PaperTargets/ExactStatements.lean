@@ -6,6 +6,7 @@ import OpenAI086.Native.OuterConcreteWindow
 import OpenAI086.Versioned.PaperV41MainGoal
 import OpenAI086.Versioned.PaperV41LocalTargets
 import OpenAI086.Section04_QuadraticCharts.LatticeSupport
+import OpenAI086.Section04_QuadraticCharts.ExactPhaseSplitting
 import OpenAI086.Foundations.EntryRankSummation
 import OpenAI086.PaperProofs.PaperAttemptTreePacking
 import OpenAI086.PaperProofs.PaperLemma33Submodules
@@ -484,3 +485,40 @@ theorem v230_masked_scalar_moment {Ω : Type*} [MeasurableSpace Ω] {n : ℕ}
       simp [MeasureTheory.integral_const, Measure.real]
 
 end OpenAI086
+
+namespace OpenAI086
+
+/-- Candidate bridge from the ordered derivatives of Definition 4.1 to
+actual Fréchet derivative jets on coordinate basis vectors. -/
+theorem v23618_ordered_partials {d : ℕ} (f : (Fin d → ℝ) → ℂ)
+    (hf : ∀ n : ℕ, ContDiff ℝ n f) (k : ℕ) (ι : Fin k → Fin d) (x : Fin d → ℝ) :
+    v228CoordinatePartial (List.ofFn ι) f x =
+      iteratedFDeriv ℝ k f x (fun j => Pi.single (ι j) (1:ℝ)) := by
+  induction k generalizing x with
+  | zero => simp [v228CoordinatePartial, iteratedFDeriv_zero_apply]
+  | succ k ih =>
+    have hD : DifferentiableAt ℝ (iteratedFDeriv ℝ k f) x :=
+      (hf (k+1)).differentiable_iteratedFDeriv (by exact_mod_cast Nat.lt_succ_self k) x
+    rw [List.ofFn_succ, v228CoordinatePartial]
+    have he : v228CoordinatePartial (List.ofFn (fun j : Fin k => ι j.succ)) f =
+        fun y => iteratedFDeriv ℝ k f y (fun j => Pi.single (ι j.succ) (1:ℝ)) :=
+      funext (ih (fun j : Fin k => ι j.succ))
+    rw [he, hD.iteratedFDeriv_succ_apply_left']
+    simp [Pi.single_apply, Fin.tail]
+
+/-- The manuscript complexity condition at an integer Gevrey order
+supplies the mixed derivative hypothesis of the actual chart analysis. -/
+theorem v23618_complexity_mixed (a : V228Chart) (g : ℕ) (H : ℝ)
+    (h : a.complexity (g:ℝ) H) :
+    V23616MixedBound a.χ (fun k => H^(g*(k+1))*((k+1:ℕ):ℝ)^(g*(k+1))) := by
+  obtain ⟨_,_,_,hsm,_,hd⟩ := h
+  intro k x ι
+  rw [← v23618_ordered_partials a.χ hsm k ι x]
+  have hb := hd (List.ofFn ι) x
+  simp only [List.length_ofFn] at hb
+  simpa only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Real.rpow_natCast] using hb
+
+end OpenAI086
+
+#print axioms OpenAI086.v23618_ordered_partials
+#print axioms OpenAI086.v23618_complexity_mixed

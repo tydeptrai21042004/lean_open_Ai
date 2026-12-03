@@ -167,8 +167,14 @@ def result_4_8_model_goal
 
 end OpenAI086.PaperTargets
 
--- V18: source-related proof component, not a full paper proof.
+-- V238.14: actual Haar/L2 candidates, not a full paper certification.
 #check OpenAI086.v18_cube_high_left_inverse
+#check OpenAI086.v23813_mixed_L2
+#check OpenAI086.v23813_U_triangle_memLp
+#check OpenAI086.v23813_U_sub_le
+#check OpenAI086.v23813_mixed_difference
+#check OpenAI086.v23814_interval_U
+#check OpenAI086.v23814_indicator_positive
 
 end
 
@@ -279,3 +285,25 @@ def result_4_12_model_goal
 end OpenAI086.PaperTargets
 
 end
+
+-- V238.15–16: concrete mesh and perturbation proof candidates.
+#check OpenAI086.v23815_grid_int
+#check OpenAI086.v23815_grid_nat
+#check OpenAI086.v23815_grid_val
+#check OpenAI086.v23815_cell_mean_bound
+#check OpenAI086.v23815_cell_mean_sub
+#check OpenAI086.v23815_cell_mean_const
+#check OpenAI086.v23815_cell_sample_error
+#check OpenAI086.v23815_integral_partition
+#check OpenAI086.v23815_haar_cell_mean
+#check OpenAI086.v23815_haar_quadrature
+#check OpenAI086.v23816_grid_vertex
+#check OpenAI086.v23816_grid_raw
+#check OpenAI086.v23816_raw_sample_error
+#check OpenAI086.v23816_vertex_displacement
+#check OpenAI086.v23816_vertex_sum
+#check OpenAI086.v23816_finite_cube_diff
+#check OpenAI086.v23816_cell_L1_contract
+#check OpenAI086.v23816_ratio_eventual
+#check OpenAI086.v23816_replace_inner
+#check OpenAI086.v23816_four_replacements

@@ -1,0 +1,57 @@
+{
+  "version": "V238.5\u2013V238.7 partial",
+  "new_proof_candidates": [
+    "v2385_mixed_face",
+    "v2385_mixed_correlation",
+    "v2385_mixed_pair",
+    "v2385_half_reflect",
+    "v2385_reflected_energy",
+    "v2385_half_measurable",
+    "v2385_half_bound",
+    "v2385_average_measurable",
+    "v2385_average_bound",
+    "v2385_last_reflection",
+    "v2385_diagonal_energy",
+    "v2385_iterated_mixed",
+    "v2385_diagonal_identification",
+    "v2387_positive_indicator_region",
+    "v2387_positive_box"
+  ],
+  "new_proof_candidate_count": 15,
+  "model_results": {
+    "total": 12524,
+    "checks": {
+      "mixed_face": 11736,
+      "reflected_energy": 96,
+      "mixed_pair_identity": 48,
+      "last_axis_reflection": 48,
+      "axis_permutation_model": 96,
+      "positive_region": 500
+    },
+    "kernel_verified": false
+  },
+  "build_only_exit_code": 2,
+  "build_report": {
+    "stages": {
+      "source_audit": {
+        "exit_code": 0,
+        "log": ".verification/v226/source_audit.log"
+      },
+      "v228_targets": {
+        "exit_code": 0,
+        "log": ".verification/v226/v228_targets.log"
+      }
+    },
+    "baseline_verified": false,
+    "paper_certified": false,
+    "main_theorem_verified": false,
+    "build_only": true,
+    "kernel_build_passed": false,
+    "next_action": "Lean/Lake missing: run with --bootstrap in a network-enabled environment."
+  },
+  "full_paper_items": 59,
+  "classified": 21,
+  "certified": 0,
+  "paper_sha256": "24b584066ae76b2f28dc03d32a2b0a2cdc3b4f92e0e82f4a3d133f28ccc5a936",
+  "note": "Standalone new model suite and static audits executed. Historical regression suite not rerun. Lean/Lake absent; no kernel or theorem certification."
+}

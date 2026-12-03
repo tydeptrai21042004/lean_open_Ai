@@ -1,0 +1,150 @@
+{
+  "stages": {
+    "source_audit": {
+      "exit_code": 0,
+      "log": ".verification/v226/source_audit.log"
+    },
+    "v225_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v225_models.log"
+    },
+    "v227_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v227_models.log"
+    },
+    "v228_targets": {
+      "exit_code": 0,
+      "log": ".verification/v226/v228_targets.log"
+    },
+    "v232_terminal": {
+      "exit_code": 0,
+      "log": ".verification/v226/v232_terminal.log"
+    },
+    "v233_atomic": {
+      "exit_code": 0,
+      "log": ".verification/v226/v233_atomic.log"
+    },
+    "v235_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v235_models.log"
+    },
+    "v236_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v236_models.log"
+    },
+    "v2361_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v2361_models.log"
+    },
+    "v2364_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v2364_models.log"
+    },
+    "v2367_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v2367_models.log"
+    },
+    "v23681_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v23681_models.log"
+    },
+    "v2369_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v2369_models.log"
+    },
+    "v23610_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v23610_models.log"
+    },
+    "v23612_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v23612_models.log"
+    },
+    "v23614_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v23614_models.log"
+    }
+  },
+  "baseline_verified": false,
+  "paper_certified": false,
+  "main_theorem_verified": false,
+  "version": "V236.18 / V237 partial",
+  "cumulative_run_status": "interrupted by execution timeout during final regression stage, after 16 completed stages with exit 0",
+  "independent_new_regression": {
+    "exit_code": 0,
+    "total": 6520,
+    "checks": {
+      "actual_polynomial_affine_jet": 480,
+      "mixed_diagonal_bound": 480,
+      "gevrey_horizon": 600,
+      "quadratic_chart_phase": 600,
+      "quadratic_phase_rates": 600,
+      "selector_velocity": 600,
+      "exact_residue_assembly": 480,
+      "residue_box_reindex": 480,
+      "frequency_denominator_and_height": 1200,
+      "two_pure_phase_separation": 1000
+    }
+  },
+  "source_audit": {
+    "lean_modules": 357,
+    "theorem_lemma_tokens": 2131,
+    "catalog_items": 59,
+    "catalog_missing_paths": [],
+    "missing_imports": [],
+    "unreachable_modules": [],
+    "cycles": [],
+    "flagged_tokens": [],
+    "main_gate_declaration_present": false,
+    "kernel_verified": false,
+    "paper_certified": false
+  },
+  "inventory_summary": {
+    "numbered_items": 59,
+    "individually_classified": 18,
+    "certified_items": 0,
+    "unreviewed_items": 41,
+    "errors": [],
+    "note": "Static inventory only; zero certified by this audit does not assert that no theorem could compile."
+  },
+  "new_theorem_candidates": [
+    "v23616_affine_deriv",
+    "v23616_mixed_diagonal",
+    "v23616_affine_cutoff",
+    "v23616_gevrey_horizon",
+    "v23616_gevrey_cutoff",
+    "v23616_bilinear_bound",
+    "v23616_bilinear_affine",
+    "v23616_chart_phase_affine",
+    "v23616_chart_phase_rates",
+    "v23616_selector_velocity",
+    "v23616_chart_affine_smooth",
+    "v23616_actual_chart_bound",
+    "v23616_slice_translated_affine",
+    "v23616_actual_slice_bounds",
+    "v23616_actual_chart_fourier",
+    "v23617_slow_identity",
+    "v23617_slow_catalog",
+    "v23617_slow_selector_matrix",
+    "v23617_residue_catalog",
+    "v23617_residue_card",
+    "v23617_residue_reindex",
+    "v23617_finite_assembly",
+    "v23617_frequency_evaluation",
+    "v23617_frequency_height_bound",
+    "v23617_zero_chart",
+    "v23618_residue_assembly",
+    "v237_two_pure_phases",
+    "v237_pair_mass",
+    "v23618_ordered_partials",
+    "v23618_complexity_mixed"
+  ],
+  "kernel_status": "not executed: Lean/Lake absent; network unavailable for toolchain installation",
+  "remaining": [
+    "compile pinned toolchain and repair API errors",
+    "full phase restoration and uniform quantitative pooling/cutoff construction for Lemma 4.4",
+    "positive-dimensional progression separation and exact Lemma 4.6",
+    "LSS and Sections 5\u201310 exact proof integration",
+    "unconditional main theorem and all 59 exact-statement audits"
+  ]
+}

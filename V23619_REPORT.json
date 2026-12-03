@@ -1,0 +1,66 @@
+{
+  "version": "V236.19 / V237.1 / V238 partial",
+  "source_audit": {
+    "lean_modules": 357,
+    "theorem_lemma_tokens": 2160,
+    "catalog_items": 59,
+    "catalog_missing_paths": [],
+    "missing_imports": [],
+    "unreachable_modules": [],
+    "cycles": [],
+    "flagged_tokens": [],
+    "main_gate_declaration_present": false,
+    "kernel_verified": false,
+    "paper_certified": false
+  },
+  "target_inventory": {
+    "numbered_items": 59,
+    "individually_classified": 21,
+    "certified_items": 0,
+    "unreviewed_items": 38,
+    "errors": [],
+    "note": "Static inventory only; zero certified by this audit does not assert that no theorem could compile."
+  },
+  "new_regression": {
+    "total": 4858,
+    "checks": {
+      "actual_matrix_phase": 480,
+      "even_residue_phase": 480,
+      "global_residue_restoration": 240,
+      "actual_family_count": 240,
+      "matrix_progression_phase": 600,
+      "integer_lift_catalog": 600,
+      "linear_phase_separation": 600,
+      "three_lattice_sums": 600,
+      "pooled_collision_envelope": 500,
+      "bounded_cube_perturbation": 500,
+      "finite_cube_automorphisms": 18
+    },
+    "kernel_verified": false
+  },
+  "build_only_run": {
+    "stages": {
+      "source_audit": {
+        "exit_code": 0,
+        "log": ".verification/v226/source_audit.log"
+      },
+      "v228_targets": {
+        "exit_code": 0,
+        "log": ".verification/v226/v228_targets.log"
+      }
+    },
+    "baseline_verified": false,
+    "paper_certified": false,
+    "main_theorem_verified": false,
+    "build_only": true,
+    "kernel_build_passed": false,
+    "next_action": "Lean/Lake missing: run with --bootstrap in a network-enabled environment."
+  },
+  "build_only_exit_code": 2,
+  "full_cumulative_runner_executed": false,
+  "kernel_verified": false,
+  "paper_certified": false,
+  "main_theorem_verified": false,
+  "added_theorem_lemma_tokens": 29,
+  "note": "Actual new finite tests and static audits passed. No Lean compilation; network DNS failure. Full cumulative regression suite not rerun."
+}

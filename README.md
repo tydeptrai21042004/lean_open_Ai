@@ -1,3 +1,157 @@
+# V236.20 / V237.3 / V238.2 partial — Global Fourier assembly and continuous Haar cube estimates
+
+**Status: uncompiled proof candidates, not a certified Lemma 4.4 or full paper.**
+
+This batch adds 30 theorem candidates across the existing chart and manuscript-target modules. See the latest development section below and `V23618_REPORT.json`. Historical sections are preserved.
+
+# V236.13 — Double periodization, finite-horizon chart derivatives and torus descent
+
+**Status: uncompiled analytical proof candidates. Lemma 4.4 and the full paper are not certified.**
+
+This revision extends V236.11 with 13 theorem candidates in the existing
+`ExactPhaseSplitting.lean` module. The pinned Lean/Mathlib configuration is unchanged.
+
+## V236.12–13 mathematical developments (Lemma 4.4, pp. 18–20)
+
+- Balanced four-factor Leibniz estimate with bound `M*K*U*W*(4*A)^k` for
+  the actual three-cutoff/phase amplitude. A separate quadratic jet bound
+  absorbs `k!` into the finite-horizon rate `(N+1)*B`.
+- Exact slow and horizontal periodicity of the double residue sum, and
+  agreement with the original chart on its central support box when `2R<P1`.
+- Joint continuity of each residue sum from a locally fixed finite sum;
+  this yields joint continuity of the double extension.
+- Descent of a continuous lattice-periodic real function to Mathlib's actual
+  unit torus via the product open quotient map. The normalized chart has
+  `Fin d ⊕ Fin d` coordinates, and the actual p.19 amplitude is instantiated
+  using continuity and support of its original cutoffs.
+- Exact pullback reconstruction from the actual torus Fourier coefficients
+  **conditional on their absolute summability**. The slow-box agreement
+  replaces the periodic extension by the original chart in this identity.
+
+## Remaining obligations
+
+The chart product bound still needs the affine-composition Gevrey estimates
+for each cutoff, concrete phase-rate bounds on the relevant support, and
+all-order coordinate derivative estimates for the double periodization.
+Transfer these estimates to the descended torus, derive absolute summability
+and the uniform quasipolynomial pooled tails, and integrate them with the
+rational-frequency height and phase-splitting budgets. Only then can an exact
+Lemma 4.4 theorem be claimed. V237–V245 remain open or partial.
+
+## Reproduce
+
+```bash
+python3 scripts/verify_v226.py --bootstrap
+python3 scripts/verify_v226.py --bootstrap --require-main
+```
+
+Local run without bootstrap: 15/15 static and finite-model stages passed;
+4,274 new exact finite regression checks (153,227 cumulative in this run).
+The pipeline exited 2 because Lean/Lake are unavailable. `V23613_REPORT.json`
+records this run. No new candidate has been kernel checked. The quotient and
+continuity API names were consulted in public Mathlib documentation, not
+checked against the pinned revision. The main theorem gate remains unchanged.
+
+---
+
+# V236.11 — Local smooth residue periodization and pooled Fourier budgets
+
+**Status: uncompiled proof candidates. Neither Lemma 4.4 nor the full paper is certified.**
+Continues V236.9.2 without altering the pinned dependencies or the main theorem gate.
+
+## Mathematical development (Lemma 4.4, pp. 18–20)
+
+- Defines the actual bounded amplitude on p. 19, including the slow cutoff,
+  original cutoff, equality selector, symmetric quadratic and slow-skew phases.
+- Proves candidates for derivative support on open sets, a residue index box
+  centered at `(u-a)/P`, its cardinality, and a fixed finite sum on a coordinate
+  neighborhood. The latter justifies differentiation of the actual infinite sum.
+- Links ordinary smoothness of individual summands to Mathlib's iterated
+  derivatives, and identifies all coordinate derivatives of the residue sum.
+- Transfers termwise envelopes to the periodized chain with a factor
+  `(2*R/P+1)^d`, derives a coordinate Fourier coefficient bound by integration
+  by parts, and accounts for collisions and finite pooling of envelopes.
+- Adds 15 theorem candidates in the existing `ExactPhaseSplitting.lean` module;
+  each is included in the requested axiom audit and V228 source inventory.
+
+The smoothness of the particular composed cutoffs, global finite-horizon Gevrey
+bounds for their product, smooth periodization of the slow variables and its
+continuous torus descent are still open. The integrated Fourier estimate assumes
+order-zero periodicity of the coordinate path and a bound on term derivatives;
+these must be instantiated for the actual chart. The count and rational-height
+bounds for all projection families remain to be integrated. No claims of an exact
+full Lemma 4.4 proof or unconditional Theorem 1.1 are made.
+
+## Reproduce
+
+```bash
+python3 scripts/verify_v226.py --bootstrap
+python3 scripts/verify_v226.py --bootstrap --require-main
+```
+
+Local run: 14/14 static and finite-model stages passed; 2,460 new exact-arithmetic
+checks (148,953 cumulative in this run). The pipeline exited 2 before kernel
+verification because Lean/Lake are not installed. The newly used API names are
+from public Mathlib documentation and have not been checked against the pin.
+`V23611_REPORT.json` records the actual pipeline report. The main gate remains
+intentionally unsatisfied; no placeholders or new custom axioms were added.
+
+---
+
+# V236.9.2 — Actual torus slicing and arbitrary-order Fourier tails
+
+**Status: uncompiled Lean proof candidates; the full paper is NOT yet formalized.**
+The complete V236.8.2 source and exact dependency pins have been preserved.
+
+## Mathematical additions
+
+Thirteen theorem candidates in `OpenAI086/Section04_QuadraticCharts/ExactPhaseSplitting.lean`:
+
+- V236.9: actual cube coefficient formula, real-covering monomial identity,
+  character splitting, measure-preserving coordinate Fubini, exact Fourier-rate
+  norm, coefficient supremum bound, coordinate Fourier decay. The approach
+  uses Mathlib's `UnitAddTorus.mFourierCoeff_eq_integral`,
+  `volume_preserving_piFinSuccAbove`, `integral_prod_symm`, and
+  `AddCircle.fourierCoeff_eq_intervalIntegral`, rather than a new assumption
+  equating the two Fourier integrals.
+- V236.9.1: sharp Leibniz bound `M*K*(2*A)^k` by exact binomial summation;
+  product Haar integrability of a continuous amplitude; reconstruction from
+  genuine coordinate derivative chains.
+- V236.9.2: periodicity of a global differentiable chain; shell mass for arbitrary
+  inverse-power order q; actual coefficient shell mass from coordinate
+  derivative chains of order dimension + q. This is aimed at the arbitrary-J
+  tail in Lemma 4.4, pp. 18–20. The max-coordinate shell convention is used.
+
+The new results are linked in the V228 inventory and explicit axiom audit.
+They do **not** construct the specific smooth chart periodization or its
+quasipolynomial Gevrey envelope. The rest of Lemma 4.4, including pooled
+height/frequency envelopes and chart identification, remains open.
+
+## Reproduce
+
+```bash
+python3 scripts/verify_v226.py --bootstrap
+```
+
+For the additional strict main theorem gate:
+
+```bash
+python3 scripts/verify_v226.py --bootstrap --require-main
+```
+
+Both use `leanprover/lean4:v4.36.0-rc1` and the pinned Mathlib revision.
+The second command is expected to fail until the unconditional theorem exists.
+A build pass alone never marks the whole paper certified.
+
+Local execution: 13/13 static/model stages passed; 1,714 new exact finite
+regressions, 146,493 cumulative checks in this particular pipeline run.
+The gate then exited 2 because Lean/Lake are absent and GitHub DNS resolution
+is unavailable. No new declaration has been kernel checked, and compatibility
+of the consulted Mathlib API names with the pinned revision is unconfirmed.
+See `FULL_PAPER_STATUS.md` and `V23692_REPORT.json`.
+
+---
+
 # V236.8.2 — Coordinate product derivatives and Fourier slicing
 
 **Status: uncompiled proof candidates.** The pinned toolchain and all existing
@@ -1543,3 +1697,87 @@ placeholder tokens. All ten new theorem declarations are included in the
 requested axiom audit; none has been kernel checked here. The unchanged
 unconditional main theorem gate is still absent. No certification of the paper
 is claimed. V226 remains the first verification priority.
+
+
+## V236.15 — two-period derivatives and actual chart reconstruction
+
+The V236.14–15 candidates nest the existing locally finite lattice differentiation, obtain the product lattice-count envelope, construct real lifts of coordinate slices and the Fin-indexed torus descent, and derive absolute coefficient summability, arbitrary-order shell decay and pointwise reconstruction on the central slow box. The new integrated theorem `v23615_double_chart_fourier` assumes smooth translated coordinate summands and a uniform bound on their actual iterated derivatives, not Fourier decay or summability.
+
+Remaining: concrete Gevrey envelopes from the three cutoffs and quadratic phase, exact residue-family assembly and frequency height/pooling budgets, the zero-dimensional case, and the full exact Lemma 4.4 target. No unconditional main theorem is claimed. Run `python3 scripts/verify_v226.py --bootstrap` or append `--require-main` for the strict gate. The new tests are finite exact-rational models, not kernel verification.
+
+
+## V236.16–18 and V237 (partial) — integrated development
+
+- V236.16: affine path derivatives from actual Fréchet derivatives, mixed coordinate expansion, explicit finite-horizon Gevrey bounds, the quadratic phase and selector velocity, support-localized derivative estimates, and integration with the existing double-periodization Fourier theorem. The result `v23616_actual_chart_fourier` no longer takes a composed derivative budget as a separate hypothesis; it takes actual mixed cutoff derivative bounds, matrix/period/support bounds and smoothness.
+- V236.17: slow integer numerator catalog, exact equality selector, residue catalog and cardinality, finite residue reindexing and regrouping, restored frequency evaluation and common-denominator numerator growth, dimension-zero chart case.
+- V236.18: candidate bridge from the original ordered coordinate partials to the mixed Fréchet jets, at integer Gevrey order; exact regrouping of a supported lattice sum into finitely many slow/residue classes with each inner sum over the whole integer lattice.
+- V237 partial: two ordinary quadratic/linear phases separate simultaneously into the remaining two slots and time; paired finite coefficient masses multiply exactly.
+
+These are proof candidates, not a complete Lemma 4.4. The exact global quantitative projection-family pooling and full phase/amplitude identification, uniform cutoff construction/complexity, and positive-dimensional progression separation remain to be proved and integrated. The exact LSS dependency and subsequent analytical sections remain open/partial. No unconditional theorem declaration or new proof-placeholder token was introduced.
+
+### Run and audit
+
+```bash
+python3 scripts/test_v23616_models.py
+python3 scripts/verify_v226.py --bootstrap
+python3 scripts/verify_v226.py --bootstrap --require-main
+```
+
+The new exact rational test suite passed 6,520 checks in a standalone run. In the cumulative run the first 16 stages passed; the process was interrupted by the execution limit during the final model stage. The final stage passed independently. Lean/Lake remain unavailable and the pinned toolchain could not be installed in this environment. The source audit passed (357 modules, 2,131 theorem/lemma tokens, no missing imports, no flagged proof placeholders); all 30 new declarations are candidates awaiting compilation and requested-axiom audit. See the report for the distinction between the interrupted cumulative run and the successful independent test.
+
+### V236.19–V238 (uncompiled candidates)
+
+New source candidates restore the actual matrix phases of the original chart, reassemble its residue families, control collisions, and develop positive-dimensional progression separation and finite cube reindexing. The complete paper and unconditional main theorem are **not** certified. See `FULL_PAPER_STATUS.md`.
+
+Fast kernel diagnostics (does not run model regressions):
+
+```bash
+python3 scripts/verify_v226.py --bootstrap --build-only
+```
+
+Full existing verification command: `python3 scripts/verify_v226.py --bootstrap`. To demand the unconditional main theorem, add `--require-main`.
+
+### V236.20–V238.2 (uncompiled integrated candidates)
+
+This revision connects the actual residue Fourier theorem to the actual restored chart, chooses all coefficient functions before evaluation, bounds finite-family Fourier mass and truncation error, and develops continuous cube measure preservation and the positive mixed L2 and bounded integrand L1 estimates. The `v2381_positive_cube_L2` theorem is not Gowers–Cauchy–Schwarz or the full U3 seminorm theorem. Cutoff existence and uniform quasipolynomial accounting, positive-dimensional progression amplitude separation, continuous/discrete cube convergence, the exact LSS inverse theorem, later sections, and the final unconditional main theorem remain open.
+
+Run `python3 scripts/test_v23620_models.py` for the new finite models, then `python3 scripts/verify_v226.py --bootstrap --build-only` for compiler diagnostics. `--require-main` additionally demands the unconditional main result. Lean/Lake are absent locally; no successful compilation or axiom audit is claimed.
+
+### V238.3–V238.4 (uncompiled candidates)
+
+Develops continuous diagonal cube energy in iterated Haar coordinates, continuous Cauchy–Schwarz, a section-reflection bound, the conditional three-step reflection iteration, and the continuous-to-discrete no-wrap and approximation-transfer infrastructure. It does not prove the full Gowers–Cauchy–Schwarz theorem, the complete U3 seminorm, the concrete grid convergence, the LSS theorem, or the main theorem.
+
+```bash
+python3 scripts/test_v23834_models.py
+python3 scripts/verify_v226.py --bootstrap --build-only
+```
+
+Strict main gate: `python3 scripts/verify_v226.py --bootstrap --require-main`.
+
+### V238.5–V238.7 (uncompiled candidates)
+
+Direct mixed Haar last-axis reflection and actual face averages, diagonal Fubini bridge, and positive-region groundwork. The other two axes, Gowers–Cauchy–Schwarz, U3 seminorm and concrete Riemann grid convergence remain open. See `REMAINING_WORK_V23857.md` for the item-by-item worklist. New finite tests: `python3 scripts/test_v23857_models.py`. Compile first: `python3 scripts/verify_v226.py --bootstrap --build-only`.
+
+### V238.8–V238.9 (uncompiled candidates)
+
+Adds common product-Haar Fubini, cyclic relabeling and measure preservation, all-axis reflection and the mixed Gowers inequality for measurable unit-bounded inputs, including the real eighth-root and actual diagonal cube identity. These candidates do not establish the full U3 seminorm, continuous-to-discrete convergence, LSS, or the main theorem. See `REMAINING_WORK_V23889.md`.
+
+```bash
+python3 scripts/test_v23889_models.py
+python3 scripts/verify_v226.py --build-only
+```
+
+Use `--bootstrap` when network access is available; add `--require-main` for the strict main theorem gate.
+
+### V238.10–V238.12
+
+New uncompiled bounded seminorm, mixed cube L2, truncation-limit and L2 seminorm proof candidates for measurable representatives. Run `python3 scripts/test_v2381011_models.py` for the finite regression suite and `python3 scripts/verify_v226.py --bootstrap --build-only` to prioritize the pinned Lean build. The full paper is not certified.
+
+
+### V238.13–V238.14 (uncompiled candidates)
+
+Adds a.e. invariance of the actual mixed Haar cube, L2 norm conversion, arbitrary `MemLp` input estimates, U3 Lipschitz and quantitative mixed continuity, concrete period-16 Haar normalization and positivity of the interval-indicator denominator. Compile first using `python3 scripts/verify_v226.py --bootstrap --build-only`. Finite regression: `python3 scripts/test_v2381314_models.py`. These candidates do not establish the full manuscript or the LSS dependency.
+
+### V238.15–V238.16 (uncompiled candidates)
+
+Adds exact cyclic embedding, cell-average/Haar quadrature, vertex compatibility, discrete L1 stability and an explicit tensor replacement mechanism. Full four-coordinate convergence and LSS remain open. Run `python3 scripts/test_v2381516_models.py`; prioritize `python3 scripts/verify_v226.py --bootstrap --build-only`. See `REMAINING_WORK_V2381516.md` and `V2381516_REPORT.json`.

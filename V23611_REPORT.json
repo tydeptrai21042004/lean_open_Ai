@@ -1,0 +1,71 @@
+{
+  "stages": {
+    "source_audit": {
+      "exit_code": 0,
+      "log": ".verification/v226/source_audit.log"
+    },
+    "v225_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v225_models.log"
+    },
+    "v227_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v227_models.log"
+    },
+    "v228_targets": {
+      "exit_code": 0,
+      "log": ".verification/v226/v228_targets.log"
+    },
+    "v232_terminal": {
+      "exit_code": 0,
+      "log": ".verification/v226/v232_terminal.log"
+    },
+    "v233_atomic": {
+      "exit_code": 0,
+      "log": ".verification/v226/v233_atomic.log"
+    },
+    "v235_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v235_models.log"
+    },
+    "v236_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v236_models.log"
+    },
+    "v2361_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v2361_models.log"
+    },
+    "v2364_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v2364_models.log"
+    },
+    "v2367_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v2367_models.log"
+    },
+    "v23681_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v23681_models.log"
+    },
+    "v2369_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v2369_models.log"
+    },
+    "v23610_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v23610_models.log"
+    }
+  },
+  "baseline_verified": false,
+  "paper_certified": false,
+  "main_theorem_verified": false,
+  "next_action": "Lean/Lake missing: run with --bootstrap in a network-enabled environment.",
+  "version": "V236.11",
+  "new_candidate_theorem_tokens": 15,
+  "static_model_stages_passed": 14,
+  "new_finite_checks": 2460,
+  "cumulative_finite_checks": 148953,
+  "pipeline_exit_code": 2,
+  "new_candidates_kernel_checked": false
+}

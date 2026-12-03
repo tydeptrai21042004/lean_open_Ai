@@ -1,0 +1,47 @@
+{
+  "version": "V238.10\u2013V238.12",
+  "base": "V238.89",
+  "new_theorem_candidates": 31,
+  "source_audit": {
+    "lean_modules": 357,
+    "theorem_lemma_tokens": 2257,
+    "catalog_items": 59,
+    "catalog_missing_paths": [],
+    "missing_imports": [],
+    "unreachable_modules": [],
+    "cycles": [],
+    "flagged_tokens": [],
+    "main_gate_declaration_present": false,
+    "kernel_verified": false,
+    "paper_certified": false
+  },
+  "inventory_audit": {
+    "numbered_items": 59,
+    "individually_classified": 21,
+    "certified_items": 0,
+    "unreviewed_items": 38,
+    "errors": [],
+    "note": "Static inventory only; zero certified by this audit does not assert that no theorem could compile."
+  },
+  "new_regression": {
+    "total": 19892,
+    "checks": {
+      "mixed_complex_scaling": 48,
+      "diagonal_homogeneity": 48,
+      "triangle_certified_lower_roots": 48,
+      "mixed_L2": 48,
+      "256_choice_expansion": 48,
+      "choice_mass": 48,
+      "tetrahedral_norm_squared": 11736,
+      "degenerate_and_equal_cases": 12,
+      "hard_truncation_mask": 7824,
+      "finite_truncation_stabilization": 32
+    },
+    "kernel_verified": false
+  },
+  "build_exit_code": 2,
+  "kernel_verified": false,
+  "paper_certified": false,
+  "build_blocker": "Lean/Lake unavailable; GitHub DNS lookup did not return an address",
+  "historical_regression_rerun": false
+}

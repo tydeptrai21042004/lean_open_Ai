@@ -1,0 +1,92 @@
+{
+  "stages": {
+    "source_audit": {
+      "exit_code": 0,
+      "log": ".verification/v226/source_audit.log"
+    },
+    "v225_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v225_models.log"
+    },
+    "v227_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v227_models.log"
+    },
+    "v228_targets": {
+      "exit_code": 0,
+      "log": ".verification/v226/v228_targets.log"
+    },
+    "v232_terminal": {
+      "exit_code": 0,
+      "log": ".verification/v226/v232_terminal.log"
+    },
+    "v233_atomic": {
+      "exit_code": 0,
+      "log": ".verification/v226/v233_atomic.log"
+    },
+    "v235_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v235_models.log"
+    },
+    "v236_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v236_models.log"
+    },
+    "v2361_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v2361_models.log"
+    },
+    "v2364_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v2364_models.log"
+    },
+    "v2367_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v2367_models.log"
+    },
+    "v23681_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v23681_models.log"
+    },
+    "v2369_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v2369_models.log"
+    },
+    "v23610_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v23610_models.log"
+    },
+    "v23612_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v23612_models.log"
+    }
+  },
+  "baseline_verified": false,
+  "paper_certified": false,
+  "main_theorem_verified": false,
+  "next_action": "Lean/Lake missing: run with --bootstrap in a network-enabled environment.",
+  "new_finite_checks": 4274,
+  "cumulative_finite_checks": 153227,
+  "source_audit": {
+    "lean_modules": 357,
+    "theorem_lemma_tokens": 2090,
+    "catalog_items": 59,
+    "catalog_missing_paths": [],
+    "missing_imports": [],
+    "unreachable_modules": [],
+    "cycles": [],
+    "flagged_tokens": [],
+    "main_gate_declaration_present": false,
+    "kernel_verified": false,
+    "paper_certified": false
+  },
+  "new_model_output": [
+    "central_box_agreement: 360 passed",
+    "slow_lattice_period: 360 passed",
+    "horizontal_lattice_period: 360 passed",
+    "normalized_torus_fiber: 360 passed",
+    "four_factor_horizon: 1417 passed",
+    "quadratic_factorial_horizon: 1417 passed",
+    "V236.12\u201313 finite checks: 4274 passed"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "stages": {
+    "source_audit": {
+      "exit_code": 0,
+      "log": ".verification/v226/source_audit.log"
+    },
+    "v225_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v225_models.log"
+    },
+    "v227_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v227_models.log"
+    },
+    "v228_targets": {
+      "exit_code": 0,
+      "log": ".verification/v226/v228_targets.log"
+    },
+    "v232_terminal": {
+      "exit_code": 0,
+      "log": ".verification/v226/v232_terminal.log"
+    },
+    "v233_atomic": {
+      "exit_code": 0,
+      "log": ".verification/v226/v233_atomic.log"
+    },
+    "v235_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v235_models.log"
+    },
+    "v236_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v236_models.log"
+    },
+    "v2361_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v2361_models.log"
+    },
+    "v2364_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v2364_models.log"
+    },
+    "v2367_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v2367_models.log"
+    },
+    "v23681_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v23681_models.log"
+    },
+    "v2369_models": {
+      "exit_code": 0,
+      "log": ".verification/v226/v2369_models.log"
+    }
+  },
+  "baseline_verified": false,
+  "paper_certified": false,
+  "main_theorem_verified": false,
+  "next_action": "Lean/Lake missing: run with --bootstrap in a network-enabled environment.",
+  "version": "V236.9.2",
+  "new_theorem_candidates": 13,
+  "new_finite_regressions": 1714,
+  "cumulative_finite_regressions": 146493,
+  "lean_modules": 357,
+  "theorem_lemma_source_tokens": 2062,
+  "mapped_items": 59,
+  "individually_classified_items": 18,
+  "full_paper_certified": false,
+  "compiler_blocker": "Lean/Lake unavailable; GitHub DNS resolution failed.",
+  "note": "Finite checks and source token counts do not establish mathematical correctness."
+}

@@ -1101,3 +1101,18 @@ It explicitly does NOT assert that Theorem 1.1 is proved.
 #print axioms OpenAI086.v23682_product_fourier_decay
 #print axioms OpenAI086.v23682_large_coordinate
 #print axioms OpenAI086.v23682_torus_from_coordinate_decay
+
+#print axioms OpenAI086.v2369_cube_coeff
+#print axioms OpenAI086.v2369_circle_mode
+#print axioms OpenAI086.v2369_character_split
+#print axioms OpenAI086.v2369_torus_slice
+#print axioms OpenAI086.v2369_rate_norm
+#print axioms OpenAI086.v2369_coeff_sup
+#print axioms OpenAI086.v2369_torus_coordinate_decay
+#print axioms OpenAI086.v23691_product_horizon
+#print axioms OpenAI086.v23691_slice_integrable
+#print axioms OpenAI086.v23691_reconstruction_from_chains
+
+#print axioms OpenAI086.v23692_periodic_chain
+#print axioms OpenAI086.v23692_shell_decay
+#print axioms OpenAI086.v23692_shells_from_chains

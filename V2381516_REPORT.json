@@ -1,0 +1,78 @@
+{
+  "version": "V238.15\u2013V238.16",
+  "base": "V238.14",
+  "new_theorem_candidates": 20,
+  "new_candidate_names": [
+    "v23815_grid_int",
+    "v23815_grid_nat",
+    "v23815_grid_val",
+    "v23815_cell_mean_bound",
+    "v23815_cell_mean_sub",
+    "v23815_cell_mean_const",
+    "v23815_cell_sample_error",
+    "v23815_integral_partition",
+    "v23815_haar_cell_mean",
+    "v23815_haar_quadrature",
+    "v23816_grid_vertex",
+    "v23816_grid_raw",
+    "v23816_raw_sample_error",
+    "v23816_vertex_displacement",
+    "v23816_vertex_sum",
+    "v23816_finite_cube_diff",
+    "v23816_cell_L1_contract",
+    "v23816_ratio_eventual",
+    "v23816_replace_inner",
+    "v23816_four_replacements"
+  ],
+  "source_audit": {
+    "lean_modules": 357,
+    "theorem_lemma_tokens": 2304,
+    "catalog_items": 59,
+    "catalog_missing_paths": [],
+    "missing_imports": [],
+    "unreachable_modules": [],
+    "cycles": [],
+    "flagged_tokens": [],
+    "main_gate_declaration_present": false,
+    "kernel_verified": false,
+    "paper_certified": false
+  },
+  "inventory_audit": {
+    "numbered_items": 59,
+    "individually_classified": 21,
+    "certified_items": 0,
+    "unreviewed_items": 38,
+    "errors": [],
+    "note": "Static inventory only; zero certified by this audit does not assert that no theorem could compile."
+  },
+  "new_regression": {
+    "total": 41248,
+    "checks": {
+      "cyclic_grid_additivity": 2400,
+      "grid_cube_vertex_identity": 2400,
+      "haar_cell_partition": 64,
+      "haar_quadrature": 64,
+      "cell_mean_oscillation": 33280,
+      "vertex_displacement": 640,
+      "bounded_cube_sample_error": 640,
+      "finite_vertex_marginal": 48,
+      "finite_cube_L1_perturbation": 72,
+      "cell_mean_L1_contraction": 640,
+      "four_replacements": 500,
+      "positive_ratio_transfer": 500
+    },
+    "kernel_verified": false
+  },
+  "build_exit_code": 2,
+  "build_blocker": "Lean/Lake missing; build-only gate stopped before compilation",
+  "kernel_verified": false,
+  "paper_certified": false,
+  "historical_regression_rerun": false,
+  "open_obligations": [
+    "atomic grid product quadrature and concrete four-dimensional convergence",
+    "bounded continuous L1 density and interval/cyclic cube identification",
+    "quantitative LSS theorem",
+    "nilsequence-to-chart conversion",
+    "full-paper theorem integration and certification"
+  ]
+}

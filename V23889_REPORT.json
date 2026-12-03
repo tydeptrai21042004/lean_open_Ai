@@ -1,0 +1,68 @@
+{
+  "version": "V238.8\u2013V238.9",
+  "base_archive": "lean_open_Ai_V23857_full.zip",
+  "new_proof_candidates": 18,
+  "new_regression": {
+    "total": 8369,
+    "checks": {
+      "cyclic_raw_identity": 7824,
+      "reflection_transport": 128,
+      "cyclic_integral": 32,
+      "all_axis_reflection": 96,
+      "diagonal_energy": 256,
+      "gcs_eighth_power": 32,
+      "zero_input": 1
+    },
+    "kernel_verified": false
+  },
+  "source_audit": {
+    "lean_modules": 357,
+    "theorem_lemma_tokens": 2226,
+    "catalog_items": 59,
+    "catalog_missing_paths": [],
+    "missing_imports": [],
+    "unreachable_modules": [],
+    "cycles": [],
+    "flagged_tokens": [],
+    "main_gate_declaration_present": false,
+    "kernel_verified": false,
+    "paper_certified": false
+  },
+  "inventory_audit": {
+    "numbered_items": 59,
+    "individually_classified": 21,
+    "certified_items": 0,
+    "unreviewed_items": 38,
+    "errors": [],
+    "note": "Static inventory only; zero certified by this audit does not assert that no theorem could compile."
+  },
+  "build_gate": {
+    "stages": {
+      "source_audit": {
+        "exit_code": 0,
+        "log": ".verification/v226/source_audit.log"
+      },
+      "v228_targets": {
+        "exit_code": 0,
+        "log": ".verification/v226/v228_targets.log"
+      }
+    },
+    "baseline_verified": false,
+    "paper_certified": false,
+    "main_theorem_verified": false,
+    "build_only": true,
+    "kernel_build_passed": false,
+    "next_action": "Lean/Lake missing: run with --bootstrap in a network-enabled environment."
+  },
+  "build_gate_exit_code": 2,
+  "historical_regression_suite_rerun": false,
+  "kernel_verified": false,
+  "paper_certified": false,
+  "remaining": [
+    "homogeneity and triangle inequality on bounded inputs",
+    "L2 extension and circle instantiation",
+    "Haar/cyclic grid convergence",
+    "LSS inverse theorem",
+    "remaining Sections 4\u201310 and unconditional main theorem"
+  ]
+}
