@@ -2396,3 +2396,191 @@ end OpenAI086
 
 #print axioms OpenAI086.v23816_replace_inner
 #print axioms OpenAI086.v23816_four_replacements
+
+namespace OpenAI086
+open MeasureTheory Filter
+open scoped BigOperators ENNReal Topology
+noncomputable section
+local instance : Fact (0 < (16:ℝ)) := ⟨by norm_num⟩
+
+/-- Uniform empirical probability on the actual period-16 mesh. -/
+def v23817GridMeasure (L : ℕ) (hL : 0 < L) : Measure V23814Circle :=
+  ((16*(L:ℝ≥0∞))⁻¹) • ∑ j ∈ Finset.range (16*L),
+    Measure.dirac (v23815Grid L hL (j:ZMod (16*L)))
+
+theorem v23817_grid_probability (L : ℕ) (hL : 0 < L) :
+    IsProbabilityMeasure (v23817GridMeasure L hL) := by
+  have h0 : (16*(L:ℝ≥0∞)) ≠ 0 := by positivity
+  have ht : (16*(L:ℝ≥0∞)) ≠ ⊤ := by simp
+  constructor
+  simp [v23817GridMeasure, Measure.smul_apply, Measure.finset_sum_apply,
+    Finset.sum_const, nsmul_eq_mul, ENNReal.inv_mul_cancel h0 ht]
+
+/-- Bochner integral against the atomic mesh is exactly the finite average. -/
+theorem v23817_grid_integral (L : ℕ) (hL : 0 < L) (f : V23814Circle → ℂ)
+    (hf : Measurable f) :
+    (∫ x, f x ∂v23817GridMeasure L hL) = ((16*(L:ℝ))⁻¹) •
+      ∑ j ∈ Finset.range (16*L), f (v23815Grid L hL (j:ZMod (16*L))) := by
+  unfold v23817GridMeasure
+  rw [integral_smul_measure, integral_finset_sum_measure]
+  · simp [integral_dirac, ENNReal.toReal_mul, ENNReal.toReal_inv]
+  · intro j hj
+    exact integrable_dirac' hf.stronglyMeasurable (by simp)
+
+/-- The earlier cell quadrature bound now compares actual measures. -/
+theorem v23817_grid_quadrature (L : ℕ) (hL : 0 < L) (f : V23814Circle → ℂ) (ε : ℝ)
+    (hm : Measurable f)
+    (hf : ∀ a b : ℝ, IntervalIntegrable (fun x : ℝ => f (x:V23814Circle)) volume a b)
+    (h : ∀ j < 16*L, ∀ x ∈ Set.Ioc ((j:ℝ)/L) (((j+1:ℕ):ℝ)/L),
+      ‖f (x:V23814Circle)-f (((j:ℝ)/L:ℝ):V23814Circle)‖ ≤ ε) :
+    ‖(∫ x, f x ∂v23814Haar) - ∫ x, f x ∂v23817GridMeasure L hL‖ ≤ ε := by
+  rw [v23817_grid_integral L hL f hm]
+  exact v23815_haar_quadrature L hL f ε hf h
+
+/-- Replace the outer measure using Fubini, without a mesh-size loss. -/
+theorem v23817_replace_outer {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+    (μ ν : Measure X) (ρ : Measure Y) [IsProbabilityMeasure μ]
+    [IsProbabilityMeasure ν] [IsProbabilityMeasure ρ]
+    (F : X × Y → ℂ) (hF : Measurable F) (hB : ∀ z, ‖F z‖ ≤ 1) (ε : ℝ)
+    (h : ∀ y, ‖(∫ x, F (x,y) ∂μ) - ∫ x, F (x,y) ∂ν‖ ≤ ε) :
+    ‖(∫ z, F z ∂(μ.prod ρ))-(∫ z, F z ∂(ν.prod ρ))‖ ≤ ε := by
+  let G : Y × X → ℂ := fun z => F (z.2,z.1)
+  have hG : Measurable G := hF.comp (by fun_prop)
+  have hGB : ∀ z, ‖G z‖ ≤ 1 := fun z => hB (z.2,z.1)
+  have hh := v23816_replace_inner ρ μ ν G hG hGB ε h
+  rw [v2388_fubini ρ μ G hG hGB, v2388_fubini ρ ν G hG hGB] at hh
+  rw [v2388_fubini μ ρ F hF hB, v2388_fubini ν ρ F hF hB,
+    v2388_swap_integral μ ρ F hF hB, v2388_swap_integral ν ρ F hF hB]
+  exact hh
+
+/-- Two independent coordinate errors add. Allows different bounds. -/
+theorem v23817_product_quadrature {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+    (μ ν : Measure X) (ρ σ : Measure Y) [IsProbabilityMeasure μ]
+    [IsProbabilityMeasure ν] [IsProbabilityMeasure ρ] [IsProbabilityMeasure σ]
+    (F : X × Y → ℂ) (hF : Measurable F) (hB : ∀ z, ‖F z‖ ≤ 1) (a b : ℝ)
+    (hx : ∀ y, ‖(∫ x, F (x,y) ∂μ) - ∫ x, F (x,y) ∂ν‖ ≤ a)
+    (hy : ∀ x, ‖(∫ y, F (x,y) ∂ρ) - ∫ y, F (x,y) ∂σ‖ ≤ b) :
+    ‖(∫ z, F z ∂(μ.prod ρ))-(∫ z, F z ∂(ν.prod σ))‖ ≤ a+b := by
+  have h1 := v23817_replace_outer μ ν ρ F hF hB a hx
+  have h2 := v23816_replace_inner ν ρ σ F hF hB b hy
+  let A := ∫ z, F z ∂(μ.prod ρ)
+  let B := ∫ z, F z ∂(ν.prod ρ)
+  let C := ∫ z, F z ∂(ν.prod σ)
+  change ‖A-C‖ ≤ a+b
+  rw [show A-C = (A-B)+(B-C) by ring]
+  exact (norm_add_le _ _).trans (add_le_add h1 h2)
+
+/-- Four-dimensional quadrature follows from uniform one-dimensional
+section errors; no four-dimensional approximation assumption is made. -/
+theorem v23817_four_quadrature {X : Type*} [MeasurableSpace X]
+    (μ ν : Measure X) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    (F : X × X × X × X → ℂ) (hF : Measurable F) (hB : ∀ z, ‖F z‖ ≤ 1) (ε : ℝ)
+    (h0 : ∀ a b c, ‖(∫ x, F (x,a,b,c) ∂μ) - ∫ x, F (x,a,b,c) ∂ν‖ ≤ ε)
+    (h1 : ∀ x b c, ‖(∫ a, F (x,a,b,c) ∂μ) - ∫ a, F (x,a,b,c) ∂ν‖ ≤ ε)
+    (h2 : ∀ x a c, ‖(∫ b, F (x,a,b,c) ∂μ) - ∫ b, F (x,a,b,c) ∂ν‖ ≤ ε)
+    (h3 : ∀ x a b, ‖(∫ c, F (x,a,b,c) ∂μ) - ∫ c, F (x,a,b,c) ∂ν‖ ≤ ε) :
+    ‖(∫ z, F z ∂(μ.prod (μ.prod (μ.prod μ)))) -
+      ∫ z, F z ∂(ν.prod (ν.prod (ν.prod ν)))‖ ≤ 4*ε := by
+  have htail : ∀ x a, ‖(∫ z : X × X, F (x,a,z.1,z.2) ∂(μ.prod μ)) -
+      ∫ z : X × X, F (x,a,z.1,z.2) ∂(ν.prod ν)‖ ≤ ε+ε := by
+    intro x a
+    exact v23817_product_quadrature μ ν μ ν (fun z => F (x,a,z.1,z.2))
+      (hF.comp (by fun_prop)) (fun z => hB (x,a,z.1,z.2)) ε ε (h2 x a) (h3 x a)
+  have hthree : ∀ x, ‖(∫ z : X × X × X, F (x,z) ∂(μ.prod (μ.prod μ))) -
+      ∫ z : X × X × X, F (x,z) ∂(ν.prod (ν.prod ν))‖ ≤ ε+(ε+ε) := by
+    intro x
+    exact v23817_product_quadrature μ ν (μ.prod μ) (ν.prod ν) (fun z => F (x,z))
+      (hF.comp (by fun_prop)) (fun z => hB (x,z)) ε (ε+ε)
+      (fun z => h1 x z.1 z.2) (htail x)
+  have hh := v23817_product_quadrature μ ν (μ.prod (μ.prod μ)) (ν.prod (ν.prod ν))
+    F hF hB ε (ε+(ε+ε)) (fun z => h0 z.1 z.2.1 z.2.2) hthree
+  convert hh using 1 <;> ring
+
+end
+end OpenAI086
+
+#print axioms OpenAI086.v23817_grid_probability
+#print axioms OpenAI086.v23817_grid_integral
+#print axioms OpenAI086.v23817_grid_quadrature
+#print axioms OpenAI086.v23817_replace_outer
+#print axioms OpenAI086.v23817_product_quadrature
+#print axioms OpenAI086.v23817_four_quadrature
+
+namespace OpenAI086
+open MeasureTheory Filter
+open scoped BigOperators ENNReal Topology
+noncomputable section
+local instance : Fact (0 < (16:ℝ)) := ⟨by norm_num⟩
+
+/-- A section of the actual four-dimensional torus kernel. -/
+def v23817Section (F : V23814Circle × V23814Circle × V23814Circle × V23814Circle → ℂ)
+    (i : Fin 4) (z : V23814Circle × V23814Circle × V23814Circle × V23814Circle)
+    (u : V23814Circle) : ℂ :=
+  if i = 0 then F (u,z.2)
+  else if i = 1 then F (z.1,u,z.2.2)
+  else if i = 2 then F (z.1,z.2.1,u,z.2.2.2)
+  else F (z.1,z.2.1,z.2.2.1,u)
+
+theorem v23817_section_measurable
+    (F : V23814Circle × V23814Circle × V23814Circle × V23814Circle → ℂ)
+    (hF : Measurable F) (i : Fin 4) (z : V23814Circle × V23814Circle × V23814Circle × V23814Circle) :
+    Measurable (v23817Section F i z) := by
+  unfold v23817Section
+  split_ifs <;> exact hF.comp (by fun_prop)
+
+/-- Quantitative product quadrature on the actual circle. The hypotheses
+are one-dimensional interval integrability and a mesh oscillation bound,
+not a presumed four-dimensional quadrature identity. -/
+theorem v23817_circle_quadrature (L : ℕ) (hL : 0 < L)
+    (F : V23814Circle × V23814Circle × V23814Circle × V23814Circle → ℂ)
+    (hF : Measurable F) (hB : ∀ z, ‖F z‖ ≤ 1) (ε : ℝ)
+    (hi : ∀ i z (a b : ℝ), IntervalIntegrable
+      (fun x : ℝ => v23817Section F i z (x:V23814Circle)) volume a b)
+    (hm : ∀ i z j, j < 16*L → ∀ x ∈ Set.Ioc ((j:ℝ)/L) (((j+1:ℕ):ℝ)/L),
+      ‖v23817Section F i z (x:V23814Circle) -
+        v23817Section F i z (((j:ℝ)/L:ℝ):V23814Circle)‖ ≤ ε) :
+    ‖(∫ z, F z ∂v2381CubeMeasure v23814Haar) -
+      ∫ z, F z ∂v2381CubeMeasure (v23817GridMeasure L hL)‖ ≤ 4*ε := by
+  letI : IsProbabilityMeasure (v23817GridMeasure L hL) := v23817_grid_probability L hL
+  have hs : ∀ i z, ‖(∫ x, v23817Section F i z x ∂v23814Haar) -
+      ∫ x, v23817Section F i z x ∂v23817GridMeasure L hL‖ ≤ ε := by
+    intro i z
+    exact v23817_grid_quadrature L hL _ ε (v23817_section_measurable F hF i z)
+      (hi i z) (hm i z)
+  unfold v2381CubeMeasure
+  apply v23817_four_quadrature v23814Haar (v23817GridMeasure L hL) F hF hB ε
+  · intro a b c
+    simpa [v23817Section] using hs 0 (0,a,b,c)
+  · intro x b c
+    simpa [v23817Section] using hs 1 (x,0,b,c)
+  · intro x a c
+    simpa [v23817Section] using hs 2 (x,a,0,c)
+  · intro x a b
+    simpa [v23817Section] using hs 3 (x,a,b,0)
+
+/-- A vanishing section modulus yields convergence of empirical product
+integrals. Compactness/uniform continuity must still supply the modulus
+for the intended continuous approximants. -/
+theorem v23817_circle_limit
+    (F : V23814Circle × V23814Circle × V23814Circle × V23814Circle → ℂ)
+    (hF : Measurable F) (hB : ∀ z, ‖F z‖ ≤ 1)
+    (hi : ∀ i z (a b : ℝ), IntervalIntegrable
+      (fun x : ℝ => v23817Section F i z (x:V23814Circle)) volume a b)
+    (hm : ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, ∀ i z j, j < 16*(n+1) →
+      ∀ x ∈ Set.Ioc ((j:ℝ)/((n+1:ℕ):ℝ)) (((j+1:ℕ):ℝ)/((n+1:ℕ):ℝ)),
+      ‖v23817Section F i z (x:V23814Circle) -
+        v23817Section F i z (((j:ℝ)/((n+1:ℕ):ℝ):ℝ):V23814Circle)‖ ≤ ε) :
+    Tendsto (fun n : ℕ => ∫ z, F z ∂v2381CubeMeasure (v23817GridMeasure (n+1) (by omega)))
+      atTop (𝓝 (∫ z, F z ∂v2381CubeMeasure v23814Haar)) := by
+  apply Metric.tendsto_nhds.mpr
+  intro ε hε
+  filter_upwards [hm (ε/8) (by positivity)] with n hn
+  rw [dist_eq_norm, norm_sub_rev]
+  exact (v23817_circle_quadrature (n+1) (by omega) F hF hB (ε/8) hi hn).trans_lt (by linarith)
+
+end
+end OpenAI086
+
+#print axioms OpenAI086.v23817_section_measurable
+#print axioms OpenAI086.v23817_circle_quadrature
+#print axioms OpenAI086.v23817_circle_limit

@@ -1,0 +1,32 @@
+{
+  "version": "V238.19",
+  "new_proof_candidates": 2,
+  "new_gap_reviews": 38,
+  "prior_classifications": 21,
+  "inventory_reviewed": 59,
+  "kernel_certified": 0,
+  "paper_certified": false,
+  "build": {
+    "stages": {
+      "source_audit": {
+        "exit_code": 0,
+        "log": ".verification/v226/source_audit.log"
+      },
+      "v228_targets": {
+        "exit_code": 0,
+        "log": ".verification/v226/v228_targets.log"
+      },
+      "v23819_gaps": {
+        "exit_code": 0,
+        "log": ".verification/v226/v23819_gaps.log"
+      }
+    },
+    "baseline_verified": false,
+    "paper_certified": false,
+    "main_theorem_verified": false,
+    "build_only": true,
+    "kernel_build_passed": false,
+    "next_action": "Lean/Lake missing: run with --bootstrap in a network-enabled environment."
+  },
+  "note": "Density hypothesis not discharged. Review links are partial components, not exact proofs."
+}

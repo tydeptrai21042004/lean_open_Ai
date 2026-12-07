@@ -1,0 +1,84 @@
+{
+  "version": "V238.18",
+  "base": "V238.17",
+  "paper_sha256": "24b584066ae76b2f28dc03d32a2b0a2cdc3b4f92e0e82f4a3d133f28ccc5a936",
+  "new_theorem_candidates": 19,
+  "new_candidate_names": [
+    "v23818_vertex_formula",
+    "v23818_range_sum",
+    "v23818_raw_reindex",
+    "v23818_normalized_diff",
+    "v23818_grid_outer",
+    "v23818_grid_single",
+    "v23818_grid_four",
+    "v23818_empirical_raw",
+    "v23818_raw_continuous",
+    "v23818_section_continuous",
+    "v23818_section_modulus",
+    "v23818_eventual_mesh",
+    "v23818_continuous_grid_limit",
+    "v23818_sample_limit",
+    "v23818_cells_bound",
+    "v23818_cell_sample_eventual",
+    "v23818_normalized_uniform",
+    "v23818_continuous_cell_limit",
+    "v23818_full_cell_contract"
+  ],
+  "source_audit": {
+    "lean_modules": 358,
+    "theorem_lemma_tokens": 2332,
+    "catalog_items": 59,
+    "catalog_missing_paths": [],
+    "missing_imports": [],
+    "unreachable_modules": [],
+    "cycles": [],
+    "flagged_tokens": [],
+    "main_gate_declaration_present": false,
+    "kernel_verified": false,
+    "paper_certified": false
+  },
+  "inventory_audit": {
+    "numbered_items": 59,
+    "individually_classified": 21,
+    "certified_items": 0,
+    "unreviewed_items": 38,
+    "errors": [],
+    "note": "Static inventory only; zero certified by this audit does not assert that no theorem could compile."
+  },
+  "regression": {
+    "status": "PASS",
+    "checks": 15415,
+    "categories": {
+      "grid_vertex": 6400,
+      "atomic_normalization": 8,
+      "complex_cube_exact": 75,
+      "normalized_perturbation": 420,
+      "continuous_cell_oscillation": 8448,
+      "cell_integral_exact": 32,
+      "cell_L1_model": 32
+    },
+    "kernel_verified": false
+  },
+  "build_only": {
+    "stages": {
+      "source_audit": {
+        "exit_code": 0,
+        "log": ".verification/v226/source_audit.log"
+      },
+      "v228_targets": {
+        "exit_code": 0,
+        "log": ".verification/v226/v228_targets.log"
+      }
+    },
+    "baseline_verified": false,
+    "paper_certified": false,
+    "main_theorem_verified": false,
+    "build_only": true,
+    "kernel_build_passed": false,
+    "next_action": "Lean/Lake missing: run with --bootstrap in a network-enabled environment."
+  },
+  "build_exit_code": 2,
+  "kernel_verified": false,
+  "paper_certified": false,
+  "blocker": "Lean and Lake missing; no compilation or axiom verification executed."
+}

@@ -1,0 +1,58 @@
+{
+  "version": "V238.23",
+  "manuscript_sha256": "24b584066ae76b2f28dc03d32a2b0a2cdc3b4f92e0e82f4a3d133f28ccc5a936",
+  "new_proof_candidates": 12,
+  "inventory_reviewed": 59,
+  "kernel_certified": 0,
+  "paper_certified": false,
+  "regression": {
+    "checks": 33560,
+    "categories": {
+      "coefficient_remainders": 500,
+      "horizontal_remainders": 500,
+      "amplitude_reindex": 10500,
+      "integer_phase_defect": 10500,
+      "phase_mod_one": 10500,
+      "complete_supported_sum": 560,
+      "lift_support": 500
+    },
+    "kernel_verified": false
+  },
+  "build_exit_code": 2,
+  "build": {
+    "stages": {
+      "source_audit": {
+        "exit_code": 0,
+        "log": ".verification/v226/source_audit.log"
+      },
+      "v228_targets": {
+        "exit_code": 0,
+        "log": ".verification/v226/v228_targets.log"
+      },
+      "v23819_gaps": {
+        "exit_code": 0,
+        "log": ".verification/v226/v23819_gaps.log"
+      }
+    },
+    "baseline_verified": false,
+    "paper_certified": false,
+    "main_theorem_verified": false,
+    "build_only": true,
+    "kernel_build_passed": false,
+    "next_action": "Lean/Lake missing: run with --bootstrap in a network-enabled environment."
+  },
+  "source_audit": {
+    "lean_modules": 363,
+    "theorem_lemma_tokens": 2383,
+    "catalog_items": 59,
+    "catalog_missing_paths": [],
+    "missing_imports": [],
+    "unreachable_modules": [],
+    "cycles": [],
+    "flagged_tokens": [],
+    "main_gate_declaration_present": false,
+    "kernel_verified": false,
+    "paper_certified": false
+  },
+  "note": "Actual sampled-chart reduction proof candidates, conditional on supplied denominator witness. Full enlarged chart and Gevrey estimates remain open; no kernel certification."
+}

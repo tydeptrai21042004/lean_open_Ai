@@ -1,0 +1,28 @@
+{
+  "version": "V238.29",
+  "new_proof_candidates": 8,
+  "static_source": {
+    "lean_modules": 373,
+    "theorem_lemma_tokens": 2432,
+    "catalog_items": 59,
+    "catalog_missing_paths": [],
+    "missing_imports": [],
+    "unreachable_modules": [],
+    "cycles": [],
+    "flagged_tokens": [],
+    "main_gate_declaration_present": false,
+    "kernel_verified": false,
+    "paper_certified": false
+  },
+  "new_exact_finite_checks": 16428,
+  "inventory_reviewed": 59,
+  "registered_numbered_gates": 9,
+  "registered_existing_proof_candidates": 7,
+  "exact_statement_certified": 0,
+  "kernel_certified": 0,
+  "external_inverse_formalized": false,
+  "build_only_exit_code": 2,
+  "certification_exit_code": 2,
+  "blocker": "Lean/Lake unavailable",
+  "paper_certified": false
+}

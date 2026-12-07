@@ -1,85 +1,18 @@
 {
-  "version": "V238.4",
-  "new_proof_candidates": [
-    "v2383_complex_integral_cs",
-    "v2383_correlation_energy",
-    "v2383_cube_face",
-    "v2383_discriminant",
-    "v2383_gcs_root",
-    "v2383_iterated_cube_energy",
-    "v2383_iterated_cube_nonnegative",
-    "v2383_iterated_cube_real",
-    "v2383_real_integral_cs",
-    "v2383_reflect_constant",
-    "v2383_reflection_iteration",
-    "v2383_section_reflection",
-    "v2384_cell_average",
-    "v2384_discrete_no_wrap",
-    "v2384_no_wrap",
-    "v2384_normalized_limit",
-    "v2384_transfer_error",
-    "v2384_transfer_limit",
-    "v2384_vertex_window"
-  ],
-  "new_proof_candidate_count": 19,
-  "new_regression_checks_passed": 2931,
-  "model_checks": {
-    "complex_diagonal_energy": 75,
-    "box_reflection": 72,
-    "eighth_power_GCS": 24,
-    "reflection_leaves": 192,
-    "complex_CS": 400,
-    "discrete_no_wrap": 968,
-    "transfer_error": 600,
-    "cell_average": 600
-  },
-  "build_only_exit_code": 2,
-  "build_only_report": {
-    "stages": {
-      "source_audit": {
-        "exit_code": 0,
-        "log": ".verification/v226/source_audit.log"
-      },
-      "v228_targets": {
-        "exit_code": 0,
-        "log": ".verification/v226/v228_targets.log"
-      }
-    },
-    "baseline_verified": false,
-    "paper_certified": false,
-    "main_theorem_verified": false,
-    "build_only": true,
-    "kernel_build_passed": false,
-    "next_action": "Lean/Lake missing: run with --bootstrap in a network-enabled environment."
-  },
-  "source_audit": {
-    "lean_modules": 357,
-    "theorem_lemma_tokens": 2193,
-    "catalog_items": 59,
-    "catalog_missing_paths": [],
-    "missing_imports": [],
-    "unreachable_modules": [],
-    "cycles": [],
-    "flagged_tokens": [],
-    "main_gate_declaration_present": false,
-    "kernel_verified": false,
-    "paper_certified": false
-  },
-  "inventory_audit": {
-    "numbered_items": 59,
-    "individually_classified": 21,
-    "certified_items": 0,
-    "unreviewed_items": 38,
-    "errors": [],
-    "note": "Static inventory only; zero certified by this audit does not assert that no theorem could compile."
-  },
-  "blocker": "Lean/Lake not installed; GitHub DNS failed. No kernel/axiom certification. Historical regression suite not rerun.",
-  "remaining": [
-    "product-Haar Fubini identification",
-    "six-variable box transformations and unconditional reflection identities",
-    "U3 seminorm and mixed GCS",
-    "actual Riemann-sum convergence and denominator limit",
-    "LSS witness",
-    "remaining sections and main theorem"
-  ]
+  "version": "V238.34",
+  "manuscript_sha256": "24b584066ae76b2f28dc03d32a2b0a2cdc3b4f92e0e82f4a3d133f28ccc5a936",
+  "new_candidate_declarations": 13,
+  "lean_modules": 379,
+  "theorem_lemma_tokens": 2480,
+  "model_cases": 303,
+  "model_assertions_passed": 9586,
+  "static_audits_passed": true,
+  "build_exit_code": 2,
+  "certification_exit_code": 2,
+  "blocker": "Lean/Lake unavailable",
+  "inventory_reviewed": 59,
+  "exact_statement_certified": 0,
+  "kernel_certified": 0,
+  "external_inverse_formalized": false,
+  "paper_certified": false
 }

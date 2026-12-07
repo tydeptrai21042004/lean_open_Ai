@@ -1,0 +1,597 @@
+{
+  "version": "V238.28",
+  "new_proof_candidates": 6,
+  "static": {
+    "lean_modules": 370,
+    "theorem_lemma_tokens": 2424,
+    "catalog_items": 59,
+    "catalog_missing_paths": [],
+    "missing_imports": [],
+    "unreachable_modules": [],
+    "cycles": [],
+    "flagged_tokens": [],
+    "main_gate_declaration_present": false,
+    "kernel_verified": false,
+    "paper_certified": false
+  },
+  "regression": {
+    "checks": {
+      "pointwise": 25084,
+      "vertical": 2978,
+      "horizontal": 5111,
+      "total": 600,
+      "strict_conclusion": 500,
+      "endpoint_gap": 1
+    },
+    "total": 34274,
+    "kernel_verified": false
+  },
+  "build": {
+    "stages": {
+      "source_audit": {
+        "exit_code": 0,
+        "log": ".verification/v226/source_audit.log"
+      },
+      "v228_targets": {
+        "exit_code": 0,
+        "log": ".verification/v226/v228_targets.log"
+      },
+      "v23819_gaps": {
+        "exit_code": 0,
+        "log": ".verification/v226/v23819_gaps.log"
+      }
+    },
+    "baseline_verified": false,
+    "paper_certified": false,
+    "main_theorem_verified": false,
+    "build_only": true,
+    "kernel_build_passed": false,
+    "next_action": "Lean/Lake missing: run with --bootstrap in a network-enabled environment."
+  },
+  "certification": {
+    "items": [
+      {
+        "item": "1.1",
+        "target": "V41FullMainGoal",
+        "proof": "Theorem1_1_Proved",
+        "note": "main gate; declaration currently absent",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "not_run"
+      },
+      {
+        "item": "2.1",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "2.2",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "2.3",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "2.4",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "3.1",
+        "target": "V228Lemma31Goal",
+        "proof": "v228_lemma31_candidate",
+        "note": "finite attempt-generation encoding; both conclusions",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "not_run"
+      },
+      {
+        "item": "3.2",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "3.3",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "3.4",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "3.5",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "4.1",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "4.2",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "4.3",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "4.4",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "4.5",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "4.6",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "4.7",
+        "target": "V23824CoordinateInverseGoal",
+        "proof": null,
+        "note": "open coordinate inverse goal; Malcev metric and equivalence remain open",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "not_run"
+      },
+      {
+        "item": "4.8",
+        "target": "V23824Lemma48Goal",
+        "proof": "v23824_lemma48_candidate",
+        "note": "normalized circle and interval; quantitative continuity",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "not_run"
+      },
+      {
+        "item": "4.9",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "4.10",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "4.11",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "4.12",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "5.1",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "5.2",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "5.3",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "5.4",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "5.5",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "5.6",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "5.7",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "5.8",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "6.1",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "6.2",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "6.3",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "6.4",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "6.5",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "6.6",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "6.7",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "6.8",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "6.9",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "7.1",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "7.2",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "7.3",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "7.4",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "7.5",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "8.1",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "8.2",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "8.3",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "8.4",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "8.5",
+        "target": "V23827Lemma85RealGoal",
+        "proof": "v23827_lemma85_real_candidate",
+        "note": "arbitrary terminal labels and logarithmic harmonic bound; real cap via floor",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "not_run"
+      },
+      {
+        "item": "8.6",
+        "target": "V228Lemma86CorrectedGoal",
+        "proof": "v23828_lemma86_corrected_candidate",
+        "note": "corrected endpoint inclusion; original printed statement not certified",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "not_run"
+      },
+      {
+        "item": "8.7",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "8.8",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "8.9",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "8.10",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "8.11",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "8.12",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "9.1",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "9.2",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      },
+      {
+        "item": "9.3",
+        "target": null,
+        "proof": null,
+        "note": "No independent exact-statement gate registered yet.",
+        "kernel_candidate_passed": false,
+        "exact_statement_certified": false,
+        "status": "unregistered"
+      }
+    ],
+    "full_build_passed": false,
+    "exact_statement_certified": 0,
+    "kernel_candidate_passed": 0,
+    "external_inverse_formalized": false,
+    "paper_certified": false,
+    "blocker": "Lean/Lake unavailable"
+  },
+  "notes": [
+    "Corrected endpoint nesting is an extra condition; not exact certification of printed Lemma 8.6.",
+    "Large mean witness is a restricted branch, not general inverse theorem.",
+    "No Lean compiler available."
+  ]
+}

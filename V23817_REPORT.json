@@ -1,0 +1,78 @@
+{
+  "version": "V238.17",
+  "base": "V238.15\u2013V238.16",
+  "paper_sha256": "24b584066ae76b2f28dc03d32a2b0a2cdc3b4f92e0e82f4a3d133f28ccc5a936",
+  "new_theorem_candidates": 9,
+  "new_candidate_names": [
+    "v23817_grid_probability",
+    "v23817_grid_integral",
+    "v23817_grid_quadrature",
+    "v23817_replace_outer",
+    "v23817_product_quadrature",
+    "v23817_four_quadrature",
+    "v23817_section_measurable",
+    "v23817_circle_quadrature",
+    "v23817_circle_limit"
+  ],
+  "new_definitions": [
+    "v23817GridMeasure",
+    "v23817Section"
+  ],
+  "source_audit": {
+    "lean_modules": 357,
+    "theorem_lemma_tokens": 2313,
+    "catalog_items": 59,
+    "catalog_missing_paths": [],
+    "missing_imports": [],
+    "unreachable_modules": [],
+    "cycles": [],
+    "flagged_tokens": [],
+    "main_gate_declaration_present": false,
+    "kernel_verified": false,
+    "paper_certified": false
+  },
+  "inventory_audit": {
+    "numbered_items": 59,
+    "individually_classified": 21,
+    "certified_items": 0,
+    "unreviewed_items": 38,
+    "errors": [],
+    "note": "Static inventory only; zero certified by this audit does not assert that no theorem could compile."
+  },
+  "regression": {
+    "status": "PASS",
+    "checks": 19767,
+    "categories": {
+      "atomic_mass": 32,
+      "one_coordinate_moment": 160,
+      "hybrid_coordinate_error": 12800,
+      "four_coordinate_error": 3200,
+      "telescoping_error": 3200,
+      "complex_hybrid_coordinate": 300,
+      "complex_tensor_bound": 75
+    },
+    "kernel_verified": false
+  },
+  "build_only": {
+    "stages": {
+      "source_audit": {
+        "exit_code": 0,
+        "log": ".verification/v226/source_audit.log"
+      },
+      "v228_targets": {
+        "exit_code": 0,
+        "log": ".verification/v226/v228_targets.log"
+      }
+    },
+    "baseline_verified": false,
+    "paper_certified": false,
+    "main_theorem_verified": false,
+    "build_only": true,
+    "kernel_build_passed": false,
+    "next_action": "Lean/Lake missing: run with --bootstrap in a network-enabled environment."
+  },
+  "build_exit_code": 2,
+  "kernel_verified": false,
+  "paper_certified": false,
+  "blocker": "Lean/Lake unavailable; GitHub DNS resolution failed. No Lean elaboration or axiom checks performed."
+}

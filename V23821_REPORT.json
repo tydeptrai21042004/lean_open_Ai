@@ -1,0 +1,45 @@
+{
+  "version": "V238.21",
+  "manuscript_sha256": "24b584066ae76b2f28dc03d32a2b0a2cdc3b4f92e0e82f4a3d133f28ccc5a936",
+  "new_proof_candidates": 11,
+  "inventory_reviewed": 59,
+  "kernel_certified": 0,
+  "paper_certified": false,
+  "regression": {
+    "checks": 112672,
+    "categories": {
+      "threshold_power": 97,
+      "normalization": 11640,
+      "eventual_margin": 46560,
+      "inverse_threshold": 46560,
+      "denominator_probability": 5,
+      "raw_nonnegative": 3905,
+      "raw_vs_normalized": 3905
+    },
+    "kernel_verified": false
+  },
+  "build_exit_code": 2,
+  "build": {
+    "stages": {
+      "source_audit": {
+        "exit_code": 0,
+        "log": ".verification/v226/source_audit.log"
+      },
+      "v228_targets": {
+        "exit_code": 0,
+        "log": ".verification/v226/v228_targets.log"
+      },
+      "v23819_gaps": {
+        "exit_code": 0,
+        "log": ".verification/v226/v23819_gaps.log"
+      }
+    },
+    "baseline_verified": false,
+    "paper_certified": false,
+    "main_theorem_verified": false,
+    "build_only": true,
+    "kernel_build_passed": false,
+    "next_action": "Lean/Lake missing: run with --bootstrap in a network-enabled environment."
+  },
+  "note": "Conditional external inverse input retained; no new kernel-certified result."
+}

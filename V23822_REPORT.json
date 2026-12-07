@@ -1,0 +1,60 @@
+{
+  "version": "V238.22",
+  "manuscript_sha256": "24b584066ae76b2f28dc03d32a2b0a2cdc3b4f92e0e82f4a3d133f28ccc5a936",
+  "new_proof_candidates": 11,
+  "inventory_reviewed": 59,
+  "kernel_certified": 0,
+  "paper_certified": false,
+  "regression": {
+    "checks": 281467,
+    "categories": {
+      "amplitude_shift": 2000,
+      "bilinear_lift_phase": 2000,
+      "open_floor_selector": 2000,
+      "mesh_floor": 216320,
+      "cell_cutoff_mass": 54080,
+      "total_cutoff_mass": 1664,
+      "cutoff_correlation_error": 1664,
+      "exact_mesh_correlation": 1664,
+      "quantitative_transfer": 75
+    },
+    "kernel_verified": false
+  },
+  "build_exit_code": 2,
+  "build": {
+    "stages": {
+      "source_audit": {
+        "exit_code": 0,
+        "log": ".verification/v226/source_audit.log"
+      },
+      "v228_targets": {
+        "exit_code": 0,
+        "log": ".verification/v226/v228_targets.log"
+      },
+      "v23819_gaps": {
+        "exit_code": 0,
+        "log": ".verification/v226/v23819_gaps.log"
+      }
+    },
+    "baseline_verified": false,
+    "paper_certified": false,
+    "main_theorem_verified": false,
+    "build_only": true,
+    "kernel_build_passed": false,
+    "next_action": "Lean/Lake missing: run with --bootstrap in a network-enabled environment."
+  },
+  "source_audit": {
+    "lean_modules": 362,
+    "theorem_lemma_tokens": 2371,
+    "catalog_items": 59,
+    "catalog_missing_paths": [],
+    "missing_imports": [],
+    "unreachable_modules": [],
+    "cycles": [],
+    "flagged_tokens": [],
+    "main_gate_declaration_present": false,
+    "kernel_verified": false,
+    "paper_certified": false
+  },
+  "note": "Finite lift and conditional integral transfer only. No full enlarged chart, complexity proof, or kernel verification."
+}

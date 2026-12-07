@@ -1,0 +1,70 @@
+{
+  "version": "V238.25",
+  "new_proof_candidates": 7,
+  "static": {
+    "lean_modules": 366,
+    "theorem_lemma_tokens": 2403,
+    "catalog_items": 59,
+    "catalog_missing_paths": [],
+    "missing_imports": [],
+    "unreachable_modules": [],
+    "cycles": [],
+    "flagged_tokens": [],
+    "main_gate_declaration_present": false,
+    "kernel_verified": false,
+    "paper_certified": false
+  },
+  "regression": {
+    "checks": {
+      "half_open_bounds": 2000,
+      "coset_membership": 2000,
+      "lattice_translation_invariance": 2000,
+      "idempotence": 2000,
+      "closed_box_membership": 2000,
+      "uniqueness_under_translation": 2000,
+      "integer_gap": 1197
+    },
+    "total": 13197,
+    "kernel_verified": false
+  },
+  "inventory": {
+    "mapped": 59,
+    "reviewed": 59,
+    "certified": 0
+  },
+  "build": {
+    "stages": {
+      "source_audit": {
+        "exit_code": 0,
+        "log": ".verification/v226/source_audit.log"
+      },
+      "v228_targets": {
+        "exit_code": 0,
+        "log": ".verification/v226/v228_targets.log"
+      },
+      "v23819_gaps": {
+        "exit_code": 0,
+        "log": ".verification/v226/v23819_gaps.log"
+      }
+    },
+    "baseline_verified": false,
+    "paper_certified": false,
+    "main_theorem_verified": false,
+    "build_only": true,
+    "kernel_build_passed": false,
+    "next_action": "Lean/Lake missing: run with --bootstrap in a network-enabled environment."
+  },
+  "certification": {
+    "full_build_passed": false,
+    "exact_statement_certified": 0,
+    "kernel_candidate_passed": 0,
+    "external_inverse_formalized": false,
+    "paper_certified": false,
+    "blocker": "Lean/Lake unavailable"
+  },
+  "limitations": [
+    "Lean/Lake unavailable; no proof candidate compiled",
+    "Compactness candidate does not establish Lie manifold or LSS inverse theorem",
+    "No new exact-statement certification"
+  ]
+}

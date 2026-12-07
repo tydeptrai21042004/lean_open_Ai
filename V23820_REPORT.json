@@ -1,0 +1,49 @@
+{
+  "version": "V238.20",
+  "manuscript_sha256": "24b584066ae76b2f28dc03d32a2b0a2cdc3b4f92e0e82f4a3d133f28ccc5a936",
+  "new_proof_candidates": 15,
+  "inventory_reviewed": 59,
+  "kernel_certified": 0,
+  "paper_certified": false,
+  "regression": {
+    "checks": 205245,
+    "categories": {
+      "clip_unit": 186,
+      "clip_displacement": 186,
+      "clip_error": 23064,
+      "clip_stronger_error": 23064,
+      "periodic_support": 39360,
+      "periodic_values": 39360,
+      "no_wrap": 39974,
+      "vertex_range": 39974,
+      "indicator_count": 11,
+      "indicator_limit_error": 11,
+      "constant_ratio": 55
+    },
+    "kernel_verified": false
+  },
+  "build_exit_code": 2,
+  "build": {
+    "stages": {
+      "source_audit": {
+        "exit_code": 0,
+        "log": ".verification/v226/source_audit.log"
+      },
+      "v228_targets": {
+        "exit_code": 0,
+        "log": ".verification/v226/v228_targets.log"
+      },
+      "v23819_gaps": {
+        "exit_code": 0,
+        "log": ".verification/v226/v23819_gaps.log"
+      }
+    },
+    "baseline_verified": false,
+    "paper_certified": false,
+    "main_theorem_verified": false,
+    "build_only": true,
+    "kernel_build_passed": false,
+    "next_action": "Lean/Lake missing: run with --bootstrap in a network-enabled environment."
+  },
+  "note": "No new kernel-certified theorem. Density and interval ratio candidates are not a proof of the external inverse theorem."
+}

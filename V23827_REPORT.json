@@ -1,0 +1,62 @@
+{
+  "version": "V238.27",
+  "new_proof_candidates": 8,
+  "static": {
+    "lean_modules": 368,
+    "theorem_lemma_tokens": 2418,
+    "catalog_items": 59,
+    "catalog_missing_paths": [],
+    "missing_imports": [],
+    "unreachable_modules": [],
+    "cycles": [],
+    "flagged_tokens": [],
+    "main_gate_declaration_present": false,
+    "kernel_verified": false,
+    "paper_certified": false
+  },
+  "regression": {
+    "checks": {
+      "arbitrary_label_chains": 3000,
+      "sharp_examples": 500,
+      "empty_time": 50,
+      "harmonic_step_rational_identity": 2000
+    },
+    "total": 5550,
+    "kernel_verified": false
+  },
+  "build": {
+    "stages": {
+      "source_audit": {
+        "exit_code": 0,
+        "log": ".verification/v226/source_audit.log"
+      },
+      "v228_targets": {
+        "exit_code": 0,
+        "log": ".verification/v226/v228_targets.log"
+      },
+      "v23819_gaps": {
+        "exit_code": 0,
+        "log": ".verification/v226/v23819_gaps.log"
+      }
+    },
+    "baseline_verified": false,
+    "paper_certified": false,
+    "main_theorem_verified": false,
+    "build_only": true,
+    "kernel_build_passed": false,
+    "next_action": "Lean/Lake missing: run with --bootstrap in a network-enabled environment."
+  },
+  "certification": {
+    "full_build_passed": false,
+    "exact_statement_certified": 0,
+    "kernel_candidate_passed": 0,
+    "external_inverse_formalized": false,
+    "paper_certified": false,
+    "blocker": "Lean/Lake unavailable"
+  },
+  "limitations": [
+    "Lean/Lake unavailable; uncompiled",
+    "Exact-statement certification remains 0/59",
+    "Quantitative inverse theorem remains open"
+  ]
+}

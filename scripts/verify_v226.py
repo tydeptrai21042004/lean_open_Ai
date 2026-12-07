@@ -87,8 +87,30 @@ def main():
                       ('v23889_models', [sys.executable, 'scripts/test_v23889_models.py']),
                       ('v2381011_models', [sys.executable, 'scripts/test_v2381011_models.py']),
                       ('v2381314_models', [sys.executable, 'scripts/test_v2381314_models.py']),
-                      ('v2381516_models', [sys.executable, 'scripts/test_v2381516_models.py'])]:
-        if args.build_only and name not in ('source_audit', 'v228_targets'):
+                      ('v2381516_models', [sys.executable, 'scripts/test_v2381516_models.py']),
+                      ('v23817_models', [sys.executable, 'scripts/test_v23817_models.py']),
+                      ('v23818_models', [sys.executable, 'scripts/test_v23818_models.py']),
+                      ('v23819_gaps', [sys.executable, 'scripts/audit_v23819_gaps.py']),
+                      ('v23820_models', [sys.executable, 'scripts/test_v23820_models.py']),
+                      ('v23821_models', [sys.executable, 'scripts/test_v23821_models.py']),
+                      ('v23822_models', [sys.executable, 'scripts/test_v23822_models.py']),
+                      ('v23823_models', [sys.executable, 'scripts/test_v23823_models.py']),
+                      ('v23824_models', [sys.executable, 'scripts/test_v23824_models.py']),
+                      ('v23825_models', [sys.executable, 'scripts/test_v23825_models.py']),
+                      ('v23826_models', [sys.executable, 'scripts/test_v23826_models.py']),
+                      ('v23827_models', [sys.executable, 'scripts/test_v23827_models.py']),
+                      ('v23828_models', [sys.executable, 'scripts/test_v23828_models.py']),
+                      ('v23829_models', [sys.executable, 'scripts/test_v23829_models.py']),
+                      ('v23830_models', [sys.executable, 'scripts/test_v23830_models.py']),
+                      ('v23831_models', [sys.executable, 'scripts/test_v23831_models.py']),
+                      ('v23832_models', [sys.executable, 'scripts/test_v23832_models.py']),
+                      ('v23833_models', [sys.executable, 'scripts/test_v23833_models.py']),
+                      ('v23834_hull_models', [sys.executable, 'scripts/test_v23834_hull_models.py']),
+                      ('v23835_stacks_models', [sys.executable, 'scripts/test_v23835_stacks_models.py']),
+                      ('v23836_sign_models', [sys.executable, 'scripts/test_v23836_sign_models.py']),
+                      ('v23837_moments_models', [sys.executable, 'scripts/test_v23837_moments_models.py']),
+                      ('v23838_spatial_models', [sys.executable, 'scripts/test_v23838_spatial_models.py'])]:
+        if args.build_only and name not in ('source_audit', 'v228_targets', 'v23819_gaps'):
             continue
         if stage(name, cmd):
             return stop(1, f'Repair {name} before compiling.')

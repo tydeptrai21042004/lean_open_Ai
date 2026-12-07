@@ -186,7 +186,8 @@ theorem paper_full_chronological_integer_log_bad_density_strict
     N H lag M beta delta A B P C X Y
     hbeta hdelta hH hA hB hPheight hCheight hpc hcp
     hheightMultiplicity hpositionMultiplicity
-  · exact full_bad_height_density_to_postlag P C X Y beta delta hbadFull
+  · intro i
+    simpa only [full_paper_bad_height_sum] using hbadFull i
   · exact habsorb
 
 end OpenAI086

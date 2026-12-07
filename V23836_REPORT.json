@@ -1,0 +1,17 @@
+{
+  "version": "V238.36",
+  "manuscript_sha256": "24b584066ae76b2f28dc03d32a2b4f92e0e82f4a3d133f28ccc5a936",
+  "new_candidate_declarations": 15,
+  "lean_modules": 381,
+  "theorem_lemma_tokens": 2509,
+  "model_assertions_passed": 2428,
+  "static_audits_passed": true,
+  "build_exit_code": 2,
+  "certification_exit_code": 2,
+  "blocker": "Lean/Lake unavailable",
+  "inventory_reviewed": 59,
+  "exact_statement_certified": 0,
+  "kernel_certified": 0,
+  "external_inverse_formalized": false,
+  "paper_certified": false
+}
