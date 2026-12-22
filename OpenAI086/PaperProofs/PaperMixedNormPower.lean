@@ -421,7 +421,7 @@ theorem v103_maximal_eq_rat (f : ℝ → ℝ≥0∞) (y : ℝ) :
     split_ifs with h
     · unfold v101IntervalAverage v101Maximal
       exact le_sSup ⟨_,_,h.1,h.2.1,h.2.2,rfl⟩
-    · exact zero_le _
+    · exact zero_le
 
 /-- The actual maximal function is measurable, even for an arbitrary
 fixed input. Only countably many fixed interval averages occur. -/

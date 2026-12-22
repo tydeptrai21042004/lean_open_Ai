@@ -53,7 +53,7 @@ theorem outer_average_zero_descendant (L : V41Lattice) (I R : V41Cell) (q : ℝ)
       ∫⁻ x in v41Interval L R, outerDensity q f x :=
     lintegral_mono' (Measure.restrict_mono hs le_rfl) le_rfl
   rw [hr] at h
-  simp [outerAverage, le_antisymm h (zero_le _)]
+  simp [outerAverage, le_antisymm h zero_le]
 
 /-- A zero root average in any slot forces every actual local summand
 below the root to vanish, by the local Lq estimate of V92. -/
@@ -74,7 +74,7 @@ theorem outer_zero_root_sum (L : V41Lattice) (R : V41Cell) (S : Finset V41Cell)
     exact Finset.prod_eq_zero (Finset.mem_univ j) hn
   have h := local_q_bound c0 C0 q hc hq L I (w I) f (hw I hI) (fun i => (hf i).2)
   rw [hp, mul_zero] at h
-  rw [le_antisymm h (zero_le _), mul_zero]
+  rw [le_antisymm h zero_le, mul_zero]
 
 /-- Exact mass-to-norm conversion of the retained-cell threshold. -/
 theorem outer_norm_of_mass_le (L : V41Lattice) (R I : V41Cell) (q : ℝ) (hq : 0 < q)

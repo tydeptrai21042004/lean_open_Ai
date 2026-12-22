@@ -337,7 +337,7 @@ theorem v99_lemma21_scalar (c0 C0 : ℝ) (hc : 0 < c0) : V41Lemma21Scalar c0 C0 
   · obtain ⟨j,hj⟩ := hz
     rw [v99_local_zero_norm L I c0 C0 hc w hw f j (p j)
       (ne_of_gt (lt_of_lt_of_le zero_lt_one (hp j))) (hf j) hj]
-    exact zero_le _
+    exact zero_le
   have hn0 (j : Fin 4) : N j ≠ 0 := fun h => hz ⟨j,h⟩
   by_cases ht : ∃ j, N j = ⊤
   · obtain ⟨j,hj⟩ := ht

@@ -57,7 +57,7 @@ theorem CN_spec_of_pos (c0 C0 q : ℝ) (B : ℝ≥0∞) (N : ℕ) (hB : B ≠ �
     · rw [ht, ENNReal.mul_top h]
       exact le_top
     · rw [h]
-      exact zero_le _
+      exact zero_le
   · exact CN_spec_finite c0 C0 q B N hB hlocal hq L S w f hd hw hf ht
 
 /-- Monotonicity in the depth range follows directly from the quantified

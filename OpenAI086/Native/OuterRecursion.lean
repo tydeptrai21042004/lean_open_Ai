@@ -204,7 +204,7 @@ theorem outer_root_bound (L : V41Lattice) (T S : Finset V41Cell) (R : V41Cell)
       · push_neg at hz
         obtain ⟨j,hj⟩ := hz
         rw [outer_zero_root_sum L R S c0 C0 q hc hq w f hw hf (fun I hI => hT.2.1 I (hS hI)) j hj]
-        exact zero_le _
+        exact zero_le
       let B := outerFirstStops L R T g (m R)
       have hB (J : V41Cell) (hJ : J ∈ B) := outer_stop_member L T R g (m R) J hJ
       have hdis : Set.PairwiseDisjoint (B : Set V41Cell) (v41Interval L) := first_bad_disjoint L _

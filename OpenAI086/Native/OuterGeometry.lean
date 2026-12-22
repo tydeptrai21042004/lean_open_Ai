@@ -156,7 +156,7 @@ theorem first_bad_four_slot_packing (L : V41Lattice) (R : V41Cell)
   calc
     _ ≤ ∑ I ∈ Finset.univ.biUnion (fun j => firstBadCells L (B j)),
           ENNReal.ofReal (L.scale I.1) :=
-      Finset.sum_le_sum_of_subset_of_nonneg (first_bad_union_subset L B) (fun _ _ _ => zero_le _)
+      Finset.sum_le_sum_of_subset_of_nonneg (first_bad_union_subset L B) (fun _ _ _ => zero_le)
     _ ≤ _ := four_slot_stop_packing L R (fun j => firstBadCells L (B j))
       (fun j => first_bad_one_slot_packing L R (B j) (g j) (hsub j) (m j)
         (hm0 j) (hmfin j) (hroot j) (hbad j))
