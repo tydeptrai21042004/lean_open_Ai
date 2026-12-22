@@ -66,7 +66,7 @@ theorem v22_endpoint_synthesis {Ω I : Type*} [MeasurableSpace Ω] [DecidableEq 
   have h' := h.trans (mul_le_mul_of_nonneg_left hpriv hD)
   calc
     S ≤ E+cross := hdiag
-    _ ≤ E+ε*(D*(W^2*E)) := add_le_add_left
+    _ ≤ E+ε*(D*(W^2*E)) := add_le_add_right
       (hcross.trans (mul_le_mul_of_nonneg_left h' hε)) E
     _ = _ := by ring
 

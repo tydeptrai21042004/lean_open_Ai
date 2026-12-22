@@ -124,7 +124,7 @@ theorem v101_maximal_mono (f g : ℝ → ℝ≥0∞) (h : ∀ x, f x ≤ g x) (y
   obtain ⟨a,b,hab,hay,hyb,rfl⟩ := hz
   calc
     _ ≤ (ENNReal.ofReal (b-a))⁻¹ * ∫⁻ x in Icc a b, g x :=
-      mul_le_mul_left' (lintegral_mono h) _
+      _root_.mul_le_mul_right (lintegral_mono h) _
     _ ≤ _ := le_sSup ⟨a,b,hab,hay,hyb,rfl⟩
 
 /-- An exact Tonelli step used at each of the two inner exponents.
@@ -351,7 +351,7 @@ theorem v103_average_mass_le (f : ℝ → ℝ≥0∞) (a b : ℝ) (hab : a < b)
     (S : ℝ≥0∞) (h : v101IntervalAverage f a b ≤ S) :
     (∫⁻ x in Icc a b, f x) ≤ S * ENNReal.ofReal (b-a) := by
   have hl : ENNReal.ofReal (b-a) ≠ 0 := (ENNReal.ofReal_pos.mpr (sub_pos.mpr hab)).ne'
-  have h' := mul_le_mul_right' h (ENNReal.ofReal (b-a))
+  have h' := _root_.mul_le_mul_left h (ENNReal.ofReal (b-a))
   unfold v101IntervalAverage at h'
   rwa [mul_right_comm, ENNReal.inv_mul_cancel hl ENNReal.ofReal_ne_top, one_mul] at h'
 
@@ -409,9 +409,9 @@ theorem v103_maximal_eq_rat (f : ℝ → ℝ≥0∞) (y : ℝ) :
             fun x hx => ⟨hu.le.trans hx.1,hx.2.trans hv.le⟩
           exact lintegral_mono_set hs
         _ ≤ S * ENNReal.ofReal ((v : ℝ)-(u : ℝ)) := v103_average_mass_le f _ _ huv S hsup
-        _ ≤ _ := mul_le_mul_left' (ENNReal.ofReal_le_ofReal hlen.le) S
+        _ ≤ _ := _root_.mul_le_mul_right (ENNReal.ofReal_le_ofReal hlen.le) S
     calc
-      _ ≤ (ENNReal.ofReal (b-a))⁻¹ * (S * ENNReal.ofReal (b-a)) := mul_le_mul_left' hm _
+      _ ≤ (ENNReal.ofReal (b-a))⁻¹ * (S * ENNReal.ofReal (b-a)) := _root_.mul_le_mul_right hm _
       _ = S * ((ENNReal.ofReal (b-a))⁻¹ * ENNReal.ofReal (b-a)) := by ac_rfl
       _ = S := by rw [ENNReal.inv_mul_cancel (ENNReal.ofReal_pos.mpr (sub_pos.mpr hab)).ne'
             ENNReal.ofReal_ne_top, mul_one]
@@ -609,32 +609,32 @@ theorem v107_finite_cover {ι : Type*} [DecidableEq ι]
 
 /-- Recover a lower bound on interval mass from a large average. -/
 theorem v107_large_average_mass (f : ℝ → ℝ≥0∞) (a b : ℝ) (hab : a < b)
-    (λ : ℝ≥0∞) (h : λ < v101IntervalAverage f a b) :
-    λ * ENNReal.ofReal (b-a) ≤ ∫⁻ x in Icc a b, f x := by
+    (lam : ℝ≥0∞) (h : lam < v101IntervalAverage f a b) :
+    lam * ENNReal.ofReal (b-a) ≤ ∫⁻ x in Icc a b, f x := by
   have hl : ENNReal.ofReal (b-a) ≠ 0 := (ENNReal.ofReal_pos.mpr (sub_pos.mpr hab)).ne'
-  have hm := mul_le_mul_right' h.le (ENNReal.ofReal (b-a))
+  have hm := _root_.mul_le_mul_left h.le (ENNReal.ofReal (b-a))
   unfold v101IntervalAverage at hm
   rwa [mul_right_comm, ENNReal.inv_mul_cancel hl ENNReal.ofReal_ne_top, one_mul] at hm
 
 /-- A finite union of high-average intervals has measure at most
-3/λ times the mass on the entire line. -/
-theorem v107_finite_weak (f : ℝ → ℝ≥0∞) (λ : ℝ≥0∞)
-    (hλ : λ ≠ 0) (hλf : λ ≠ ⊤) {ι : Type*} [DecidableEq ι]
+3/lam times the mass on the entire line. -/
+theorem v107_finite_weak (f : ℝ → ℝ≥0∞) (lam : ℝ≥0∞)
+    (hlam : lam ≠ 0) (hlamf : lam ≠ ⊤) {ι : Type*} [DecidableEq ι]
     (a b : ι → ℝ) (F : Finset ι) (hab : ∀ i ∈ F, a i < b i)
-    (hhigh : ∀ i ∈ F, λ < v101IntervalAverage f (a i) (b i)) :
-    volume (⋃ i ∈ F, Icc (a i) (b i)) ≤ 3 * λ⁻¹ * ∫⁻ x, f x := by
+    (hhigh : ∀ i ∈ F, lam < v101IntervalAverage f (a i) (b i)) :
+    volume (⋃ i ∈ F, Icc (a i) (b i)) ≤ 3 * lam⁻¹ * ∫⁻ x, f x := by
   classical
   obtain ⟨G,hGF,hd,hcov⟩ := v107_finite_cover a b F
-  have hmass : (∑ i ∈ G, λ * ENNReal.ofReal (b i-a i)) ≤ ∫⁻ x, f x := by
+  have hmass : (∑ i ∈ G, lam * ENNReal.ofReal (b i-a i)) ≤ ∫⁻ x, f x := by
     calc
       _ ≤ ∑ i ∈ G, ∫⁻ x in Icc (a i) (b i), f x :=
-        Finset.sum_le_sum (fun i hi => v107_large_average_mass f _ _ (hab i (hGF hi)) λ (hhigh i (hGF hi)))
+        Finset.sum_le_sum (fun i hi => v107_large_average_mass f _ _ (hab i (hGF hi)) lam (hhigh i (hGF hi)))
       _ = ∫⁻ x in ⋃ i ∈ G, Icc (a i) (b i), f x :=
         (lintegral_biUnion_finset hd (fun _ _ => measurableSet_Icc) f).symm
       _ ≤ _ := lintegral_mono' Measure.restrict_le_self le_rfl
   rw [← Finset.mul_sum] at hmass
-  have hlen := mul_le_mul_left' hmass λ⁻¹
-  rw [← mul_assoc, ENNReal.inv_mul_cancel hλ hλf, one_mul] at hlen
+  have hlen := _root_.mul_le_mul_right hmass lam⁻¹
+  rw [← mul_assoc, ENNReal.inv_mul_cancel hlam hlamf, one_mul] at hlen
   calc
     _ ≤ volume (⋃ i ∈ G, v107Triple (a i) (b i)) := measure_mono hcov
     _ ≤ ∑ i ∈ G, volume (v107Triple (a i) (b i)) := by
@@ -642,17 +642,17 @@ theorem v107_finite_weak (f : ℝ → ℝ≥0∞) (λ : ℝ≥0∞)
     _ = 3 * ∑ i ∈ G, ENNReal.ofReal (b i-a i) := by
       rw [Finset.mul_sum]
       exact Finset.sum_congr rfl (fun i hi => v107_triple_volume _ _ (hab i (hGF hi)).le)
-    _ ≤ _ := by rw [mul_assoc]; exact mul_le_mul_left' hlen 3
+    _ ≤ _ := by rw [mul_assoc]; exact _root_.mul_le_mul_right hlen 3
 
 /-- The exact superlevel set is the union of all high-average rational
 closed intervals, not just a.e. equal to it. -/
-def v107HighRat (f : ℝ → ℝ≥0∞) (λ : ℝ≥0∞) :=
+def v107HighRat (f : ℝ → ℝ≥0∞) (lam : ℝ≥0∞) :=
   {ab : ℚ × ℚ // (ab.1 : ℝ) < (ab.2 : ℝ) ∧
-    λ < v101IntervalAverage f (ab.1 : ℝ) (ab.2 : ℝ)}
+    lam < v101IntervalAverage f (ab.1 : ℝ) (ab.2 : ℝ)}
 
-theorem v107_level_union (f : ℝ → ℝ≥0∞) (λ : ℝ≥0∞) :
-    {x | λ < v101Maximal f x} =
-      ⋃ i : v107HighRat f λ, Icc (i.1.1 : ℝ) (i.1.2 : ℝ) := by
+theorem v107_level_union (f : ℝ → ℝ≥0∞) (lam : ℝ≥0∞) :
+    {x | lam < v101Maximal f x} =
+      ⋃ i : v107HighRat f lam, Icc (i.1.1 : ℝ) (i.1.2 : ℝ) := by
   classical
   ext x
   rw [mem_setOf_eq, v103_maximal_eq_rat]
@@ -692,13 +692,13 @@ theorem v107_measure_countable_union {ι : Type*} [Countable ι]
   exact hd.measure_iUnion
 
 /-- Weak type (1,1) for the original continuous maximal operator. -/
-theorem v107_weak11 (f : ℝ → ℝ≥0∞) (λ : ℝ≥0∞) (hλ : λ ≠ 0) (hλf : λ ≠ ⊤) :
-    volume {x | λ < v101Maximal f x} ≤ 3 * λ⁻¹ * ∫⁻ x, f x := by
+theorem v107_weak11 (f : ℝ → ℝ≥0∞) (lam : ℝ≥0∞) (hlam : lam ≠ 0) (hlamf : lam ≠ ⊤) :
+    volume {x | lam < v101Maximal f x} ≤ 3 * lam⁻¹ * ∫⁻ x, f x := by
   classical
   rw [v107_level_union, v107_measure_countable_union _ (fun _ => measurableSet_Icc)]
   apply iSup_le
   intro F
-  exact v107_finite_weak f λ hλ hλf (fun i : v107HighRat f λ => (i.1.1 : ℝ))
+  exact v107_finite_weak f lam hlam hlamf (fun i : v107HighRat f lam => (i.1.1 : ℝ))
     (fun i => (i.1.2 : ℝ)) F (fun i _ => i.2.1) (fun i _ => i.2.2)
 
 /-- Uniform pointwise bound directly from interval averages. -/
@@ -709,7 +709,7 @@ theorem v107_maximal_bound (f : ℝ → ℝ≥0∞) (A : ℝ≥0∞)
   rintro _ ⟨a,b,hab,ha,hb,rfl⟩
   calc
     _ ≤ (ENNReal.ofReal (b-a))⁻¹ * ∫⁻ y in Icc a b, A :=
-      mul_le_mul_left' (lintegral_mono hA) _
+      _root_.mul_le_mul_right (lintegral_mono hA) _
     _ = A := by
       rw [lintegral_const, Measure.restrict_apply_univ, Real.volume_Icc]
       rw [mul_comm A _, ← mul_assoc, ENNReal.inv_mul_cancel
@@ -730,34 +730,34 @@ theorem v107_tail_weak (f : ℝ → ℝ≥0∞) (hf : Measurable f) (t : ℝ) (h
     volume {x | ENNReal.ofReal t < v101Maximal f x} ≤
       3 * (ENNReal.ofReal (t/2))⁻¹ * ∫⁻ x in {x | ENNReal.ofReal (t/2) < f x}, f x := by
   classical
-  let λ := ENNReal.ofReal (t/2)
-  let S := {x | λ < f x}
+  let lam := ENNReal.ofReal (t/2)
+  let S := {x | lam < f x}
   let g := S.indicator f
   have hS : MeasurableSet S := measurableSet_lt measurable_const hf
   have hg : Measurable g := hf.indicator hS
-  have hλ : λ ≠ 0 := (ENNReal.ofReal_pos.mpr (by linarith)).ne'
-  have hλf : λ ≠ ⊤ := ENNReal.ofReal_ne_top
-  have hf' (x : ℝ) : f x ≤ λ + g x := by
+  have hlam : lam ≠ 0 := (ENNReal.ofReal_pos.mpr (by linarith)).ne'
+  have hlamf : lam ≠ ⊤ := ENNReal.ofReal_ne_top
+  have hf' (x : ℝ) : f x ≤ lam + g x := by
     by_cases hx : x ∈ S
     · simp [g,Set.indicator_of_mem hx]
-    · have h : f x ≤ λ := le_of_not_gt hx
+    · have h : f x ≤ lam := le_of_not_gt hx
       simpa [g,Set.indicator_of_notMem hx] using h
-  have hinc : {x | ENNReal.ofReal t < v101Maximal f x} ⊆ {x | λ < v101Maximal g x} := by
+  have hinc : {x | ENNReal.ofReal t < v101Maximal f x} ⊆ {x | lam < v101Maximal g x} := by
     intro x hx
     change ENNReal.ofReal t < v101Maximal f x at hx
-    change λ < v101Maximal g x
+    change lam < v101Maximal g x
     by_contra! hbad
-    have h := (v101_maximal_mono f (fun y => λ+g y) hf' x).trans
-      (v107_maximal_add (fun _ => λ) g measurable_const hg x)
-    have hb := h.trans (add_le_add (v107_maximal_bound (fun _ => λ) λ (fun _ => le_rfl) x) hbad)
-    have he : λ+λ = ENNReal.ofReal t := by
-      dsimp [λ]; rw [← ENNReal.ofReal_add (by linarith : 0 ≤ t/2) (by linarith : 0 ≤ t/2)]
+    have h := (v101_maximal_mono f (fun y => lam+g y) hf' x).trans
+      (v107_maximal_add (fun _ => lam) g measurable_const hg x)
+    have hb := h.trans (add_le_add (v107_maximal_bound (fun _ => lam) lam (fun _ => le_rfl) x) hbad)
+    have he : lam+lam = ENNReal.ofReal t := by
+      dsimp [lam]; rw [← ENNReal.ofReal_add (by linarith : 0 ≤ t/2) (by linarith : 0 ≤ t/2)]
       congr 1; ring
     rw [he] at hb
     exact (not_lt_of_ge hb) hx
   calc
     _ ≤ _ := measure_mono hinc
-    _ ≤ 3 * λ⁻¹ * ∫⁻ x, g x := v107_weak11 g λ hλ hλf
+    _ ≤ 3 * lam⁻¹ * ∫⁻ x, g x := v107_weak11 g lam hlam hlamf
     _ = _ := by rw [show g = S.indicator f from rfl,lintegral_indicator hS]
 
 /-- Distribution integrand arithmetic at positive thresholds. -/
@@ -818,7 +818,7 @@ theorem v107_strong_bounded (p : ℝ) (hp : 1 < p) (f : ℝ → ℝ≥0∞)
     rw [show μ = volume.withDensity f from rfl,withDensity_apply _ hs]
     calc
       _ ≤ (3*(ENNReal.ofReal (t/2))⁻¹ * ∫⁻ x in {x | ENNReal.ofReal (t/2) < f x}, f x) *
-          ENNReal.ofReal (t^(p-1)) := mul_le_mul_right' (v107_tail_weak f hf t ht) _
+          ENNReal.ofReal (t^(p-1)) := _root_.mul_le_mul_left (v107_tail_weak f hf t ht) _
       _ = _ := by rw [mul_right_comm (3*(ENNReal.ofReal (t/2))⁻¹), ← mul_assoc,
           v107_tail_factor p t ht]; ac_rfl
   have hGcake := lintegral_rpow_eq_lintegral_meas_lt_mul μ
@@ -844,7 +844,7 @@ theorem v107_strong_bounded (p : ℝ) (hp : 1 < p) (f : ℝ → ℝ≥0∞)
     _ = ENNReal.ofReal p * ∫⁻ t in Ioi (0:ℝ), volume {x | t < F x} * ENNReal.ofReal (t^(p-1)) := by
       simpa only [hFp] using hFcake
     _ ≤ ENNReal.ofReal p * (∫⁻ t in Ioi (0:ℝ), 6 * (μ {x | t < G x} * ENNReal.ofReal (t^(p-2)))) := by
-      apply mul_le_mul_left'
+      apply _root_.mul_le_mul_right
       apply lintegral_mono_ae
       filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
       exact hdist t ht
@@ -933,7 +933,7 @@ theorem v107_strong_unweighted (p : ℝ) (hp : 1 < p) (f : ℝ → ℝ≥0∞) (
     (∫⁻ x, (v101Maximal f x)^p) ≤ v107StrongConstant p * ∫⁻ x, (f x)^p := by
   let g (n : ℕ) (x : ℝ) := min (f x) (n:ℝ≥0∞)
   have hg (n : ℕ) : Measurable (g n) := hf.min measurable_const
-  have hm : Monotone g := fun i j hij x => min_le_min_left _ (by exact_mod_cast hij)
+  have hm : Monotone g := fun i j hij x => min_le_min le_rfl (by exact_mod_cast hij)
   have he : f = (fun x => ⨆ n, g n x) := funext (fun x => (v107_trunc_sup (f x)).symm)
   have hmax (x : ℝ) : v101Maximal f x = ⨆ n, v101Maximal (g n) x := by
     conv_lhs => rw [he]
@@ -955,7 +955,7 @@ theorem v107_strong_unweighted (p : ℝ) (hp : 1 < p) (f : ℝ → ℝ≥0∞) (
       calc
         _ ≤ v107StrongConstant p * ∫⁻ x, (g n x)^p :=
           v107_strong_bounded p hp (g n) (hg n) (n:ℝ≥0∞) (by simp) (fun x => min_le_right _ _)
-        _ ≤ _ := mul_le_mul_left' (lintegral_mono (fun x => ENNReal.rpow_le_rpow (min_le_left _ _) hp0.le)) _
+        _ ≤ _ := _root_.mul_le_mul_right (lintegral_mono (fun x => ENNReal.rpow_le_rpow (min_le_left _ _) hp0.le)) _
 
 end
 end OpenAI086

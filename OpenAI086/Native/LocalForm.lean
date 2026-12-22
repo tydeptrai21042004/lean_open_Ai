@@ -37,7 +37,7 @@ theorem local_form_le_absolute (r : ℝ) (hr : 0 < r)
     rw [ENNReal.ofReal_pow (inv_nonneg.mpr hr.le), ENNReal.ofReal_inv_of_pos hr]
   rw [ofReal_norm, local_fubini r w f hi, enorm_mul, hscale]
   unfold v41AbsoluteLocalForm
-  apply mul_le_mul_left'
+  apply _root_.mul_le_mul_right
   simpa only [localIntegrand_enorm] using
     (enorm_integral_le_lintegral_enorm (localIntegrand w f))
 

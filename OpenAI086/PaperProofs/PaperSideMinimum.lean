@@ -39,7 +39,7 @@ theorem v24_min_power (η a p : ℝ) (hη : 0 < η) (ha : 0 ≤ a)
 theorem v24_min_power_with_error (η a b p : ℝ) (hη : 0 < η)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hp : 0 < p) (hp1 : p ≤ 1) :
     min η (a+b) ≤ η ^ (1-p) * a ^ p+b :=
-  (v24_min_add_error η a b hb).trans (add_le_add_right (v24_min_power η a p hη ha hp hp1) b)
+  (v24_min_add_error η a b hb).trans (add_le_add_left (v24_min_power η a p hη ha hp hp1) b)
 
 /-- Weighted cell sum, with all group and coupled-band contributions already
 combined at each cell. -/

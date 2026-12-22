@@ -156,7 +156,7 @@ theorem v26_shift_winner_marked {V : Type*} [DecidableEq V]
     v26Marked (Function.update s v (s v+g)) v g := by
   intro w hw
   rw [Function.update_of_ne hw, Function.update_self]
-  exact add_le_add_right (hv w) g
+  exact add_le_add_left (hv w) g
 
 /-- The canonical-winner shift is injective: its image identifies the
 raised coordinate, then cancellation recovers every original score. -/

@@ -24,7 +24,7 @@ theorem v23829_chart_denominator (a : V228Chart) (H : ℝ)
   have hPH : (P:ℝ) ≤ H^(a.d*a.d) := by
     calc
       (P:ℝ) = ∏ k : I, (q k:ℝ) := by simp [P]
-      _ ≤ ∏ _k : I, H := Finset.prod_le_prod (fun k _ => Nat.cast_nonneg _) (fun k _ => hden k)
+      _ ≤ ∏ _k : I, H := Finset.prod_le_prod₀ (fun k _ => Nat.cast_nonneg _) (fun k _ => hden k)
       _ = _ := by simp [I]
   refine ⟨P,hP,hPH,fun i j => p (i,j) * (↑(∏ k ∈ Finset.univ.erase (i,j), q k):ℤ),?_⟩
   intro i j
@@ -46,14 +46,14 @@ theorem v23829_bounded_sample_parameters (a : V228Chart) (c0 H : ℝ)
     (ha : a.complexity c0 H) :
     ∃ P : ℕ, 0 < P ∧ (P:ℝ) ≤ H^(a.d*a.d) ∧
       (v23823ReducedChart a P).complexity c0 H ∧
-      0 ≤ (v23823ReducedChart a P).λ ∧ (v23823ReducedChart a P).λ < 1 ∧
+      0 ≤ (v23823ReducedChart a P).lam ∧ (v23823ReducedChart a P).lam < 1 ∧
       0 ≤ (v23823ReducedChart a P).β ∧ (v23823ReducedChart a P).β < 1 ∧
       (∀ i, 0 ≤ (v23823ReducedChart a P).θ i ∧ (v23823ReducedChart a P).θ i < (P:ℝ)) ∧
       ∀ k : ℤ, (v23823ReducedChart a P).eval (k:ℝ) = a.eval (k:ℝ) := by
   obtain ⟨P,hP,hPH,K,hK⟩ := v23829_chart_denominator a H ha.2.2.1
-  obtain ⟨hλ,hλ',hβ,hβ',hθ⟩ := v23823_reduced_bounds a P hP
+  obtain ⟨hlam,hlam',hβ,hβ',hθ⟩ := v23823_reduced_bounds a P hP
   exact ⟨P,hP,hPH,(v23823_reduced_complexity a P c0 H).2 ha,
-    hλ,hλ',hβ,hβ',hθ,v23823_reduced_samples a P K hK⟩
+    hlam,hlam',hβ,hβ',hθ,v23823_reduced_samples a P K hK⟩
 
 end
 end OpenAI086

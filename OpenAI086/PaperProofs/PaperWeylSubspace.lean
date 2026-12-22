@@ -145,15 +145,15 @@ open scoped BigOperators
 
 /-- The elementary pigeonhole step for the d+1 successive-minimum gaps.
 The intervals need only be disjoint; no assumption of distinct minima. -/
-theorem v112_empty_minimum_gap (d : ℕ) (λ : Fin d → ℝ)
+theorem v112_empty_minimum_gap (d : ℕ) (lam : Fin d → ℝ)
     (J : Fin (d+1) → Set ℝ)
     (hd : ∀ i j, i ≠ j → Disjoint (J i) (J j)) :
-    ∃ i, ∀ j, λ j ∉ J i := by
+    ∃ i, ∀ j, lam j ∉ J i := by
   classical
   by_contra h
   push_neg at h
   let f : Fin (d+1) → Fin d := fun i => Classical.choose (h i)
-  have hf : ∀ i, λ (f i) ∈ J i := fun i => Classical.choose_spec (h i)
+  have hf : ∀ i, lam (f i) ∈ J i := fun i => Classical.choose_spec (h i)
   have hinj : Function.Injective f := by
     intro i j he
     by_contra hn
@@ -166,10 +166,10 @@ theorem v112_empty_minimum_gap (d : ℕ) (λ : Fin d → ℝ)
 
 /-- An explicit empty geometric gap as in the proof: adjacent half-open
 intervals (b/L^(i+1), b/L^i] are disjoint. -/
-theorem v112_geometric_minimum_gap (d : ℕ) (λ : Fin d → ℝ) (b L : ℝ)
+theorem v112_geometric_minimum_gap (d : ℕ) (lam : Fin d → ℝ) (b L : ℝ)
     (hb : 0 < b) (hL : 1 < L) :
-    ∃ i : Fin (d+1), ∀ j, λ j ∉ Set.Ioc (b/L^(i.val+1)) (b/L^i.val) := by
-  apply v112_empty_minimum_gap d λ
+    ∃ i : Fin (d+1), ∀ j, lam j ∉ Set.Ioc (b/L^(i.val+1)) (b/L^i.val) := by
+  apply v112_empty_minimum_gap d lam
   intro i j hij
   have hne : i.val ≠ j.val := fun h => hij (Fin.ext h)
   rcases lt_or_gt_of_ne hne with hlt | hgt
@@ -195,7 +195,7 @@ theorem v112_product_to_individual {I : Type*} [Fintype I] (f : I → ℝ)
   have hp : (1:ℝ) ≤ ∏ j ∈ Finset.univ.erase i, f j := by
     calc
       (1:ℝ) = ∏ _j ∈ Finset.univ.erase i, (1:ℝ) := by simp
-      _ ≤ _ := Finset.prod_le_prod (fun _ _ => zero_le_one) (fun j _ => hlo j)
+      _ ≤ _ := Finset.prod_le_prod₀ (fun _ _ => zero_le_one) (fun j _ => hlo j)
   have he := Finset.prod_erase_mul (Finset.univ : Finset I) f (Finset.mem_univ i)
   have hi : 0 ≤ f i := (zero_le_one.trans (hlo i))
   calc

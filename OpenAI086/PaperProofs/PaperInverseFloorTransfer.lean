@@ -16,24 +16,24 @@ variable {E J : Type*} [AddCommGroup E] [Module ℝ E]
 
 /-- The finite horizontal chart evaluated at a real argument. -/
 def v23822FiniteAtom (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (θ : E)
-    (χ : E → ℂ) (lattice : J → E) (s : Finset J) (λ β v : ℝ) : ℂ :=
+    (χ : E → ℂ) (lattice : J → E) (s : Finset J) (lam β v : ℝ) : ℂ :=
   ∑ n ∈ s, χ (v • θ-lattice n) *
-    v115Phase (λ*v^2+β*v+C (v • θ) (v • θ-lattice n))
+    v115Phase (lam*v^2+β*v+C (v • θ) (v • θ-lattice n))
 
 /-- The phase of one term of the enlarged chart of p.25. The central
 partition coordinate contributes only its partition weight. -/
 def v23822LiftPhase (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (θ w : E)
-    (λ β v h : ℝ) : ℝ :=
-  λ*v^2+β*v+C (v • θ) w-(2*λ+C θ θ)*v*h-h*C θ w+
-    (λ+C θ θ)*h^2-β*h
+    (lam β v h : ℝ) : ℝ :=
+  lam*v^2+β*v+C (v • θ) w-(2*lam+C θ θ)*v*h-h*C θ w+
+    (lam+C θ θ)*h^2-β*h
 
 /-- The expanded chart term really equals a sample term, including the
 shift of the amplitude. This uses the earlier exact bilinear identity. -/
 theorem v23822_lift_term (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (θ n : E)
-    (χ : E → ℂ) (λ β v m : ℝ) :
+    (χ : E → ℂ) (lam β v m : ℝ) :
     χ (v • θ-n-(v-m) • θ) *
-      v115Phase (v23822LiftPhase C θ (v • θ-n) λ β v (v-m)) =
-    χ (m • θ-n) * v115Phase (λ*m^2+β*m+C (m • θ) (m • θ-n)) := by
+      v115Phase (v23822LiftPhase C θ (v • θ-n) lam β v (v-m)) =
+    χ (m • θ-n) * v115Phase (lam*m^2+β*m+C (m • θ) (m • θ-n)) := by
   have ha : v • θ-n-(v-m) • θ = m • θ-n := by
     rw [sub_smul]
     abel
@@ -44,19 +44,19 @@ the unique open cell. Unlike a phase-only identity this includes the
 amplitude, the cutoff and all three finite sums. -/
 theorem v23822_floor_sum (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (θ : E)
     (χ : E → ℂ) (lattice : J → E) (s : Finset J)
-    (η ρ : ℝ → ℂ) (t u : Finset ℤ) (λ β v : ℝ)
+    (η ρ : ℝ → ℂ) (t u : Finset ℤ) (lam β v : ℝ)
     (hm : ⌊v⌋ ∈ t)
     (hη : ∀ h, h ≤ 0 ∨ 1 ≤ h → η h = 0)
-    (hρ : ∑ l ∈ u, ρ ((2*λ+C θ θ)*v-(l:ℝ)) = 1) :
+    (hρ : ∑ l ∈ u, ρ ((2*lam+C θ θ)*v-(l:ℝ)) = 1) :
     (∑ m ∈ t, η (v-(m:ℝ)) *
       (∑ n ∈ s, (χ (v • θ-lattice n-(v-(m:ℝ)) • θ) *
-        v115Phase (v23822LiftPhase C θ (v • θ-lattice n) λ β v (v-(m:ℝ)))) *
-      (∑ l ∈ u, ρ ((2*λ+C θ θ)*v-(l:ℝ)))) =
-      η (v-(⌊v⌋:ℝ)) * v23822FiniteAtom C θ χ lattice s λ β (⌊v⌋:ℝ) := by
+        v115Phase (v23822LiftPhase C θ (v • θ-lattice n) lam β v (v-(m:ℝ)))) *
+      (∑ l ∈ u, ρ ((2*lam+C θ θ)*v-(l:ℝ)))) =
+      η (v-(⌊v⌋:ℝ)) * v23822FiniteAtom C θ χ lattice s lam β (⌊v⌋:ℝ) := by
   simp only [hρ, mul_one]
   simp_rw [v23822_lift_term]
   exact v215_floor_selector t v η
-    (fun m => v23822FiniteAtom C θ χ lattice s λ β (m:ℝ)) hm hη
+    (fun m => v23822FiniteAtom C θ χ lattice s lam β (m:ℝ)) hm hη
 
 /-- Samplewise boundedness suffices for pointwise boundedness of the
 interpolant; no derivative or frequency bound is used. -/

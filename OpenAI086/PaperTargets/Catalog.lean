@@ -206,7 +206,7 @@ def paperItemDescription : PaperResult → String
   | .result_3_3 => "Lemma 3.3: Lemma 3.3 (Products of nested prefixes). Let X be a Hilbert space, and for 1 ≤i ≤m let P i"
   | .result_3_4 => "Lemma 3.4: Lemma 3.4 (Compression). Use the column system and budget D ≥2 above on a finite dyadic tree with root J. Let P 1, . . . , P m be inherited mask families, with their local orthogonal projections."
   | .result_3_5 => "Lemma 3.5: Lemma 3.5 (Height bins). Let d ≥1, B ≥2, and ξ ∈Rd. Let E ="
-  | .result_4_1 => "Definition 4.1: Definition 4.1 (Quadratic chart atom). A quadratic chart atom is a function φ(y) = e(λy2 + βy)"
+  | .result_4_1 => "Definition 4.1: Definition 4.1 (Quadratic chart atom). A quadratic chart atom is a function φ(y) = e(lamy2 + βy)"
   | .result_4_2 => "Lemma 4.2: Lemma 4.2 (Elementary chart operations). Complex conjugation, a product of a bounded number of atoms, and translation or affine rescaling of the real argument preserve the class (1), with a"
   | .result_4_3 => "Lemma 4.3: Lemma 4.3 (Scale-wise Weyl alternative). Let ϑ be supported in a fixed box in Rk, with supremum norm and Lipschitz norm at most H. Suppose 0 < δ < 1/2 and"
   | .result_4_4 => "Lemma 4.4: Lemma 4.4 (Chart expansion and uniform tails). Suppose a rational orthogonal splitting satisfies (2), with heights and the indicated sizes at most B. On a fixed box in Rk there is an exact absolutely"

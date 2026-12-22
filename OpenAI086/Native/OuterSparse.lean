@@ -141,7 +141,7 @@ theorem outer_sparse_charge_unscaled (L : V41Lattice) (R : Finset V41Cell)
       (∑ I ∈ R, ENNReal.ofReal (L.scale I.1) *
         ∏ j, v41LocalNorm L I (ENNReal.ofReal q) (f j))) := by rw [← mul_assoc, hc, one_mul]
     _ ≤ _ := by
-      apply mul_le_mul_left' _ _
+      apply _root_.mul_le_mul_right _ _
       rw [Finset.mul_sum]
       simpa only [mul_assoc] using h
 

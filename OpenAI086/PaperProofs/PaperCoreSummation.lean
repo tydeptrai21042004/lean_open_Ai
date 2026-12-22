@@ -66,7 +66,7 @@ theorem v211_common_shift_sum (N K : ℕ) (r : ℝ) (hr : 0 ≤ r) (hr1 : r < 1)
     (∑ _i ∈ Finset.range N, (1:ℝ)) + (∑ i ∈ Finset.range K, r^i) ≤
       (N:ℝ)+1/(1-r) := by
   have h := v211_geom_bound r hr hr1 K
-  simpa using add_le_add_left h (N:ℝ)
+  simpa using add_le_add_right h (N:ℝ)
 
 /-- For nonnegative terms the cell minimum is subadditive. This gives
 the same powered gain as subadditivity of t^p, without any fractional
@@ -93,14 +93,14 @@ theorem v211_min_finite_sum {I : Type*} (S : Finset I) (a : I → ℝ)
     have hS0 : ∀ j ∈ S, 0 ≤ a j := fun j hj => ha j (Finset.mem_insert_of_mem hj)
     simp only [Finset.sum_insert hi]
     exact (v211_min_add η (a i) _ hη hi0 (Finset.sum_nonneg hS0)).trans
-      (add_le_add_left (ih hS0) _)
+      (add_le_add_right (ih hS0) _)
 
 theorem v211_cell_powered {I : Type*} (S : Finset I) (a : I → ℝ)
     (η p err : ℝ) (hη : 0 < η) (hp : 0 < p) (hp1 : p ≤ 1)
     (ha : ∀ i ∈ S, 0 ≤ a i) (he : 0 ≤ err) :
     min η ((∑ i ∈ S, a i)+err) ≤ η^(1-p)*(∑ i ∈ S, (a i)^p)+err := by
   apply (v24_min_add_error η _ err he).trans
-  apply add_le_add_right
+  apply add_le_add_left
   apply (v211_min_finite_sum S a η hη.le ha).trans
   rw [Finset.mul_sum]
   exact Finset.sum_le_sum fun i hi => v24_min_power η (a i) p hη (ha i hi) hp hp1
@@ -137,7 +137,7 @@ theorem v211_path_integral {Ω Cell : Type*} [MeasurableSpace Ω]
     (∫ x, ∑ i ∈ cells, (J i).indicator (fun _ : Ω => F i) x ∂μ) =
       ∑ i ∈ cells, (μ (J i)).toReal*F i := by
   classical
-  rw [integral_finset_sum _ hi]
+  rw [integral_finsetSum _ hi]
   apply Finset.sum_congr rfl
   intro i hmem
   rw [integral_indicator (hm i hmem)]
@@ -154,7 +154,7 @@ theorem v211_integrated_core_budget {Ω Cell : Type*} [MeasurableSpace Ω]
     (∑ i ∈ cells, (μ (J i)).toReal*F i) ≤ K*(μ Set.univ).toReal := by
   rw [← v211_path_integral μ cells J F hm hi]
   have hs : Integrable (fun x => ∑ i ∈ cells, (J i).indicator (fun _ : Ω => F i) x) μ :=
-    integrable_finset_sum _ hi
+    integrable_finsetSum _ hi
   have h := integral_mono_ae hs (integrable_const K) hpath
   simpa [MeasureTheory.integral_const,Measure.real,smul_eq_mul,mul_comm] using h
 

@@ -79,7 +79,7 @@ theorem outer_scale_window (ψ ψ' : ℝ → ℝ) (n : ℕ) (t : ℝ) (ht : t �
   have hp := outer_scale_radius_pos n
   have h1 : 1 ≤ outerScaleRadius n := by unfold outerScaleRadius; positivity
   have hab : (outerScaleRadius n)⁻¹ ≤ outerScaleRadius n := by
-    apply (inv_le_iff₀ hp).2
+    apply (inv_le_iff_one_le_mul₀ hp).2
     nlinarith [sq_nonneg (outerScaleRadius n - 1)]
   rw [v28_scale_window_identity ψ ψ' t _ _ ht (inv_pos.mpr hp) hab hψ hi]
   simp [outerScaleMultiplier, div_eq_mul_inv] <;> ring

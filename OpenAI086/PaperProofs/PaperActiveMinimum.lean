@@ -38,7 +38,7 @@ theorem v26_min_sum {I : Type*} (s : Finset I) (a : I → ℝ) (η : ℝ)
     have hnon : ∀ j ∈ s, 0 ≤ a j := fun j hj => ha j (Finset.mem_insert_of_mem hj)
     have hs : 0 ≤ ∑ j ∈ s, a j := Finset.sum_nonneg hnon
     exact (v26_min_subadd η (a i) _ hη (ha i (Finset.mem_insert_self _ _)) hs).trans
-      (add_le_add_left (ih hnon) _)
+      (add_le_add_right (ih hnon) _)
 
 /-- The minimum stays at the original cell until after the complex
 multilinear expansion; an absolute error is then charged at power one. -/
@@ -48,11 +48,11 @@ theorem v26_cell_min_expansion {I : Type*} (s : Finset I)
     ‖F‖ ≤ (∑ i ∈ s, min η ‖z i‖)+‖e‖ := by
   have htri : ‖F‖ ≤ (∑ i ∈ s, ‖z i‖)+‖e‖ := by
     rw [hF]
-    exact (norm_add_le _ _).trans (add_le_add_right (norm_sum_le _ _) _)
+    exact (norm_add_le _ _).trans (add_le_add_left (norm_sum_le _ _) _)
   calc
     ‖F‖ ≤ min η ((∑ i ∈ s, ‖z i‖)+‖e‖) := le_min hsmall htri
     _ ≤ min η (∑ i ∈ s, ‖z i‖)+‖e‖ := v24_min_add_error _ _ _ (norm_nonneg _)
-    _ ≤ _ := add_le_add_right (v26_min_sum s (fun i => ‖z i‖) η hη
+    _ ≤ _ := add_le_add_left (v26_min_sum s (fun i => ‖z i‖) η hη
       (fun i _ => norm_nonneg _)) _
 
 end OpenAI086

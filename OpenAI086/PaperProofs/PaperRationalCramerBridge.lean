@@ -20,7 +20,7 @@ theorem v21_clear_vector_denominators {I : Type*} [Fintype I] [DecidableEq I]
   have hQ : 0 < Q := Finset.prod_pos (fun i _ => hq i)
   have hQH : Q ≤ H^(Fintype.card I) := by
     calc
-      Q ≤ ∏ _i : I, H := Finset.prod_le_prod' (fun i _ => hqH i)
+      Q ≤ ∏ _i : I, H := Finset.prod_le_prod (fun i _ => hqH i)
       _ = _ := by simp
   refine ⟨Q, hQ, hQH, fun i => p i * (↑(∏ j ∈ Finset.univ.erase i, q j) : ℤ), ?_⟩
   intro i
@@ -40,7 +40,7 @@ theorem v21_clear_vector_denominators {I : Type*} [Fintype I] [DecidableEq I]
       _ ≤ (H : ℝ)*(∏ _j ∈ Finset.univ.erase i, (H : ℝ)) := by
         apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
         push_cast
-        exact Finset.prod_le_prod (fun j _ => Nat.cast_nonneg _) (fun j _ => by exact_mod_cast hqH j)
+        exact Finset.prod_le_prod₀ (fun j _ => Nat.cast_nonneg _) (fun j _ => by exact_mod_cast hqH j)
       _ = (H : ℝ)^(Fintype.card I) := by
         have hh : (Finset.univ.erase i).card + 1 = Fintype.card I := by simp
         rw [Finset.prod_const, ← hh, pow_succ, mul_comm]

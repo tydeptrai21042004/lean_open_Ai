@@ -90,7 +90,7 @@ theorem v238_bounded_product_diff {I : Type*} (s : Finset I) (f g : I → ℂ)
     have hgs : ∀ j ∈ s, ‖g j‖ ≤ 1 := fun j hj => hg j (Finset.mem_insert_of_mem hj)
     have hF : ‖∏ j ∈ s, f j‖ ≤ 1 := by
       rw [norm_prod]
-      exact Finset.prod_le_one (fun _ _ => norm_nonneg _) hfs
+      exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) hfs
     have hgi := hg i (Finset.mem_insert_self _ _)
     rw [Finset.prod_insert hi,Finset.prod_insert hi,Finset.sum_insert hi]
     rw [show f i*(∏ j ∈ s, f j)-g i*(∏ j ∈ s, g j) =
@@ -308,7 +308,7 @@ theorem v2382_product_L1 {X I : Type*} [MeasurableSpace X]
         (fun i => f i (v i z)) (fun i => g i (v i z))
         (fun i hi => hf1 i hi _) (fun i hi => hg1 i hi _))
     _ = ∑ i ∈ s, ∫⁻ z, ENNReal.ofReal ‖f i (v i z)-g i (v i z)‖ ∂ν := by
-      rw [lintegral_finset_sum _ (fun i hi => ((hd i hi).comp (hv i hi).measurable).aemeasurable)]
+      rw [lintegral_finsetSum _ (fun i hi => ((hd i hi).comp (hv i hi).measurable).aemeasurable)]
     _ = _ := by
       apply Finset.sum_congr rfl
       intro i hi
@@ -1267,7 +1267,7 @@ theorem v23810_raw_integrable (F : V2383Vertex → G → ℂ) (M : ℝ) (hM : 0 
   rw [norm_prod]
   calc
     _ ≤ ∏ _i : V2383Vertex, M := by
-      apply Finset.prod_le_prod (fun _ _ => norm_nonneg _)
+      apply Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)
       intro i hi
       split_ifs <;> simpa using hb i (v2382Vertex i z)
     _ = M^8 := by simp [Fintype.card_fun]
@@ -1278,7 +1278,7 @@ theorem v23810_product_add (f g : G → ℂ) (M : ℝ) (hM : 0 ≤ M)
       ∑ s : V2383Vertex → Fin 2, v2388Product μ (v23810Choice f g s) := by
   unfold v2388Product
   simp_rw [v23810_raw_add]
-  rw [integral_finset_sum _ (fun s _ => v23810_raw_integrable μ _ M hM
+  rw [integral_finsetSum _ (fun s _ => v23810_raw_integrable μ _ M hM
     (by intro i; unfold v23810Choice; split_ifs <;> assumption)
     (by intro i x; unfold v23810Choice; split_ifs <;> first | exact hfb x | exact hgb x))]
 
@@ -1505,7 +1505,7 @@ theorem v23812_gcs_L2 (F : V2383Vertex → G → ℂ) (hf : ∀ i, Measurable (F
   have hl := (continuous_norm.continuousAt.tendsto.comp (v23812_product_limit μ F hf hfin))
   have hr : Tendsto (fun n : ℕ => ∏ i, v23810U μ (v23812Trunc n (F i))) atTop
       (𝓝 (∏ i, v23810U μ (F i))) := by
-    exact tendsto_finset_prod _ (fun i _ => v23812_U_limit μ (F i) (hf i) (hfin i))
+    exact tendsto_finsetProd _ (fun i _ => v23812_U_limit μ (F i) (hf i) (hfin i))
   apply le_of_tendsto_of_tendsto hl hr
   filter_upwards [] with n
   exact v23810_gcs_bounded μ (fun i => v23812Trunc n (F i)) ((n:ℝ)+1) (by positivity)
@@ -1520,7 +1520,7 @@ theorem v23812_product_add_L2 (f g : G → ℂ) (hf : Measurable f) (hg : Measur
       ∑ s : V2383Vertex → Fin 2, v2388Product μ (v23810Choice f g s) := by
   unfold v2388Product
   simp_rw [v23810_raw_add]
-  rw [integral_finset_sum _ (fun s _ => v23811_raw_integrable μ _
+  rw [integral_finsetSum _ (fun s _ => v23811_raw_integrable μ _
     (by intro i; unfold v23810Choice; split_ifs <;> assumption)
     (by intro i; unfold v23810Choice; split_ifs <;> assumption))]
 
@@ -1814,7 +1814,7 @@ theorem v23813_mixed_difference (F H : V2383Vertex → G → ℂ)
     have hrest : (∏ i ∈ Finset.univ.erase j, v23813L2 μ (v23813Slot s j F H i)) ≤ M^7 := by
       calc
         _ ≤ ∏ _i ∈ Finset.univ.erase j, M := by
-          apply Finset.prod_le_prod
+          apply Finset.prod_le_prod₀
           · intro i hi; exact ENNReal.toReal_nonneg
           · intro i hi
             have hn := (Finset.mem_erase.mp hi).1
@@ -2413,7 +2413,7 @@ theorem v23817_grid_probability (L : ℕ) (hL : 0 < L) :
   have h0 : (16*(L:ℝ≥0∞)) ≠ 0 := by positivity
   have ht : (16*(L:ℝ≥0∞)) ≠ ⊤ := by simp
   constructor
-  simp [v23817GridMeasure, Measure.smul_apply, Measure.finset_sum_apply,
+  simp [v23817GridMeasure, Measure.smul_apply, Measure.finsetSum_apply,
     Finset.sum_const, nsmul_eq_mul, ENNReal.inv_mul_cancel h0 ht]
 
 /-- Bochner integral against the atomic mesh is exactly the finite average. -/
@@ -2422,7 +2422,7 @@ theorem v23817_grid_integral (L : ℕ) (hL : 0 < L) (f : V23814Circle → ℂ)
     (∫ x, f x ∂v23817GridMeasure L hL) = ((16*(L:ℝ))⁻¹) •
       ∑ j ∈ Finset.range (16*L), f (v23815Grid L hL (j:ZMod (16*L))) := by
   unfold v23817GridMeasure
-  rw [integral_smul_measure, integral_finset_sum_measure]
+  rw [integral_smul_measure, integral_finsetSum_measure]
   · simp [integral_dirac, ENNReal.toReal_mul, ENNReal.toReal_inv]
   · intro j hj
     exact integrable_dirac' hf.stronglyMeasurable (by simp)

@@ -1,3 +1,4 @@
+import OpenAI086.Compat
 import OpenAI086.Native.DepthBound
 
 /-! Actual length packing for the first-stop cells in the outer reduction.
@@ -46,7 +47,7 @@ theorem four_slot_stop_packing (L : V41Lattice) (R : V41Cell)
   classical
   calc
     _ ≤ ∑ j : Fin 4, ∑ I ∈ S j, ENNReal.ofReal (L.scale I.1) := by
-      apply Finset.sum_biUnion_le_sum
+      apply v24_sum_biUnion_le_sum
       all_goals positivity
     _ ≤ ∑ _j : Fin 4, ENNReal.ofReal (L.scale R.1) / 16 :=
       Finset.sum_le_sum (fun j _ => h j)

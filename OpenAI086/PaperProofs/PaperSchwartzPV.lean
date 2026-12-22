@@ -74,7 +74,7 @@ theorem v25_kernel_cut_integrable (f : Fin 3 → V25S) (x ε : ℝ) (hε : 0 < �
       _ ≤ (‖f 0 (x-t)‖ * M * M) / |t| := by gcongr
       _ ≤ (‖f 0 (x-t)‖ * M * M) / ε := by gcongr
       _ = (M^2 / ε) * ‖f 0 (x-t)‖ := by ring
-  · rw [Set.indicator_of_not_mem (show t ∉ {t : ℝ | ε < |t|} from ht), norm_zero]
+  · rw [Set.indicator_of_notMem (show t ∉ {t : ℝ | ε < |t|} from ht), norm_zero]
     positivity
 
 /-- On the whole real line the paired kernel has a bounded local part and
@@ -94,7 +94,7 @@ theorem v25_paired_integrable (f : Fin 3 → V25S) (x : ℝ) :
         simp only [Kc, Set.indicator_of_mem ht, Set.indicator_of_mem hn]
         exact (symmetric_kernel_pair (fun i => f i) x t).symm
       · have hn : -t ∉ s := by simpa [s] using ht
-        simp [Kc, Set.indicator_of_not_mem ht, Set.indicator_of_not_mem hn]
+        simp [Kc, Set.indicator_of_notMem ht, Set.indicator_of_notMem hn]
     rw [heq]
     exact hk.add hk.comp_neg
   have hs : MeasurableSet s := measurableSet_Ioi.preimage measurable_id.abs
@@ -132,7 +132,7 @@ theorem v25_cut_pair_identity (f : Fin 3 → V25S) (x ε : ℝ) (hε : 0 < ε) :
       simp only [K, Set.indicator_of_mem ht, Set.indicator_of_mem hn]
       exact (symmetric_kernel_pair (fun i => f i) x t).symm
     · have hn : -t ∉ s := by simpa [s] using ht
-      simp [K, Set.indicator_of_not_mem ht, Set.indicator_of_not_mem hn]
+      simp [K, Set.indicator_of_notMem ht, Set.indicator_of_notMem hn]
   change (∫ t in s, kernelMinus (fun i => f i) x t) = (2 : ℂ)⁻¹ *
     ∫ t, s.indicator (pairedHilbertKernel (fun i => f i) x) t
   rw [← integral_indicator hs, heq, integral_add hi hi.comp_neg, integral_neg_eq_self K volume]

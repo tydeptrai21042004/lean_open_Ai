@@ -60,7 +60,7 @@ theorem v30_term_norm_le_mask (L : ℕ) (f : Fin L → ℂ)
   classical
   by_cases hs : ∀ ω : Fin 3 → Fin 2, (v30Vertex L x h ω).val < L
   · rw [v30CubeMask, if_pos hs, v30CubeTerm, norm_prod]
-    exact Finset.prod_le_one (fun i _ => norm_nonneg _) (fun i _ => v30_factor_norm_le_one L f hf x h i)
+    exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) (fun i _ => v30_factor_norm_le_one L f hf x h i)
   · have hns := hs
     push_neg at hs
     obtain ⟨ω, hω⟩ := hs
@@ -121,7 +121,7 @@ theorem v30_maximal_cube_terms (L : ℕ) [NeZero (16*L)] (hL : 0 < L)
     sub_nonneg.mpr ((Complex.re_le_norm _).trans (v30_term_norm_le_mask L f hf y k))
   have hsum : (∑ y : G, ∑ k : Fin 3 → G, d y k) = 0 := by
     have hh := congrArg Complex.re hnum
-    simp only [map_sum, Complex.sum_re, v30_indicator_term, Complex.ofReal_re] at hh
+    simp only [map_sum, Complex.re_sum, v30_indicator_term, Complex.ofReal_re] at hh
     dsimp [d]
     simp only [Finset.sum_sub_distrib]
     linarith
@@ -144,7 +144,7 @@ theorem v30_saturated_factor (L : ℕ) (f : Fin L → ℂ)
     rw [← norm_prod, ← v30CubeTerm, heq, norm_one]
   let S := (Finset.univ : Finset (Fin 3 → Fin 2)).erase ω
   have hrest : (∏ v ∈ S, ‖v30CubeFactor L f x h v‖) ≤ 1 :=
-    Finset.prod_le_one (fun i _ => norm_nonneg _) (fun i _ => v30_factor_norm_le_one L f hf x h i)
+    Finset.prod_le_one₀ (fun i _ => norm_nonneg _) (fun i _ => v30_factor_norm_le_one L f hf x h i)
   have he : (∏ v ∈ S, ‖v30CubeFactor L f x h v‖) * ‖v30CubeFactor L f x h ω‖ = 1 := by
     rw [show S = Finset.univ.erase ω from rfl, Finset.prod_erase_mul _ _ (Finset.mem_univ ω), hprod]
   have hh := mul_le_mul_of_nonneg_right hrest (norm_nonneg (v30CubeFactor L f x h ω))

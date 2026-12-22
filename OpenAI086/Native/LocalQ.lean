@@ -133,9 +133,9 @@ theorem local_q_bound_measurable (L : V41Lattice) (I : V41Cell) (c0 C0 q : ℝ)
       unfold v41AbsoluteLocalForm
       simp only [localIntegrand_enorm, a]
     _ ≤ a^2 * (D * ((m 0*m 1) ^ (1/2 : ℝ) * (m 2*m 3) ^ (1/2 : ℝ))) :=
-      mul_le_mul_left' hb _
+      _root_.mul_le_mul_right hb _
     _ = D * ∏ j, v41LocalNorm L I 2 (f j) := he
-    _ ≤ _ := mul_le_mul_left' (Finset.prod_le_prod fun j _ => hnorm j) D
+    _ ≤ _ := _root_.mul_le_mul_right (Finset.prod_le_prod fun j _ => hnorm j) D
 
 /-- Full input class of the paper's preliminary depth argument, without
 assuming LocalQBound. Representatives are chosen only after proving

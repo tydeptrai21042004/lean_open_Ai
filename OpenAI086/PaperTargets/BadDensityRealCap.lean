@@ -56,12 +56,12 @@ theorem v23829_lemma86_real_candidate : V23829Lemma86RealCorrectedGoal.{u} := by
     obtain ⟨hp,hc,hpM,hcM,hs⟩ := hsets i hi h hh
     exact ⟨hp,hc,v23829_card_le_floor _ M hpM,v23829_card_le_floor _ M hcM,hs⟩
   have hl := v23829_log_cap M hM
-  have hq := mul_le_mul_of_nonneg_left (add_le_add_right hl 1) (show (0:ℝ) ≤ Δ by positivity)
+  have hq := mul_le_mul_of_nonneg_left (add_le_add_left hl 1) (show (0:ℝ) ≤ Δ by positivity)
   have hq' := div_le_div_of_nonneg_right
-    (mul_le_mul_of_nonneg_left (add_le_add_right hq (β⁻¹*A*finiteHarmonic ⌊M⌋₊)) (by norm_num : (0:ℝ) ≤ 2)) hδ.le
+    (mul_le_mul_of_nonneg_left (add_le_add_left hq (β⁻¹*A*finiteHarmonic ⌊M⌋₊)) (by norm_num : (0:ℝ) ≤ 2)) hδ.le
   have hs := v23828_lemma86_corrected_candidate α N J Δ ⌊M⌋₊ δ β A B P C Y X
     hN hδ hδ1 hβ hβ1 hΔ hΔJ hM' hA hB hcap hnest hchain hX hY hd hb (hq'.trans ha)
-  exact hs.trans_le (mul_le_mul_of_nonneg_left (add_le_add_right hl _) (by positivity))
+  exact hs.trans_le (mul_le_mul_of_nonneg_left (add_le_add_left hl _) (by positivity))
 
 end
 end OpenAI086

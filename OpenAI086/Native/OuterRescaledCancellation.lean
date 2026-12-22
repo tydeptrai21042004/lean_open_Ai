@@ -60,7 +60,7 @@ theorem outer_rescaled_marginal (ω φ : ℕ → ℝ → ℝ)
     funext t
     by_cases ht : t ∈ Ioc (-B) B
     · exact indicator_of_mem ht _
-    · rw [indicator_of_not_mem ht,hzero t ht]
+    · rw [indicator_of_notMem ht,hzero t ht]
   constructor
   · change Integrable F
     rw [← hind]

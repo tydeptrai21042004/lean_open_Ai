@@ -169,7 +169,7 @@ theorem v100_finite_fibre_bound {A B : Type*} [DecidableEq A] [DecidableEq B] [N
             Finset.sum_le_sum (hp b hb).2
           _ = ((F.filter (fun a => owner a = b)).card : ℝ≥0∞) * v (pick b) := by
             rw [Finset.sum_const, nsmul_eq_mul]
-          _ ≤ _ := mul_le_mul_right' (hcard b hb) _
+          _ ≤ _ := _root_.mul_le_mul_left (hcard b hb) _
       _ = _ := by rw [Finset.mul_sum]
   · have hf : F = ∅ := Finset.not_nonempty_iff_eq_empty.mp he
     refine ⟨fun _ => Classical.choice ‹Nonempty A›, ?_, ?_⟩
@@ -237,7 +237,7 @@ theorem v100_one_grid_translate_bound (L : V41Lattice) (F : Finset (ℤ × ℤ))
   calc
     _ ≤ 129 * ∑ I ∈ F.image cell, v (pick I) := hsum
     _ = 129 * v41LocalSum L (F.image cell) w f := by rw [he]
-    _ ≤ _ := mul_le_mul_left' (CN_spec_finite_native (1/6) C0 q (by norm_num)
+    _ ≤ _ := _root_.mul_le_mul_right (CN_spec_finite_native (1/6) C0 q (by norm_num)
       hq N L (F.image cell) w f hdepth hw hf ht) _
 
 /-- Exact length normalization of each translate as it appears in the
@@ -446,7 +446,7 @@ theorem v102_maximal_bounded (g : ℝ → ℝ≥0∞) (A : ℝ≥0∞)
   have hlen : 0 < b-a := sub_pos.mpr hab
   calc
     _ ≤ (ENNReal.ofReal (b-a))⁻¹ * ∫⁻ y in Icc a b, A :=
-      mul_le_mul_left' (lintegral_mono h) _
+      _root_.mul_le_mul_right (lintegral_mono h) _
     _ = A := by
       rw [lintegral_const, Measure.restrict_apply_univ, Real.volume_Icc]
       rw [mul_comm A _, ← mul_assoc,
@@ -582,7 +582,7 @@ theorem v103_holder_three (A B C : ℝ → ℝ≥0∞)
         convert h using 1 <;> norm_num [one_div, div_eq_mul_inv]
     _ ≤ (∫⁻ x, (A x)^(3:ℝ))^(1/3:ℝ) *
       ((∫⁻ x, (B x)^(3:ℝ))^(1/2:ℝ) * (∫⁻ x, (C x)^(3:ℝ))^(1/2:ℝ))^(2/3:ℝ) :=
-        mul_le_mul_left' (ENNReal.rpow_le_rpow hbc (by norm_num)) _
+        _root_.mul_le_mul_right (ENNReal.rpow_le_rpow hbc (by norm_num)) _
     _ = _ := by
       rw [ENNReal.mul_rpow_of_nonneg _ _ (by norm_num : 0 ≤ (2/3:ℝ))]
       simp only [← ENNReal.rpow_mul, show (1/2:ℝ)*(2/3)=1/3 by norm_num, mul_assoc]
@@ -611,9 +611,9 @@ theorem v103_maximal_integral_holder (q : ℝ) (hq : 0 < q)
       simp only [Fin.prod_univ_succ, Fin.prod_univ_zero, mul_one]
       change v41Mq q (f 0) x * (B x * (C x * D x)) ≤ A * (B x * C x * D x)
       rw [← mul_assoc (B x)]
-      exact mul_le_mul_right' (v102_bounded_mq q hq (f 0) A hA) _
+      exact _root_.mul_le_mul_left (v102_bounded_mq q hq (f 0) A hA) _
     _ = A * ∫⁻ x, B x * C x * D x := lintegral_const_mul _ ((hb.mul hc).mul hd)
-    _ ≤ _ := mul_le_mul_left' (v103_holder_three B C D hb hc hd) A
+    _ ≤ _ := _root_.mul_le_mul_right (v103_holder_three B C D hb hc hd) A
 
 /-- Truncating an input outside any set can only decrease M_q. This
 supports the compact truncation step; the local-form equality on the
@@ -833,7 +833,7 @@ theorem v104_signed_integral_le_mass (F : Finset (ℤ × ℤ)) (f : Fin 4 → �
   have hp : 0 < b := by linarith [hb.1]
   rw [← ofReal_norm, norm_mul, norm_inv, Complex.norm_real, Real.norm_eq_abs,
     abs_of_pos hp, ENNReal.ofReal_mul (inv_nonneg.mpr hp.le)]
-  exact mul_le_mul_left' (v104_signed_le_mass F f b hp) _
+  exact _root_.mul_le_mul_right (v104_signed_le_mass F f b hp) _
 
 /-- The actual nonnegative maximal integral decreases under simultaneous
 truncation, not just its four individual factors. -/
@@ -871,7 +871,7 @@ theorem v104_maximal_integral_cubic (q : ℝ) (hq : 0 < q) (hq3 : q < 3)
     _ ≤ A * ((c * (∫⁻ x, outerDensity 3 (f 1) x)^(1/3:ℝ)) *
       (c * (∫⁻ x, outerDensity 3 (f 2) x)^(1/3:ℝ)) *
       (c * (∫⁻ x, outerDensity 3 (f 3) x)^(1/3:ℝ))) :=
-      mul_le_mul_left' (mul_le_mul' (mul_le_mul' (h' 1) (h' 2)) (h' 3)) A
+      _root_.mul_le_mul_right (mul_le_mul' (mul_le_mul' (h' 1) (h' 2)) (h' 3)) A
     _ = _ := by ac_rfl
 
 end OpenAI086.Native
@@ -936,7 +936,7 @@ theorem v104_signed_uniform_bound (F : Finset (ℤ × ℤ)) (N : ℕ) (d : ℤ)
     _ ≤ _ := v104_signed_integral_le_mass F g
     _ ≤ 387 * (v41CN (1/6) C0 q N * v41MaximalIntegral q g) :=
       v101_integrated_translate_mass F N d C0 q hq g hcompact hfinite hdepth hregular
-    _ ≤ _ := mul_le_mul_left' (mul_le_mul' (hC N) hmax) _
+    _ ≤ _ := _root_.mul_le_mul_right (mul_le_mul' (hC N) hmax) _
 
 /-- Exact cubic moment in the normalization of the original Schwartz
 embedding. This is the final L³ norm conversion for the outer estimate. -/
@@ -1010,7 +1010,7 @@ theorem v104_fixed_scale_integral (a : ℝ) (ha : 0 < a) (M : ℕ)
       change r*(r⁻¹^2*(∫ z, G i z)) = _
       field_simp [hr] <;> ring
     _ = r⁻¹ * ∫ z, ∑ i ∈ Finset.range (2*M+1), G i z := by
-      rw [Finset.mul_sum, integral_finset_sum _ (fun i hi' => hi i hi')]
+      rw [Finset.mul_sum, integral_finsetSum _ (fun i hi' => hi i hi')]
     _ = r⁻¹*((128:ℂ)* ∫ z : ℝ × ℝ, (v97PhiJet 4 (z.2/a):ℂ) *
         ∏ j : Fin 4, f j (progressionCoordinate z.1 z.2 j)) := by
       simp_rw [hpoint, integral_const_mul]
@@ -1133,7 +1133,7 @@ theorem v105_shifted_kernel_bound (ω φ : ℕ → ℝ → ℝ) (i j : ℕ) (X S
       _ ≤ |p 0 4 - 6*p 1 3 + 11*p 2 2| + |-(6*p 3 1)| := by
         simpa [sub_eq_add_neg] using abs_add_le (p 0 4 - 6*p 1 3 + 11*p 2 2) (-(6*p 3 1))
       _ ≤ (|p 0 4 - 6*p 1 3| + |11*p 2 2|) + |-(6*p 3 1)| :=
-        add_le_add_right (abs_add_le _ _) _
+        add_le_add_left (abs_add_le _ _) _
       _ ≤ (|p 0 4| + |-(6*p 1 3)| + |11*p 2 2|) + |-(6*p 3 1)| := by
         have h := abs_add_le (p 0 4) (-(6*p 1 3))
         rw [← sub_eq_add_neg] at h
@@ -1578,7 +1578,7 @@ theorem v107_maximal_integral_cubic (q : ℝ) (hq : 0 < q) (hq3 : q < 3)
     _ ≤ A * ((c * (∫⁻ x, outerDensity 3 (f 1) x)^(1/3:ℝ)) *
       (c * (∫⁻ x, outerDensity 3 (f 2) x)^(1/3:ℝ)) *
       (c * (∫⁻ x, outerDensity 3 (f 3) x)^(1/3:ℝ))) :=
-      mul_le_mul_left' (mul_le_mul' (mul_le_mul' (h' 1) (h' 2)) (h' 3)) A
+      _root_.mul_le_mul_right (mul_le_mul' (mul_le_mul' (h' 1) (h' 2)) (h' 3)) A
     _ = _ := by
       change _ = A*C * _ * _ * _
       rw [← hc]
@@ -1610,7 +1610,7 @@ theorem v107_signed_cubic_bound (F : Finset (ℤ × ℤ)) (N : ℕ) (d : ℤ)
     (lt_top_iff_ne_top.mpr (ENNReal.mul_ne_top (ENNReal.mul_ne_top (ENNReal.mul_ne_top
       (ENNReal.mul_ne_top hA hc) (hr 1)) (hr 2)) (hr 3))))
   exact (v106_signed_uniform_bound F N d q hq C hC f hf R hR hzero ht hdepth).trans
-    (mul_le_mul_left' (mul_le_mul_left' hb C) 387)
+    (_root_.mul_le_mul_right (_root_.mul_le_mul_right hb C) 387)
 
 end OpenAI086.Native
 
@@ -1654,7 +1654,7 @@ theorem v108_progression_bound (f : Fin 4 → ℝ → ℂ) (B : ℝ) (hB : 0 ≤
     (hb : ∀ j x, ‖f j x‖ ≤ B) (z : ℝ × ℝ) : ‖v108Progression f z‖ ≤ B^4 := by
   rw [v108Progression, norm_prod]
   calc
-    _ ≤ ∏ _j : Fin 4, B := Finset.prod_le_prod (fun _ _ => norm_nonneg _) (fun j _ => hb j _)
+    _ ≤ ∏ _j : Fin 4, B := Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) (fun j _ => hb j _)
     _ = _ := by simp
 
 theorem v108_progression_zero (f : Fin 4 → ℝ → ℂ) (z : ℝ × ℝ)
@@ -1908,7 +1908,7 @@ theorem v108_consecutive_reconstruction (d : ℤ) (N : ℕ)
       intro k hk
       exact v108_depth_integral_identity (d+(k:ℤ)) (M k) f hf B R hB hb hzero (hwindow k hk)
     _ = ∫ z, ∑ k ∈ Finset.range N, G k z := by
-      rw [integral_finset_sum _ (fun k _ => hG k)]
+      rw [integral_finsetSum _ (fun k _ => hG k)]
     _ = _ := by
       apply integral_congr_ae
       filter_upwards [] with z
@@ -2074,7 +2074,7 @@ theorem v1081_reconstructed_uniform (d : ℤ) (N : ℕ)
         ∑ k ∈ Finset.range N, v1081DepthSlice (d+(k:ℤ)) (M k) f b := by
       rw [v1081_signed_family,Finset.mul_sum] <;> rfl
     simp_rw [heq]
-    rw [integral_finset_sum _ (fun k _ => hi k)] <;> rfl
+    rw [integral_finsetSum _ (fun k _ => hi k)] <;> rfl
   have hr : (∫ b in Icc (1:ℝ) 2, (b:ℂ)⁻¹ *
       v104SignedTranslateSum (v1081WindowFamily d N M) f b) =
       v1081RawWindow (2*(2:ℝ)^(-(d+(N:ℤ)):ℤ)) (2*(2:ℝ)^(-d:ℤ)) f :=
@@ -2098,7 +2098,7 @@ theorem v1081_raw_integrable (d : ℤ) (N : ℕ) (f : Fin 4 → ℝ → ℂ)
     have hi := h.integral_prod_right
     simpa only [G,v108ScaleDensity,integral_indicator measurableSet_Icc] using hi
   have hi : Integrable (fun z => ∑ k ∈ Finset.range N, G k z) :=
-    integrable_finset_sum _ (fun k _ => hG k)
+    integrable_finsetSum _ (fun k _ => hG k)
   apply hi.congr
   filter_upwards [] with z
   simp only [G,integral_mul_const,← Finset.sum_mul,integral_complex_ofReal,← Complex.ofReal_sum]
@@ -2364,7 +2364,7 @@ theorem v1081_uniform_dyadic_windows (q : ℝ) (hq : 2 < q) (hq3 : q < 3)
       _ ≤ 387*(C*v41MaximalIntegral q g) := hw
       _ ≤ 387*(C*(v107StrongConstant (3/q) * ENNReal.ofReal ‖v24SchwartzEmbedding a‖ *
           ENNReal.ofReal ‖v24SchwartzEmbedding b‖ * ENNReal.ofReal ‖v24SchwartzEmbedding c‖)) :=
-        mul_le_mul_left' (mul_le_mul_left' hmax C) 387
+        _root_.mul_le_mul_right (_root_.mul_le_mul_right hmax C) 387
       _ = _ := by dsimp [K]; ac_rfl
   have hright : K * ENNReal.ofReal ‖v24SchwartzEmbedding a‖ * ENNReal.ofReal ‖v24SchwartzEmbedding b‖ *
         ENNReal.ofReal ‖v24SchwartzEmbedding c‖ ≠ ⊤ :=

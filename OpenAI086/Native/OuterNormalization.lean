@@ -162,7 +162,7 @@ theorem outer_normalized_segment (L : V41Lattice) (T S : Finset V41Cell) (R : V4
       | exact?
     rw [hs, enorm_inv, ha]
     change (d j)⁻¹ * v41LocalNorm L I (ENNReal.ofReal q) (f j) ≤ 1
-    exact (mul_le_mul_left' (hkeep I hI j) _).trans_eq (ENNReal.inv_mul_cancel (hd0 j) (hdf j))
+    exact (_root_.mul_le_mul_right (hkeep I hI j) _).trans_eq (ENNReal.inv_mul_cancel (hd0 j) (hdf j))
   have h := hp L T S R w g hT hS hd hw hg hn
   have hf_eq : f = fun j x => a j * g j x := by
     funext j x
@@ -185,7 +185,7 @@ theorem outer_normalized_segment (L : V41Lattice) (T S : Finset V41Cell) (R : V4
     v41LocalSum L S w f = (∏ j, d j) * v41LocalSum L S w g := by
       unfold v41LocalSum
       simp_rw [hscale, Finset.mul_sum, mul_left_comm]
-    _ ≤ (∏ j, d j) * ((A + c * v41CN c0 C0 q N) * outerLength L R) := mul_le_mul_left' h _
+    _ ≤ (∏ j, d j) * ((A + c * v41CN c0 C0 q N) * outerLength L R) := _root_.mul_le_mul_right h _
     _ = _ := by rw [hprod]; ac_rfl
 
 end OpenAI086.Native

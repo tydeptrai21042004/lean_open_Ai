@@ -31,7 +31,7 @@ theorem v21_integral_supported_square_sum {Ω I : Type*} [MeasurableSpace Ω]
     (∫ x, ∑ i, (J i).indicator (fun _ : Ω => (b i)^2) x ∂μ) =
       ∑ i, (μ (J i)).toReal*(b i)^2 := by
   classical
-  rw [integral_finset_sum _ (fun i _ => hi i)]
+  rw [integral_finsetSum _ (fun i _ => hi i)]
   apply Finset.sum_congr rfl
   intro i _
   rw [integral_indicator (hm i)]

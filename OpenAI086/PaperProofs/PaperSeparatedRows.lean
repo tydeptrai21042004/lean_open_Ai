@@ -27,7 +27,7 @@ theorem v20_separated_synthesis_budget (S cross B D ε : ℝ)
     S ≤ (1+ε*D^3)*B := by
   calc
     S ≤ B+cross := hdiag
-    _ ≤ B+ε*D*D^2*B := add_le_add_left hcross B
+    _ ≤ B+ε*D*D^2*B := add_le_add_right hcross B
     _ = _ := by ring
 
 end OpenAI086

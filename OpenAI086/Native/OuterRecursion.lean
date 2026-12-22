@@ -149,7 +149,7 @@ theorem outer_charge_one_good (L : V41Lattice) (R : V41Cell) (B : Finset V41Cell
   calc
     _ = (4/3 : ℝ≥0∞)*((3/4 : ℝ≥0∞)*outerLength L R*a) := by
       rw [← mul_assoc, ← mul_assoc, hc, one_mul]
-    _ ≤ _ := mul_le_mul_left' h _
+    _ ≤ _ := _root_.mul_le_mul_right h _
 
 /-- The root integral is partitioned into its good set and the stopped
 intervals. This is the measure counterpart of outer_sum_split. -/
@@ -237,7 +237,7 @@ theorem outer_root_bound (L : V41Lattice) (T S : Finset V41Cell) (R : V41Cell)
         (fun I hi => hw I (Finset.mem_filter.mp hi).1) hf hz hkeep
       have hcharge := outer_charge_one_good L R B q (by linarith) f hf (fun J hJ => (hB J hJ).2.2) hdis hpack
       have hret : v41LocalSum L Sr w f ≤ (K*(4/3)) * ∫⁻ x in outerGoodSet L R B, ∏ j, v41Mq q (f j) x := by
-        exact hs.trans (by rw [mul_assoc]; exact mul_le_mul_left' hcharge K)
+        exact hs.trans (by rw [mul_assoc]; exact _root_.mul_le_mul_right hcharge K)
       have hchild (J : V41Cell) (hJ : J ∈ B) :
           v41LocalSum L (outerSubtree L S J) w f ≤ (K*(4/3)) * ∫⁻ x in v41Interval L J, ∏ j, v41Mq q (f j) x := by
         have hj := hB J hJ

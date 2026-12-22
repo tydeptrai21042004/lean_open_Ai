@@ -86,9 +86,9 @@ theorem v37_integrated_column_budget {Ω V H : Type*} [MeasurableSpace Ω]
       have hz : ∀ v, φ v x = 0 := fun v => hout x v hx
       simp [hz]
   have hs : MeasureTheory.Integrable (fun x => ∑ v, ‖φ v x‖^2) μ :=
-    MeasureTheory.integrable_finset_sum _ (fun v _ => hi v)
+    MeasureTheory.integrable_finsetSum _ (fun v _ => hi v)
   have h := MeasureTheory.integral_mono hs hc hp
-  rw [MeasureTheory.integral_finset_sum _ (fun v _ => hi v), MeasureTheory.integral_indicator hR] at h
+  rw [MeasureTheory.integral_finsetSum _ (fun v _ => hi v), MeasureTheory.integral_indicator hR] at h
   simpa [MeasureTheory.integral_const, MeasureTheory.Measure.real, smul_eq_mul, mul_comm] using h
 
 end OpenAI086

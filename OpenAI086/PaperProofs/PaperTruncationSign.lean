@@ -48,7 +48,7 @@ theorem truncated_kernel_integral_sign (f : Fin 3 → ℝ → ℂ)
     · have hneg : -t ∉ s := by
         intro hn
         exact ht ((truncationSet_neg_iff ε t).1 hn)
-      simp [Set.indicator_of_not_mem, ht, hneg]
+      simp [Set.indicator_of_notMem, ht, hneg]
   calc
     (∫ t in s, kernelMinus f x t) =
         ∫ t : ℝ, s.indicator (kernelMinus f x) t :=

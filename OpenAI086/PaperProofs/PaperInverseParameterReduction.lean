@@ -27,15 +27,15 @@ theorem v23823_rem_lt (P x : ℝ) (hP : 0 < P) :
 
 /-- Whole chart term, including the ordinary quadratic phase. -/
 def v23823Term {d : ℕ} (C : Fin d → Fin d → ℝ)
-    (χ : (Fin d → ℝ) → ℂ) (λ β y : ℝ)
+    (χ : (Fin d → ℝ) → ℂ) (lam β y : ℝ)
     (x : Fin d → ℝ) (n : Fin d → ℤ) : ℂ :=
   χ (fun i => x i-(n i:ℝ)) *
-    v115Phase (λ*y^2+β*y+v23616Bilinear C x (fun i => x i-(n i:ℝ)))
+    v115Phase (lam*y^2+β*y+v23616Bilinear C x (fun i => x i-(n i:ℝ)))
 
 theorem v23823_chart_sum {d : ℕ} (C : Fin d → Fin d → ℝ)
-    (χ : (Fin d → ℝ) → ℂ) (λ β : ℝ) (θ : Fin d → ℝ) (y : ℝ) :
-    v116ChartAtom λ β θ C χ y =
-      ∑' n : Fin d → ℤ, v23823Term C χ λ β y (fun i => θ i*y) n := by
+    (χ : (Fin d → ℝ) → ℂ) (lam β : ℝ) (θ : Fin d → ℝ) (y : ℝ) :
+    v116ChartAtom lam β θ C χ y =
+      ∑' n : Fin d → ℤ, v23823Term C χ lam β y (fun i => θ i*y) n := by
   unfold v116ChartAtom
   rw [← tsum_mul_left]
   apply tsum_congr
@@ -62,12 +62,12 @@ vector q*k, then remove the resulting integral phase. -/
 theorem v23823_shift_term {d : ℕ} (P : ℕ)
     (C : Fin d → Fin d → ℝ) (K : Fin d → Fin d → ℤ)
     (hK : ∀ i j, (K i j:ℝ) = (P:ℝ)*C i j)
-    (χ : (Fin d → ℝ) → ℂ) (λ β : ℝ) (θ q0 : Fin d → ℝ)
+    (χ : (Fin d → ℝ) → ℂ) (lam β : ℝ) (θ q0 : Fin d → ℝ)
     (q : Fin d → ℤ) (k : ℤ) (n : Fin d → ℤ)
     (hq : ∀ i, q0 i = (P:ℝ)*(q i:ℝ)) :
-    v23823Term C χ λ β (k:ℝ) (fun i => (θ i+q0 i)*(k:ℝ))
+    v23823Term C χ lam β (k:ℝ) (fun i => (θ i+q0 i)*(k:ℝ))
       (fun i => n i+(P:ℤ)*q i*k) =
-    v23823Term C χ (λ+v23616Bilinear C q0 θ) β (k:ℝ)
+    v23823Term C χ (lam+v23616Bilinear C q0 θ) β (k:ℝ)
       (fun i => θ i*(k:ℝ)) n := by
   let x : Fin d → ℝ := fun i => θ i*(k:ℝ)
   let t : Fin d → ℝ := fun i => q0 i*(k:ℝ)
@@ -90,9 +90,9 @@ theorem v23823_shift_term {d : ℕ} (P : ℕ)
   rw [hw,hx,v23619_bilin_add_left,v23619_bilin_sub_right C t x nr,hi,hs]
   change χ (x-nr)*v115Phase _ = χ (x-nr)*v115Phase _
   congr 1
-  rw [show λ*(k:ℝ)^2+β*(k:ℝ)+(v23616Bilinear C x (x-nr)+
+  rw [show lam*(k:ℝ)^2+β*(k:ℝ)+(v23616Bilinear C x (x-nr)+
       (v23616Bilinear C q0 θ*(k:ℝ)^2-((∑ i, ∑ j, (q i*k)*K i j*n j : ℤ):ℝ))) =
-      ((λ+v23616Bilinear C q0 θ)*(k:ℝ)^2+β*(k:ℝ)+v23616Bilinear C x (x-nr))-
+      ((lam+v23616Bilinear C q0 θ)*(k:ℝ)^2+β*(k:ℝ)+v23616Bilinear C x (x-nr))-
       ((∑ i, ∑ j, (q i*k)*K i j*n j : ℤ):ℝ) by ring]
   exact v115_phase_period _ _
 
@@ -100,10 +100,10 @@ theorem v23823_shift_term {d : ℕ} (P : ℕ)
 theorem v23823_shift_samples {d : ℕ} (P : ℕ)
     (C : Fin d → Fin d → ℝ) (K : Fin d → Fin d → ℤ)
     (hK : ∀ i j, (K i j:ℝ) = (P:ℝ)*C i j)
-    (χ : (Fin d → ℝ) → ℂ) (λ β : ℝ) (θ : Fin d → ℝ)
+    (χ : (Fin d → ℝ) → ℂ) (lam β : ℝ) (θ : Fin d → ℝ)
     (q : Fin d → ℤ) (k : ℤ) :
-    v116ChartAtom λ β (fun i => θ i+(P:ℝ)*(q i:ℝ)) C χ (k:ℝ) =
-    v116ChartAtom (λ+v23616Bilinear C (fun i => (P:ℝ)*(q i:ℝ)) θ)
+    v116ChartAtom lam β (fun i => θ i+(P:ℝ)*(q i:ℝ)) C χ (k:ℝ) =
+    v116ChartAtom (lam+v23616Bilinear C (fun i => (P:ℝ)*(q i:ℝ)) θ)
       β θ C χ (k:ℝ) := by
   rw [v23823_chart_sum,v23823_chart_sum]
   let shift : Fin d → ℤ := fun i => (P:ℤ)*q i*k
@@ -112,26 +112,26 @@ theorem v23823_shift_samples {d : ℕ} (P : ℕ)
       invFun := fun n => n-shift
       left_inv := fun n => add_sub_cancel_right n shift
       right_inv := fun n => sub_add_cancel n shift }
-  let F := v23823Term C χ λ β (k:ℝ) (fun i => (θ i+(P:ℝ)*(q i:ℝ))*(k:ℝ))
+  let F := v23823Term C χ lam β (k:ℝ) (fun i => (θ i+(P:ℝ)*(q i:ℝ))*(k:ℝ))
   change (∑' n, F n) = _
   calc
     _ = ∑' n, F (e n) := (e.tsum_eq F).symm
     _ = _ := by
       apply tsum_congr
       intro n
-      exact v23823_shift_term P C K hK χ λ β θ _ q k n (fun _ => rfl)
+      exact v23823_shift_term P C K hK χ lam β θ _ q k n (fun _ => rfl)
 
 /-- Integer changes to the ordinary quadratic and linear coefficients
 are invisible at integer samples. -/
 theorem v23823_phase_samples {d : ℕ} (C : Fin d → Fin d → ℝ)
-    (χ : (Fin d → ℝ) → ℂ) (θ : Fin d → ℝ) (λ β : ℝ)
+    (χ : (Fin d → ℝ) → ℂ) (θ : Fin d → ℝ) (lam β : ℝ)
     (a b k : ℤ) :
-    v116ChartAtom (λ-(a:ℝ)) (β-(b:ℝ)) θ C χ (k:ℝ) =
-      v116ChartAtom λ β θ C χ (k:ℝ) := by
+    v116ChartAtom (lam-(a:ℝ)) (β-(b:ℝ)) θ C χ (k:ℝ) =
+      v116ChartAtom lam β θ C χ (k:ℝ) := by
   unfold v116ChartAtom
   congr 1
-  rw [show (λ-(a:ℝ))*(k:ℝ)^2+(β-(b:ℝ))*(k:ℝ) =
-      λ*(k:ℝ)^2+β*(k:ℝ)-((a*k^2+b*k:ℤ):ℝ) by push_cast; ring]
+  rw [show (lam-(a:ℝ))*(k:ℝ)^2+(β-(b:ℝ))*(k:ℝ) =
+      lam*(k:ℝ)^2+β*(k:ℝ)-((a*k^2+b*k:ℤ):ℝ) by push_cast; ring]
   exact v115_phase_period _ _
 
 /-- Actual chart with the bounded parameters of p.25. Only frequencies
@@ -139,11 +139,11 @@ are changed: matrix, amplitude, dimension and constant phase are fixed. -/
 def v23823ReducedChart (a : V228Chart) (P : ℕ) : V228Chart :=
   let θ0 := fun i => v23823Rem (P:ℝ) (a.θ i)
   let q0 := fun i => (P:ℝ)*(⌊a.θ i/(P:ℝ)⌋:ℝ)
-  let λ0 := a.λ+v23616Bilinear (fun i j => (a.C i j:ℝ)) q0 θ0
-  { a with θ := θ0, λ := v23823Rem 1 λ0, β := v23823Rem 1 a.β }
+  let lam0 := a.lam+v23616Bilinear (fun i j => (a.C i j:ℝ)) q0 θ0
+  { a with θ := θ0, lam := v23823Rem 1 lam0, β := v23823Rem 1 a.β }
 
 theorem v23823_reduced_bounds (a : V228Chart) (P : ℕ) (hP : 0 < P) :
-    0 ≤ (v23823ReducedChart a P).λ ∧ (v23823ReducedChart a P).λ < 1 ∧
+    0 ≤ (v23823ReducedChart a P).lam ∧ (v23823ReducedChart a P).lam < 1 ∧
     0 ≤ (v23823ReducedChart a P).β ∧ (v23823ReducedChart a P).β < 1 ∧
     ∀ i, 0 ≤ (v23823ReducedChart a P).θ i ∧ (v23823ReducedChart a P).θ i < (P:ℝ) := by
   have hp : (0:ℝ) < P := by exact_mod_cast hP
@@ -165,14 +165,14 @@ theorem v23823_reduced_samples (a : V228Chart) (P : ℕ)
   let θ0 := fun i : Fin a.d => v23823Rem (P:ℝ) (a.θ i)
   let q := fun i : Fin a.d => ⌊a.θ i/(P:ℝ)⌋
   let C := fun i j => (a.C i j:ℝ)
-  let λ0 := a.λ+v23616Bilinear C (fun i => (P:ℝ)*(q i:ℝ)) θ0
+  let lam0 := a.lam+v23616Bilinear C (fun i => (P:ℝ)*(q i:ℝ)) θ0
   have ht : (fun i => θ0 i+(P:ℝ)*(q i:ℝ)) = a.θ := by
     funext i; dsimp [θ0,q,v23823Rem]; ring
-  have hs := v23823_shift_samples P C K hK a.χ a.λ a.β θ0 q k
+  have hs := v23823_shift_samples P C K hK a.χ a.lam a.β θ0 q k
   rw [ht] at hs
-  have hp := v23823_phase_samples C a.χ θ0 λ0 a.β ⌊λ0⌋ ⌊a.β⌋ k
+  have hp := v23823_phase_samples C a.χ θ0 lam0 a.β ⌊lam0⌋ ⌊a.β⌋ k
   unfold V228Chart.eval
-  change a.phase * v116ChartAtom (v23823Rem 1 λ0) (v23823Rem 1 a.β) θ0 C a.χ (k:ℝ) = _
+  change a.phase * v116ChartAtom (v23823Rem 1 lam0) (v23823Rem 1 a.β) θ0 C a.χ (k:ℝ) = _
   simp only [v23823Rem,div_one,one_mul]
   rw [hp]
   exact congrArg (fun z => a.phase*z) hs.symm

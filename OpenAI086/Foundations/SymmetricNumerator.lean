@@ -39,7 +39,7 @@ theorem triple_difference_norm_bound
         ‖b₀ * b₁ * (a₂ - b₂)‖ := norm_add_le _ _
     _ ≤ (‖(a₀ - b₀) * a₁ * a₂‖ + ‖b₀ * (a₁ - b₁) * a₂‖) +
         ‖b₀ * b₁ * (a₂ - b₂)‖ :=
-      add_le_add_right (norm_add_le _ _) _
+      add_le_add_left (norm_add_le _ _) _
     _ = ‖a₀ - b₀‖ * ‖a₁‖ * ‖a₂‖ +
           ‖b₀‖ * ‖a₁ - b₁‖ * ‖a₂‖ +
           ‖b₀‖ * ‖b₁‖ * ‖a₂ - b₂‖ := by

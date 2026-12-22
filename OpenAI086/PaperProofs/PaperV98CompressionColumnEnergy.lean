@@ -90,10 +90,10 @@ theorem v98_restricted_column_energy {Ω H Label : Type*} [MeasurableSpace Ω]
     · rw [Set.indicator_of_notMem hx]
       have hh (l : Label) : g l x = 0 := by rw [he l, Set.indicator_of_notMem hx]
       simp [hh]
-  have hsum : Integrable (fun x => ∑ l, ‖g l x‖^2) μ := integrable_finset_sum _ (fun l _ => hi l)
+  have hsum : Integrable (fun x => ∑ l, ‖g l x‖^2) μ := integrable_finsetSum _ (fun l _ => hi l)
   have hconst : Integrable (R.indicator (fun _ : Ω => D^3)) μ := (integrable_const _).indicator hR
   have hh := integral_mono_ae hsum hconst hp
-  rw [integral_finset_sum _ (fun l _ => hi l), integral_indicator hR, integral_const] at hh
+  rw [integral_finsetSum _ (fun l _ => hi l), integral_indicator hR, integral_const] at hh
   simp only [Measure.real, smul_eq_mul, mul_comm] at hh
   change (∑ l, ‖g l‖^2) ≤ D^3*(μ R).toReal
   simp_rw [v98_L2_norm_sq_integral μ]
@@ -846,7 +846,7 @@ theorem v109_cell_constant_integrable {Ω Q : Type*} [MeasurableSpace Ω]
       exact Set.indicator_of_notMem (by simpa [eq_comm] using hq) _
     · simp
   rw [he]
-  exact integrable_finset_sum _ (fun q _ => (integrable_const (b q)).indicator (hm q))
+  exact integrable_finsetSum _ (fun q _ => (integrable_const (b q)).indicator (hm q))
 
 /-- The logarithmic bound with the maximal theorem discharged for the
 actual measured finite tree. The remaining depth-representative support,
@@ -3348,7 +3348,7 @@ theorem v111_disjoint_integral {A : Type*} [Fintype A]
       apply Finset.sum_eq_zero
       intro a _
       exact Set.indicator_of_notMem (fun h => hx (Set.mem_iUnion.mpr ⟨a,h⟩)) _
-  rw [← integral_indicator hu, he, integral_finset_sum _ (fun a _ => hf.indicator (hm a))]
+  rw [← integral_indicator hu, he, integral_finsetSum _ (fun a _ => hf.indicator (hm a))]
   exact Finset.sum_congr rfl (fun a _ => integral_indicator (hm a))
 
 /-- From actual local restart contractions to a global packing bound
@@ -4194,7 +4194,7 @@ theorem v1111_selected_average_budget {Ω Q C H : Type*} [MeasurableSpace Ω]
       · intro c _ hc; exact Set.indicator_of_notMem (by simpa [eq_comm] using hc) _
       · simp
     rw [heq]
-    exact integrable_finset_sum _ (fun c _ => (integrable_const _).indicator
+    exact integrable_finsetSum _ (fun c _ => (integrable_const _).indicator
       (v1092_cell_measurable leaf hm ancestor j.val c))
   have hpoint (x : Ω) : (∑ j : Fin (N+1), f j (cell j.val x)) =
       ((v46PathAverages (fun k => a k (cell k x)) N).map (fun t => t^2)).sum := by
@@ -4206,7 +4206,7 @@ theorem v1111_selected_average_budget {Ω Q C H : Type*} [MeasurableSpace Ω]
     ((memLp_two_iff_integrable_sq_norm (Lp.memLp z).1).mp (Lp.memLp z)) (fun _ => norm_nonneg _) N
   change (∫ x, ((v46PathAverages (fun k => a k (cell k x)) N).map (fun t => t^2)).sum ∂μ) ≤ _ at h
   simp_rw [← hpoint] at h
-  rw [integral_finset_sum _ (fun j _ => hfi j), ← v98_L2_norm_sq_integral μ z] at h
+  rw [integral_finsetSum _ (fun j _ => hfi j), ← v98_L2_norm_sq_integral μ z] at h
   have hcell (j : Fin (N+1)) := v47_integral_cell_constant μ (cell j.val)
     (v1092_cell_measurable leaf hm ancestor j.val) (f j)
   simp_rw [hcell] at h
@@ -4511,7 +4511,7 @@ theorem v1111_exists_cutoff (D : ℝ) (m : ℕ) (hD : 2 ≤ D) (hm : 1 ≤ m) :
     _ ≤ _ := by
       change ((e*q:ℕ):ℝ)+2 ≤ _
       rw [Nat.cast_mul,he]
-      exact add_le_add_right (mul_le_mul_of_nonneg_left hqhi (by positivity)) _
+      exact add_le_add_left (mul_le_mul_of_nonneg_left hqhi (by positivity)) _
 
 end OpenAI086
 
@@ -4573,7 +4573,7 @@ theorem v1111_measured_log_compression {Ω Q C Row : Type*} [MeasurableSpace Ω]
     positivity
   apply hh.trans
   apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
-  exact add_le_add_right (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hp (by norm_num)) hrep) _
+  exact add_le_add_left (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hp (by norm_num)) hrep) _
 
 end OpenAI086
 
@@ -4900,7 +4900,7 @@ theorem v1112_integrated_rows {S R : Type*} [MeasurableSpace S] [Fintype R]
   have hA0 : 0 ≤ A := Real.sqrt_nonneg _
   have hA : A^2 = ∑ r, (a r)^2 := Real.sq_sqrt (Finset.sum_nonneg (fun _ _ => sq_nonneg _))
   have hi : Integrable (fun t => ∑ r, a r*‖F r t‖) ν :=
-    integrable_finset_sum _ (fun r _ => (hF r).norm.const_mul (a r))
+    integrable_finsetSum _ (fun r _ => (hF r).norm.const_mul (a r))
   have hp : ∀ᵐ t ∂ν, (∑ r, a r*‖F r t‖) ≤ A*K*weight t := by
     filter_upwards [hw0,hbound] with t ht hb
     have hs := v1112_dot_square a (fun r => ‖F r t‖)
@@ -4912,7 +4912,7 @@ theorem v1112_integrated_rows {S R : Type*} [MeasurableSpace S] [Fintype R]
     nlinarith [hs']
   have hint := integral_mono_ae hi (hw.const_mul (A*K)) hp
   have hint' : (∑ r, ∫ t, a r*‖F r t‖ ∂ν) ≤ (A*K)*(∫ t, weight t ∂ν) := by
-    simpa only [integral_finset_sum _ (fun r _ => (hF r).norm.const_mul (a r)), integral_const_mul] using hint
+    simpa only [integral_finsetSum _ (fun r _ => (hF r).norm.const_mul (a r)), integral_const_mul] using hint
   have hleft : (∑ r, (a r)^2) ≤ ∑ r, ∫ t, a r*‖F r t‖ ∂ν := by
     apply Finset.sum_le_sum
     intro r _
@@ -4971,7 +4971,7 @@ theorem v1112_base_bounds (D : ℝ) (hD : 2 ≤ D) (m k : ℕ) (hk : k ≤ m) :
   have hD0 : 0 < D := by linarith
   have hx : 1 ≤ x := by dsimp [x]; positivity
   have hy : 1 ≤ y := by dsimp [y]; positivity
-  have hxy : x ≤ y := by dsimp [x,y]; exact add_le_add_right (by exact_mod_cast hk) 1
+  have hxy : x ≤ y := by dsimp [x,y]; exact add_le_add_left (by exact_mod_cast hk) 1
   have h2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have h2lo : (1/2:ℝ) ≤ Real.log 2 := by
     have hh := Real.log_le_sub_one_of_pos (show 0 < (1/2:ℝ) by norm_num)

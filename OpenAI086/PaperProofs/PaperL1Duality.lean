@@ -36,7 +36,7 @@ theorem v28_compact_test_bound (g : ℝ → ℂ) (n : ℕ) (x : ℝ) :
     ‖v28CompactTest g n x‖ ≤ 1 := by
   by_cases hx : x ∈ Icc (-(n : ℝ)) (n : ℝ)
   · simpa [v28CompactTest, Set.indicator_of_mem hx] using v28_test_phase_bound (g x)
-  · simp [v28CompactTest, Set.indicator_of_not_mem hx]
+  · simp [v28CompactTest, Set.indicator_of_notMem hx]
 
 theorem v28_compact_test_measurable (g : ℝ → ℂ) (hg : Measurable g) (n : ℕ) :
     Measurable (v28CompactTest g n) := by
@@ -46,14 +46,14 @@ theorem v28_compact_test_measurable (g : ℝ → ℂ) (hg : Measurable g) (n : �
 
 theorem v28_compact_test_zero (g : ℝ → ℂ) (n : ℕ) (x : ℝ)
     (hx : x ∉ Icc (-(n : ℝ)) (n : ℝ)) : v28CompactTest g n x = 0 := by
-  simp [v28CompactTest, Set.indicator_of_not_mem hx]
+  simp [v28CompactTest, Set.indicator_of_notMem hx]
 
 theorem v28_compact_test_pair (g : ℝ → ℂ) (n : ℕ) (x : ℝ) :
     v28CompactTest g n x * g x =
       (Icc (-(n : ℝ)) (n : ℝ)).indicator (fun x => (‖g x‖ : ℂ)) x := by
   by_cases hx : x ∈ Icc (-(n : ℝ)) (n : ℝ)
   · simpa [v28CompactTest, Set.indicator_of_mem hx] using v28_test_phase_exact (g x)
-  · simp [v28CompactTest, Set.indicator_of_not_mem hx]
+  · simp [v28CompactTest, Set.indicator_of_notMem hx]
 
 /-- Ordinary L¹ norm is recovered by bounded tests of compact support.
 The cutoff exhaustion is proved, not an assumed norming-functional fact. -/

@@ -50,7 +50,7 @@ theorem v20_bounded_product {I : Type*} [Fintype I]
     (∏ i, |a i|) ≤ H^(Fintype.card I) := by
   classical
   calc
-    _ ≤ ∏ _i : I, H := Finset.prod_le_prod (fun i _ => abs_nonneg (a i)) (fun i _ => ha i)
+    _ ≤ ∏ _i : I, H := Finset.prod_le_prod₀ (fun i _ => abs_nonneg (a i)) (fun i _ => ha i)
     _ = _ := by simp
 
 /-- Actual determinant estimate via the Leibniz expansion, uniform in all

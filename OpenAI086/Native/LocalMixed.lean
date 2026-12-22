@@ -71,7 +71,7 @@ theorem v97_fin4_pair_le (i j : Fin 4) (hij : i ≠ j) (F G : ℝ → ℝ≥0∞
     exact inv_le_one_of_one_le₀ hdist
   calc
     _ ≤ 1 * ((∫⁻ x, F x)*(∫⁻ x, G x)) :=
-      mul_le_mul_right' (by simpa using ENNReal.ofReal_le_ofReal hinv) _
+      _root_.mul_le_mul_left (by simpa using ENNReal.ofReal_le_ofReal hinv) _
     _ = _ := one_mul _
 
 /-- Full reciprocal-exponent polytope, pointwise. For positive quantities
@@ -169,7 +169,7 @@ theorem v97_local_mixed_density (L : V41Lattice) (I : V41Cell)
       have hprod : (∏ k : Fin 4, ‖f k (progressionCoordinate z.1 z.2 k)‖) ≤
           (∏ k, A k)*(u i*u j) := by
         calc
-          _ ≤ ∏ k, A k * (u k)^(a k) := Finset.prod_le_prod (fun k _ => norm_nonneg _)
+          _ ≤ ∏ k, A k * (u k)^(a k) := Finset.prod_le_prod₀ (fun k _ => norm_nonneg _)
             (fun k _ => hdom k _ (hloc k))
           _ = (∏ k, A k)*(∏ k, (u k)^(a k)) := Finset.prod_mul_distrib
           _ ≤ _ := mul_le_mul_of_nonneg_left hmax (Finset.prod_nonneg (fun k _ => hA k))
@@ -193,7 +193,7 @@ theorem v97_local_mixed_density (L : V41Lattice) (I : V41Cell)
           rw [ENNReal.ofReal_mul hD0, ENNReal.ofReal_mul hM0, hterm]
           dsimp [D,M]
           ac_rfl
-        _ ≤ _ := mul_le_mul_left' (Finset.single_le_sum (fun k _ => zero_le (B k z)) hp) _
+        _ ≤ _ := _root_.mul_le_mul_right (Finset.single_le_sum (fun k _ => zero_le (B k z)) hp) _
   have hcount : P.card = 12 := by
     dsimp [P]
     decide
@@ -202,7 +202,7 @@ theorem v97_local_mixed_density (L : V41Lattice) (I : V41Cell)
   have hr0 : r ≠ 0 := (ENNReal.ofReal_pos.mpr (L.scale_pos I.1)).ne'
   have hrfin : r ≠ ⊤ := ENNReal.ofReal_ne_top
   have hsum : (∫⁻ z : ℝ × ℝ, ∑ ij ∈ P, B ij z) ≤ 48*r^2 := by
-    rw [lintegral_finset_sum _ (fun ij _ => (hB ij).aemeasurable)]
+    rw [lintegral_finsetSum _ (fun ij _ => (hB ij).aemeasurable)]
     calc
       _ ≤ ∑ _ij ∈ P, (2*r)^2 := Finset.sum_le_sum hpair
       _ = _ := by simp [hcount, pow_two, mul_assoc]; ring
@@ -212,10 +212,10 @@ theorem v97_local_mixed_density (L : V41Lattice) (I : V41Cell)
   change r⁻¹^2 * _ ≤ 48*D*M
   calc
     _ ≤ r⁻¹^2 * ∫⁻ z : ℝ × ℝ, D*M*(∑ ij ∈ P, B ij z) :=
-      mul_le_mul_left' (lintegral_mono hpoint) _
+      _root_.mul_le_mul_right (lintegral_mono hpoint) _
     _ = r⁻¹^2 * (D*M*(∫⁻ z : ℝ × ℝ, ∑ ij ∈ P, B ij z)) := by
       rw [lintegral_const_mul' _ _ (ENNReal.mul_ne_top hDfin hMfin)]
-    _ ≤ r⁻¹^2 * (D*M*(48*r^2)) := mul_le_mul_left' (mul_le_mul_left' hsum _) _
+    _ ≤ r⁻¹^2 * (D*M*(48*r^2)) := _root_.mul_le_mul_right (_root_.mul_le_mul_right hsum _) _
     _ = 48*D*M := by
       calc
         _ = (48*D*M)*(r⁻¹^2*r^2) := by ac_rfl
@@ -274,7 +274,7 @@ theorem v97_local_mixed_moments (L : V41Lattice) (I : V41Cell)
       rw [hconst]
       calc
         r = 1*r := (one_mul r).symm
-        _ ≤ 2*r := mul_le_mul_right' (by norm_num) r
+        _ ≤ 2*r := _root_.mul_le_mul_left (by norm_num) r
     · have hp : 0 < a j := lt_of_le_of_ne (ha j).1 (Ne.symm h)
       let Q : ℝ → ℝ≥0∞ := fun x => ENNReal.ofReal ((‖f j x‖ / A j)^((a j)⁻¹))
       have hpoint (x : ℝ) : ENNReal.ofReal (g j x) ≤ 1 + Q x := by

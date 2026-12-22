@@ -1,3 +1,4 @@
+import OpenAI086.Compat
 import OpenAI086.Native.OuterPartition
 import OpenAI086.Native.OuterRescaledCancellation
 import OpenAI086.Native.OuterScaleLimit
@@ -714,7 +715,7 @@ theorem v106_omega_horizon (N k : ℕ) (hk : k ≤ N) (x : ℝ) :
     |outerPartitionJet v97StepJet k x| ≤ 2*Real.exp 2*((k:ℝ)+1)*(6*v106RecipBase N)^k := by
   unfold outerPartitionJet
   calc
-    _ ≤ |v97StepJet k x|+|v97StepJet k (x-1)| := abs_sub _ _
+    _ ≤ |v97StepJet k x|+|v97StepJet k (x-1)| := v24_abs_sub_le _ _
     _ ≤ _ := by linarith [v106_step_horizon N k hk x,v106_step_horizon N k hk (x-1)]
 
 end OpenAI086.Native

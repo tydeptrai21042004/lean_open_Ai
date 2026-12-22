@@ -84,9 +84,9 @@ theorem v39_disjoint_energy {X : Type*} [MeasurableSpace X]
       rw [hs]
       exact hg0 x
   have hf : Integrable (fun x => ∑ i ∈ s, f i x) μ :=
-    integrable_finset_sum _ (fun i hi' => hi i hi')
+    integrable_finsetSum _ (fun i hi' => hi i hi')
   have he := integral_mono hf hg hp
-  rw [integral_finset_sum _ (fun i hi' => hi i hi')] at he
+  rw [integral_finsetSum _ (fun i hi' => hi i hi')] at he
   calc
     _ = ∑ i ∈ s, ∫ x, f i x ∂μ := by
       apply Finset.sum_congr rfl

@@ -91,7 +91,7 @@ theorem v98_moment_of_norm_le (L : V41Lattice) (I : V41Cell)
   rw [lintegral_const_mul _ hm, outer_average_mass]
   change (B ^ p)⁻¹ * (Q*r) ≤ r
   calc
-    _ ≤ (B ^ p)⁻¹ * ((B ^ p)*r) := mul_le_mul_left' (mul_le_mul_right' hQ' r) _
+    _ ≤ (B ^ p)⁻¹ * ((B ^ p)*r) := _root_.mul_le_mul_right (_root_.mul_le_mul_left hQ' r) _
     _ = r := by rw [← mul_assoc, ENNReal.inv_mul_cancel hB0 hBt, one_mul]
 
 /-- V97's continuous mixed estimate now takes finite-exponent eLpNorm
@@ -361,7 +361,7 @@ theorem v99_lemma21_scalar (c0 C0 : ℝ) (hc : 0 < c0) : V41Lemma21Scalar c0 C0 
       ENNReal.ofReal_mul (hA 2).le]
     simp only [hAn]
   rw [hprod] at hh
-  exact hh.trans (mul_le_mul_right' (le_max_right _ _) _)
+  exact hh.trans (_root_.mul_le_mul_left (le_max_right _ _) _)
 
 end OpenAI086.Native
 #print axioms OpenAI086.Native.v99_lemma21_scalar
@@ -399,7 +399,7 @@ theorem v99_lemma21_vector {E : Fin 4 → Type*} [∀ j, NormedAddCommGroup (E j
     unfold v41LocalNorm
     first
     | exact eLpNorm_congr_norm (hnorm j)
-    | exact eLpNorm_congr_norm (Filter.Eventually.of_forall (hnorm j))
+    | exact eLpNorm_congr_norm_ae ((hg j).restrict.smul_measure _) ((hf j).restrict.smul_measure _) (Filter.Eventually.of_forall (hnorm j))
     | apply eLpNorm_congr_enorm; filter_upwards [] with x; rw [← ofReal_norm, ← ofReal_norm, hnorm]
     | exact?
   have h := hscalar L I w g p hw hp hs hg

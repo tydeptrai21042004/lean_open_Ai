@@ -92,7 +92,7 @@ theorem v23820_bounded_density (f : V23814Circle → ℂ) (hf : Measurable f)
           v23820_clip_error (f x) (b x) (hb x)
       _ = ‖(2:ℝ)‖ₑ * eLpNorm (f - (b : V23814Circle → ℂ)) 2 v23814Haar :=
         eLpNorm_const_smul _ _ _ _
-      _ ≤ ‖(2:ℝ)‖ₑ * ENNReal.ofReal (ε/2) := mul_le_mul_left' hbapprox _
+      _ ≤ ‖(2:ℝ)‖ₑ * ENNReal.ofReal (ε/2) := _root_.mul_le_mul_right hbapprox _
       _ = ENNReal.ofReal ε := by
         rw [show ‖(2:ℝ)‖ₑ = ENNReal.ofReal 2 by norm_num,
           ← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 2)]

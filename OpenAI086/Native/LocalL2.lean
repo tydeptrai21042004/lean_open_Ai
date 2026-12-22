@@ -49,7 +49,7 @@ theorem local_L2_square_mass (L : V41Lattice) (I : V41Cell) (c0 C0 : ℝ)
       lintegral_mono hpt
     _ = D * ∫⁻ z : ℝ × ℝ, ∏ j : Fin 4, F j (progressionCoordinate z.1 z.2 j) :=
       lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
-    _ ≤ _ := mul_le_mul_left' h D
+    _ ≤ _ := _root_.mul_le_mul_right h D
 
 /-- Genuine Bochner integrability for measurable inputs with finite local
 square masses; no assumption on joint integrability is used. -/

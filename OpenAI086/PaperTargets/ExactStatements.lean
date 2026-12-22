@@ -82,7 +82,7 @@ def v228CoordinatePartial {d : ℕ} : List (Fin d) → ((Fin d → ℝ) → ℂ)
 compactly supported amplitude. The existing lattice sum is reused. -/
 structure V228Chart where
   d : ℕ
-  λ : ℝ
+  lam : ℝ
   β : ℝ
   θ : Fin d → ℝ
   C : Fin d → Fin d → ℚ
@@ -91,7 +91,7 @@ structure V228Chart where
   phase_norm : ‖phase‖ = 1
 
 def V228Chart.eval (a : V228Chart) (y : ℝ) : ℂ :=
-  a.phase * v116ChartAtom a.λ a.β a.θ (fun i j => (a.C i j : ℝ)) a.χ y
+  a.phase * v116ChartAtom a.lam a.β a.θ (fun i j => (a.C i j : ℝ)) a.χ y
 
 def V228Chart.complexity (a : V228Chart) (c0 H : ℝ) : Prop :=
   Real.exp 2 ≤ H ∧ (a.d : ℝ) ≤ Real.log H ∧
@@ -117,7 +117,7 @@ theorem v228_chart_bound (a : V228Chart) (c0 H : ℝ)
     simpa [v228CoordinatePartial, Real.one_rpow] using hd [] x
   unfold V228Chart.eval
   rw [norm_mul, a.phase_norm, one_mul]
-  exact v116_chart_atom_bound a.λ a.β a.θ _ a.χ H (H^c0)
+  exact v116_chart_atom_bound a.lam a.β a.θ _ a.χ H (H^c0)
     hH0 (Real.rpow_nonneg hH0 _) hs hu y
 
 /-- Lemma 8.5 for arbitrary finite nested sets, with no supplied rank order.
@@ -189,7 +189,7 @@ theorem v229_lemma21_vector (c0 C0 : ℝ) (hc : 0 < c0) :
     unfold v41LocalNorm v228VectorLocalNorm
     first
     | exact eLpNorm_congr_norm (hnorm j)
-    | exact eLpNorm_congr_norm (Filter.Eventually.of_forall (hnorm j))
+    | exact eLpNorm_congr_norm_ae ((hg j).restrict.smul_measure _) ((hf j).restrict.smul_measure _) (Filter.Eventually.of_forall (hnorm j))
     | apply eLpNorm_congr_enorm; filter_upwards [] with x; rw [← ofReal_norm, ← ofReal_norm, hnorm]
   have h := hscalar L I w g p hw hp hs hg
   simp_rw [heq] at h
@@ -213,7 +213,7 @@ theorem v229_CN_regularized_spec (c0 C0 q : ℝ) (hc : 0 < c0) (hq : 2 ≤ q)
     rw [ht, ENNReal.mul_top (ne_of_gt hpos)]
     exact le_top
   · exact (Native.CN_spec_finite_native c0 C0 q hc hq N L S w f hd hw hf ht).trans
-      (mul_le_mul_right' (by simp : v41CN c0 C0 q N ≤ v41CN c0 C0 q N + ε) _)
+      (_root_.mul_le_mul_left (by simp : v41CN c0 C0 q N ≤ v41CN c0 C0 q N + ε) _)
 
 /-- The original uniform local estimate written directly on every
 finite depth range, with a finite constant independent of depth. -/
@@ -235,7 +235,7 @@ theorem v229_uniform_local_iff (c0 C0 : ℝ) (hc : 0 < c0) :
     intro N L S w f hd hw hf
     have h := v229_CN_regularized_spec c0 C0 q hc (le_of_lt hq) N 1
       (by norm_num) L S w f hd hw hf
-    exact h.trans (mul_le_mul_right' (add_le_add_right (hN N) 1) _)
+    exact h.trans (_root_.mul_le_mul_left (add_le_add_left (hN N) 1) _)
   · rintro ⟨q, hq, hq3, C, hC, h⟩
     refine ⟨q, hq, hq3, C, hC, ?_⟩
     intro N
@@ -423,7 +423,7 @@ theorem v230_masked_refit_unique {Ω : Type*} [MeasurableSpace Ω] {n : ℕ}
     by_cases hi : i ∈ A
     · simpa [v230SupportedCoeff, hi] using congrFun hcoeff i
     · exact (he.1 i hi).trans (hd i hi).symm
-  simpa only [ae_const] using hpoint
+  simpa only [Filter.eventually_const] using hpoint
 
 
 /-- Physical residual identity on each active label, with inactive labels

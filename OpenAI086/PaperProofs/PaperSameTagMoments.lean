@@ -14,8 +14,8 @@ theorem v27_integer_carry (l : ℤ) (u t : ℝ) (n0 n1 nl : ℤ) :
   ring
 
 /-- The common ordinary quadratic factor cancels on all four slots. -/
-theorem v27_common_quadratic (x t λ : ℝ) :
-    -(λ*x^2)+3*λ*(x+t)^2-3*λ*(x+2*t)^2+λ*(x+3*t)^2 = 0 := by ring
+theorem v27_common_quadratic (x t lam : ℝ) :
+    -(lam*x^2)+3*lam*(x+t)^2-3*lam*(x+2*t)^2+lam*(x+3*t)^2 = 0 := by ring
 
 /-- With the residual moment bounded by M, the separated test costs at
 most M times the product of the two spectator Bessel norms. -/

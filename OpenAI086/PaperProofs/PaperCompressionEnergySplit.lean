@@ -107,8 +107,8 @@ theorem v38_integrated_representative_energy {Ω K : Type*} [MeasurableSpace Ω]
     have hy' := mul_le_mul_of_nonneg_left hy hc
     change (∑ k, p k x) ≤ c*f x*M x+(∑ k, (g k x)^2)/2+L*(f x)^2/2 at h
     linarith
-  have hsumg : Integrable (fun x => ∑ k, (g k x)^2) μ := integrable_finset_sum _ (fun k _ => hgi k)
-  have hsump : Integrable (fun x => ∑ k, p k x) μ := integrable_finset_sum _ (fun k _ => hpi k)
+  have hsumg : Integrable (fun x => ∑ k, (g k x)^2) μ := integrable_finsetSum _ (fun k _ => hgi k)
+  have hsump : Integrable (fun x => ∑ k, p k x) μ := integrable_finsetSum _ (fun k _ => hpi k)
   have hir : Integrable (fun x => c*(f x)^2+c/4*(M x)^2+
       (∑ k, (g k x)^2)/2+L/2*(f x)^2) μ := by
     have h := (((hfi.const_mul c).add (hMi.const_mul (c/4))).add
@@ -116,7 +116,7 @@ theorem v38_integrated_representative_energy {Ω K : Type*} [MeasurableSpace Ω]
     convert h using 1 <;> ext x <;> ring
   have hi := integral_mono hsump hir hpoint
   have hleft : (∫ x, ∑ k, p k x ∂μ) = S := by
-    rw [integral_finset_sum _ (fun k _ => hpi k)]
+    rw [integral_finsetSum _ (fun k _ => hpi k)]
     exact Finset.sum_congr rfl (fun k _ => hmoment k)
   have hright : (∫ x, c*(f x)^2+c/4*(M x)^2+
       (∑ k, (g k x)^2)/2+L/2*(f x)^2 ∂μ) = c*F+c/4*A+S/2+L/2*F := by
@@ -126,7 +126,7 @@ theorem v38_integrated_representative_energy {Ω K : Type*} [MeasurableSpace Ω]
       integral_add ((hfi.const_mul c).add (hMi.const_mul (c/4))) hd,
       integral_add (hfi.const_mul c) (hMi.const_mul (c/4)),
       integral_const_mul, integral_const_mul, integral_const_mul,
-      integral_div, integral_finset_sum _ (fun k _ => hgi k)] <;> rfl
+      integral_div, integral_finsetSum _ (fun k _ => hgi k)] <;> rfl
   rw [hleft, hright] at hi
   have hh : A ≤ 4*F := hmax
   have hm := mul_le_mul_of_nonneg_left hh (show 0 ≤ c/4 by positivity)

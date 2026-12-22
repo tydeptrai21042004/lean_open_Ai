@@ -130,7 +130,7 @@ theorem v23827_real_harmonic (M : ℝ) (hM : 1 ≤ M) :
     linarith
   have hpos : (0:ℝ) < (⌊M⌋₊ : ℕ) := by exact_mod_cast (show 0 < ⌊M⌋₊ by omega)
   have hle : (⌊M⌋₊ : ℝ) ≤ M := Nat.floor_le (by positivity)
-  exact (v23827_harmonic_log _ hn).trans (add_le_add_left (Real.log_le_log hpos hle) 1)
+  exact (v23827_harmonic_log _ hn).trans (add_le_add_right (Real.log_le_log hpos hle) 1)
 
 /-- Manuscript formulation including a real cardinality cap M, not merely
 an integer cap. The floor in the denominator sum is exactly the paper's H_M. -/

@@ -107,7 +107,7 @@ theorem ordered_error_budget_of_contractions {R : Type*} [NormedRing R]
             nlinarith
         _ ≤ ‖p.1 - p.2‖ +
             (ps.map (fun q => ‖q.1 - q.2‖)).sum :=
-              add_le_add_left hsuffix _
+              add_le_add_right hsuffix _
 
 /-- Noncommutative contraction perturbation, with no exponential-in-m
 loss and no assumption that different factors commute. -/
