@@ -26,7 +26,7 @@ structure V116ProgressionData (d : ℕ) where
   μ : ℝ
   ν : ℝ
   Q : ℝ
-  Σ : ℝ
+  Sig : ℝ
   sideBudget : ℤ → ℝ
 
 noncomputable def V116ProgressionData.radius {d : ℕ} (D : V116ProgressionData d) (s : ℤ) : ℝ :=
@@ -84,7 +84,7 @@ structure V116SparseHypotheses {d : ℕ} (D : V116ProgressionData d) (Cres : ℝ
   separated : ∀ i ∈ D.core, ∀ s ∈ D.scales, ∀ t ∈ D.scales,
     ∀ a ∈ D.tuples s, ∀ b ∈ D.tuples t, a i ≠ b i →
       ∀ n : Fin d → ℤ, v116ShiftBound n D.Q →
-        D.Σ * max (D.radius s) (D.radius t) < |a i-b i+v116Shift n D.zeta|
+        D.Sig * max (D.radius s) (D.radius t) < |a i-b i+v116Shift n D.zeta|
   annular : ∀ s ∈ D.scales, ∀ a ∈ D.tuples s,
     ∀ T : Finset V116Role, T ⊆ D.core → T.card = 3 → ∀ l : V116Role, l ∉ T →
       ∃ n : Fin d → ℤ, v116ShiftBound n D.B ∧
@@ -95,7 +95,7 @@ structure V116SparseHypotheses {d : ℕ} (D : V116ProgressionData d) (Cres : ℝ
       ¬ (D.μ * D.radius s / gap ≤ |v116Shift n D.zeta| ∧
         |v116Shift n D.zeta| ≤ gap*D.ν*D.radius s)
   shift_reserve : Cres*((d:ℝ)+1)^2*D.B ≤ D.Q
-  separation_reserve : Cres*((d:ℝ)+1)^2*D.ν ≤ D.Σ
+  separation_reserve : Cres*((d:ℝ)+1)^2*D.ν ≤ D.Sig
 
 noncomputable def v116SparseLog {d : ℕ} (D : V116ProgressionData d) : ℝ :=
   1 + Real.log (2+((d:ℝ)+1)^2*D.ν/D.μ)/Real.log 2

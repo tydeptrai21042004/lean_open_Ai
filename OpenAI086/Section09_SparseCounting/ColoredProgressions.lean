@@ -1,3 +1,4 @@
+import OpenAI086.Compat
 import OpenAI086.Section09_SparseCounting.ProgressionData
 import OpenAI086.PaperProofs.PaperSparseColoredWalks
 import OpenAI086.Versioned.PaperV54GreedyBlocks
@@ -145,9 +146,9 @@ theorem v117_four_shift_bound {d : ℕ} (n1 n2 n3 n4 : Fin d → ℤ) (B : ℝ)
     v116ShiftBound (fun i => n1 i-n2 i+n3 i-n4 i) (4*B) := by
   intro i
   simp only [Int.cast_sub, Int.cast_add]
-  have h12 := abs_sub (n1 i:ℝ) (n2 i:ℝ)
-  have h123 := abs_add ((n1 i:ℝ)-(n2 i:ℝ)) (n3 i:ℝ)
-  have h1234 := abs_sub ((n1 i:ℝ)-(n2 i:ℝ)+(n3 i:ℝ)) (n4 i:ℝ)
+  have h12 := v24_abs_sub_le (n1 i:ℝ) (n2 i:ℝ)
+  have h123 := abs_add_le ((n1 i:ℝ)-(n2 i:ℝ)) (n3 i:ℝ)
+  have h1234 := v24_abs_sub_le ((n1 i:ℝ)-(n2 i:ℝ)+(n3 i:ℝ)) (n4 i:ℝ)
   linarith [h1 i,h2 i,h3 i,h4 i]
 
 /-- Two occurrences with identical ordered four colors have close
@@ -158,7 +159,7 @@ theorem v117_same_color_difference (A C q x y sx sy ex ey W : ℝ)
     (hex : |ex| ≤ W) (hey : |ey| ≤ W) :
     |A*(x-y)+36*(sx-sy)| ≤ 2*W := by
   rw [show A*(x-y)+36*(sx-sy)=ex-ey by linear_combination hx-hy]
-  linarith [abs_sub ex ey]
+  linarith [v24_abs_sub_le ex ey]
 
 
 /-- The simple graph's edge set, as a finite set of pairs of actual

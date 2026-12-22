@@ -1,3 +1,4 @@
+import OpenAI086.Compat
 import OpenAI086.Section09_SparseCounting.KeyGeometry
 import OpenAI086.PaperProofs.PaperHeightScalarAssembly
 
@@ -22,14 +23,14 @@ structure V210FrequencyTests {d : ℕ} (D : V116ProgressionData d) : Prop where
   separated : ∀ i ∈ D.core, ∀ s ∈ D.scales, ∀ t ∈ D.scales,
     ∀ a ∈ D.tuples s, ∀ b ∈ D.tuples t, a i ≠ b i →
       ∀ n : Fin d → ℤ, v116ShiftBound n D.Q →
-        D.Σ * max (D.radius s) (D.radius t) < |a i-b i+v116Shift n D.zeta|
+        D.Sig * max (D.radius s) (D.radius t) < |a i-b i+v116Shift n D.zeta|
   annular : ∀ s ∈ D.scales, ∀ a ∈ D.tuples s,
     ∀ T : Finset V116Role, T ⊆ D.core → T.card = 3 → ∀ l : V116Role, l ∉ T →
       ∃ n : Fin d → ℤ, v116ShiftBound n D.B ∧
         D.μ * D.radius s ≤ |(∑ i ∈ T, ((i.val:ℝ)-(l.val:ℝ))*a i) + 36*v116Shift n D.zeta| ∧
         |(∑ i ∈ T, ((i.val:ℝ)-(l.val:ℝ))*a i) + 36*v116Shift n D.zeta| ≤ D.ν * D.radius s
   shift_margin : 72 * D.B ≤ D.Q
-  separation_margin : 2 * D.ν ≤ D.Σ
+  separation_margin : 2 * D.ν ≤ D.Sig
 
 theorem v210_radius_positive {d : ℕ} (D : V116ProgressionData d)
     (H : V210FrequencyTests D) (s : ℤ) : 0 < D.radius s := by
@@ -84,7 +85,7 @@ theorem v210_pair_unique {d : ℕ} (D : V116ProgressionData d)
       intro x
       have hmR : |(m:ℝ)| ≤ 6 := by exact_mod_cast hm
       have hdiff : |(u x:ℝ)-(v x:ℝ)| ≤ 2*D.B := by
-        have h := abs_sub (u x:ℝ) (v x:ℝ)
+        have h := v24_abs_sub_le (u x:ℝ) (v x:ℝ)
         linarith [hu x,hv x]
       have hm6 : |(6:ℝ)*(m:ℝ)| ≤ 36 := by
         rw [abs_mul]
@@ -115,7 +116,7 @@ theorem v210_pair_unique {d : ℕ} (D : V116ProgressionData d)
       have hν : 0 ≤ D.ν := by linarith [H.nu_ge]
       have h1 := mul_le_mul_of_nonneg_left (le_max_left (D.radius s) (D.radius t)) hν
       have h2 := mul_le_mul_of_nonneg_left (le_max_right (D.radius s) (D.radius t)) hν
-      linarith [abs_sub A B]
+      linarith [v24_abs_sub_le A B]
     by_contra hne
     have hsep := H.separated k hk s hs t ht a ha b hb hne n hn
     have hR : 0 ≤ max (D.radius s) (D.radius t) := (v210_radius_positive D H s).le.trans (le_max_left _ _)
@@ -169,7 +170,7 @@ theorem v210_pair_occurs {d : ℕ} (D : V116ProgressionData d)
     have hc : ({i,j} : Finset V116Role).card < D.core.card := by
       have h2 : ({i,j} : Finset V116Role).card = 2 := by simp [hij]
       rcases H.core_card with h | h <;> omega
-    obtain ⟨k,hk,hkn⟩ := Finset.exists_mem_not_mem_of_card_lt_card hc
+    obtain ⟨k,hk,hkn⟩ := Finset.exists_mem_notMem_of_card_lt_card hc
     have hki : k ≠ i := by intro h; apply hkn; simp [h]
     have hkj : k ≠ j := by intro h; apply hkn; simp [h]
     let T : Finset V116Role := {i,j,k}
@@ -223,14 +224,14 @@ theorem v210_sparse_hypotheses {d : ℕ} (D : V116ProgressionData d) (H : V210Fr
       ∀ a ∈ D.labels i, (v116LabelIncidence D i a s:ℝ) ≤ D.sideBudget s)
     (hgap : ∀ s ∈ D.scales, (D.tuples s).Nonempty → ∀ n : Fin d → ℤ, v116ShiftBound n D.Q →
       ¬ (D.μ * D.radius s / 1000 ≤ |v116Shift n D.zeta| ∧ |v116Shift n D.zeta| ≤ 1000*D.ν*D.radius s))
-    (hQ : Cres*((d:ℝ)+1)^2*D.B ≤ D.Q) (hΣ : Cres*((d:ℝ)+1)^2*D.ν ≤ D.Σ) :
+    (hQ : Cres*((d:ℝ)+1)^2*D.B ≤ D.Q) (hSig : Cres*((d:ℝ)+1)^2*D.ν ≤ D.Sig) :
     V116SparseHypotheses D Cres 1000 := by
   refine { core_card := H.core_card, radius_pos := H.radius_pos, M_ge := hM,
     L_ge := (le_max_left _ _).trans hL, B_ge := H.B_ge, mu_pos := H.mu_pos,
     mu_le := H.mu_le, nu_ge := H.nu_ge, label_bound := hlabel, tuple_labels := H.tuple_labels,
     pair_unique := ?_, pair_occurs := ?_, side_nonneg := hside0, side_sum := hside,
     side_incidence := hinc, separated := H.separated, annular := H.annular,
-    pure_shift_gap := hgap, shift_reserve := hQ, separation_reserve := hΣ }
+    pure_shift_gap := hgap, shift_reserve := hQ, separation_reserve := hSig }
   · intro i hi j hj hij s hs t ht a ha b hb
     exact v210_pair_unique D H i j hi hj hij s t hs ht a b ha hb
   · intro i hi j hj hij x y

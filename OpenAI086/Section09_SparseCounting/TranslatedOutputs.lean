@@ -26,7 +26,7 @@ theorem v201_same_translator_label {d : ℕ} (D : V116ProgressionData d) (Cres g
     (i : V116Role) (hi : i ∈ D.core) (a p h : ℝ) (hh : 0 ≤ h)
     (N K j : ℤ) (A E : ℝ)
     (hA : (((j+j)*N:ℤ):ℝ) ≤ A) (hE : h*(((j+j)*K:ℤ):ℝ) ≤ E)
-    (hQ : 6*A ≤ D.Q) (hΣ : E ≤ D.Σ*max (D.radius s) (D.radius t))
+    (hQ : 6*A ≤ D.Q) (hSig : E ≤ D.Sig*max (D.radius s) (D.radius t))
     (h1 : a+f i-p ∈ v127PaperU D.zeta h N K j)
     (h2 : a+g i-p ∈ v127PaperU D.zeta h N K j) : f i = g i := by
   by_contra hne
@@ -47,7 +47,7 @@ theorem v201_same_translator_label {d : ℕ} (D : V116ProgressionData d) (Cres g
     ring
   have hs' := H.separated i hi s hs t ht f hf g hg hne m hm
   rw [show f i-g i+v116Shift m D.zeta=u by rw [hshift]; linarith only [he]] at hs'
-  exact (not_lt_of_ge (hu.trans hΣ)) hs'
+  exact (not_lt_of_ge (hu.trans hSig)) hs'
 
 /-- Absolute value of each progression coefficient, independent of the
 role choices. -/

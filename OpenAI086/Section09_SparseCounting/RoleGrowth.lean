@@ -58,13 +58,13 @@ theorem v202_role_growth {d : ℕ} (D : V116ProgressionData d) (Cres : ℝ)
   have hn : 0 ≤ N := (v202_N_bounds D.B HD.B_ge).1
   have hk : 0 ≤ K := (v202_K_bounds h D.ν Ri hh HD.nu_ge hRi hsmall).1
   let w : Fin (d+1) → ℤ := Fin.cases K (fun _ : Fin d => N)
-  let λ : Fin (d+1) → ℝ := Fin.cases h (fun u : Fin d => 6*D.zeta u)
+  let lam : Fin (d+1) → ℝ := Fin.cases h (fun u : Fin d => 6*D.zeta u)
   have hw : ∀ u, 0 ≤ w u := by
     intro u
     refine Fin.cases ?_ (fun v => ?_) u
     · exact hk
     · exact hn
-  obtain ⟨H,hH,hHcap,hgrowth⟩ := v127_paper_small_growth w λ hw
+  obtain ⟨H,hH,hHcap,hgrowth⟩ := v127_paper_small_growth w lam hw
   have hJ0 : 0 ≤ (H:ℤ)+(H:ℤ) := by positivity
   have hN0 : 0 ≤ (N:ℝ) := by exact_mod_cast hn
   have hK0 : 0 ≤ (K:ℝ) := by exact_mod_cast hk
@@ -77,15 +77,15 @@ theorem v202_role_growth {d : ℕ} (D : V116ProgressionData d) (Cres : ℝ)
   have hk2 : h*((((H:ℤ)+(H:ℤ))*K:ℤ):ℝ) ≤ E := by
     push_cast at hk4 ⊢
     nlinarith only [hk4,show 0 ≤ h*(H:ℝ)*(K:ℝ) by positivity]
-  obtain ⟨_,hE0,hΣ,hQ,_,_,herr⟩ := v202_shared_reserves D Cres gap HD hC R Rf hR (hRi.le.trans hiR) hfuture
+  obtain ⟨_,hE0,hSig,hQ,_,_,herr⟩ := v202_shared_reserves D Cres gap HD hC R Rf hR (hRi.le.trans hiR) hfuture
   change 6*A ≤ D.Q at hQ
   change 0 ≤ E at hE0
-  change 2*(2*D.ν*R+6*E)+E ≤ D.Σ*R at herr
-  have hE : E ≤ D.Σ*R := by nlinarith only [herr,hE0,show 0 ≤ D.ν*R by positivity]
+  change 2*(2*D.ν*R+6*E)+E ≤ D.Sig*R at herr
+  have hE : E ≤ D.Sig*R := by nlinarith only [herr,hE0,show 0 ≤ D.ν*R by positivity]
   have hsep : ∀ a ∈ anchors, ∀ b ∈ anchors, a ≠ b →
-      a-b ∉ v127U w λ ((H:ℤ)+(H:ℤ)) := by
+      a-b ∉ v127U w lam ((H:ℤ)+(H:ℤ)) := by
     intro a ha b hb hab
-    exact v200_anchor_reserve D Cres gap HD S hS i hi R h hRanchor hΣ hh.le N K H
+    exact v200_anchor_reserve D Cres gap HD S hS i hi R h hRanchor hSig hh.le N K H
       (by nlinarith only [hn2,hQ]) (hk2.trans hE) a b ha hb hab
   have hcount := v136_anchor_count D Cres HD i j hi hj hij S hS ρ hmass
   change ρ*D.M/(8*D.L) ≤ (anchors.card:ℝ) at hcount
@@ -102,7 +102,7 @@ theorem v202_role_growth {d : ℕ} (D : V116ProgressionData d) (Cres : ℝ)
     rw [he] at hprod
     linarith only [hP,hprod]
   obtain ⟨X,Y,hX,_,hY,hYM,hYdiff,hg,hcov⟩ :=
-    v139_actual_sumset_covers w λ H anchors B P D.M r hM hr ha hAM (by positivity) hw
+    v139_actual_sumset_covers w lam H anchors B P D.M r hM hr ha hAM (by positivity) hw
       hAB hsep hcover hgrowth hfactor
   obtain ⟨P2,_,hP2,hcov2⟩ := hcov 2
   refine ⟨(H:ℤ)+(H:ℤ),X,Y,P2,hJ0,hn,hk,?_,?_,hX,hY,hYM,hYdiff,hg 3,hP2,hcov2⟩

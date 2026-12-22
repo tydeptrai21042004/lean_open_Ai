@@ -26,7 +26,7 @@ structure V147GridBudget {d : ℕ} (D : V116ProgressionData d) (h : ℝ) : Prop 
   positive : 0 < h
   injective_margin : ∀ i ∈ D.core, ∀ a ∈ D.labels i, ∀ b ∈ D.labels i,
     a ≠ b → 12*h < |a-b|
-  separation : ∀ s ∈ D.scales, (12+6*(d:ℝ)*D.Q)*h ≤ D.Σ*D.radius s/2
+  separation : ∀ s ∈ D.scales, (12+6*(d:ℝ)*D.Q)*h ≤ D.Sig*D.radius s/2
   annular : ∀ s ∈ D.scales, (54+216*(d:ℝ)*D.B)*h ≤ D.μ*D.radius s/2
   gap : ∀ s ∈ D.scales, 6*(d:ℝ)*D.Q*h ≤ D.μ*D.radius s/1000
 
@@ -50,10 +50,10 @@ theorem v147_grid_exists {d : ℕ} (D : V116ProgressionData d) (Cres : ℝ)
     have hp := H.radius_pos
     positivity)
   have hQ : 0 ≤ D.Q := le_trans (by have hb := H.B_ge; positivity) H.shift_reserve
-  have hΣ : 0 < D.Σ := lt_of_lt_of_le (by have hn := H.nu_ge; positivity) H.separation_reserve
+  have hSig : 0 < D.Sig := lt_of_lt_of_le (by have hn := H.nu_ge; positivity) H.separation_reserve
   let K : ℝ := 1+12+6*(d:ℝ)*D.Q+54+216*(d:ℝ)*D.B
   have hK : 0 < K := by dsimp [K]; have hb := H.B_ge; positivity
-  let m := min (D.Σ*r/2) (D.μ*r/1000)
+  let m := min (D.Sig*r/2) (D.μ*r/1000)
   have hm : 0 < m := lt_min (by positivity) (by have hp := H.mu_pos; positivity)
   let h := min (e/24) (m/K)
   have hh : 0 < h := lt_min (by positivity) (div_pos hm hK)
@@ -79,8 +79,8 @@ theorem v147_grid_exists {d : ℕ} (D : V116ProgressionData d) (Cres : ℝ)
     calc
       _ ≤ K*h := mul_le_mul_of_nonneg_right h1 hh.le
       _ ≤ m := hKh
-      _ ≤ D.Σ*r/2 := min_le_left _ _
-      _ ≤ _ := by nlinarith [mul_le_mul_of_nonneg_left (hrS s hs) hΣ.le]
+      _ ≤ D.Sig*r/2 := min_le_left _ _
+      _ ≤ _ := by nlinarith [mul_le_mul_of_nonneg_left (hrS s hs) hSig.le]
   · intro s hs
     have hmu := H.mu_pos
     calc
@@ -126,12 +126,12 @@ theorem v147_annular_error {d : ℕ} (D : V116ProgressionData d) (h : ℝ) (hh :
       36*(v116Shift n (fun j => v123Round h (D.zeta j))-v116Shift n D.zeta) by
         simp only [mul_sub,Finset.sum_sub_distrib]; ring]
   calc
-    _ ≤ _ := abs_add _ _
+    _ ≤ _ := abs_add_le _ _
     _ ≤ 54*h+36*((d:ℝ)*D.B*(6*h)) := by rw [abs_mul,abs_of_nonneg (by norm_num : 0 ≤ (36:ℝ))]; linarith
     _ = _ := by ring
 
 noncomputable def v147GridData {d : ℕ} (D : V116ProgressionData d) (h : ℝ) : V116ProgressionData d :=
-  {v132RoundedData D h with μ := D.μ/2, ν := 2*D.ν, Σ := D.Σ/2}
+  {v132RoundedData D h with μ := D.μ/2, ν := 2*D.ν, Sig := D.Sig/2}
 
 /-- Every rounded pair occurrence comes from the corresponding original pair. -/
 theorem v147_pair_occurrences {d : ℕ} (D : V116ProgressionData d) (Cres h : ℝ)
@@ -200,7 +200,7 @@ theorem v147_grid_hypotheses {d : ℕ} (D : V116ProgressionData d) (Cres h : ℝ
   classical
   have hinj := fun j hj => v132_round_injective (D.labels j) h G.positive (G.injective_margin j hj)
   have hQ : 0 ≤ D.Q := le_trans (by have hb := H.B_ge; positivity) H.shift_reserve
-  have hΣ : 0 < D.Σ := lt_of_lt_of_le (by have hn := H.nu_ge; positivity) H.separation_reserve
+  have hSig : 0 < D.Sig := lt_of_lt_of_le (by have hn := H.nu_ge; positivity) H.separation_reserve
   have hB : 0 ≤ D.B := by linarith [H.B_ge]
   have hμν := H.mu_le.trans H.nu_ge
   have hr (s : ℤ) : 0 < D.radius s := by
@@ -255,12 +255,12 @@ theorem v147_grid_hypotheses {d : ℕ} (D : V116ProgressionData d) (Cres h : ℝ
       hQ (by have hh := G.positive; positivity) hn (fun j => v123_round_error h (D.zeta j) G.positive)
     have hR : 0 < max (D.radius s) (D.radius t) := (hr s).trans_le (le_max_left _ _)
     have hbud := G.separation s hs
-    have hbud' : 2*(6*h)+(d:ℝ)*D.Q*(6*h) ≤ D.Σ*max (D.radius s) (D.radius t)/2 := by
-      have hh := mul_le_mul_of_nonneg_left (le_max_left (D.radius s) (D.radius t)) hΣ.le
+    have hbud' : 2*(6*h)+(d:ℝ)*D.Q*(6*h) ≤ D.Sig*max (D.radius s) (D.radius t)/2 := by
+      have hh := mul_le_mul_of_nonneg_left (le_max_left (D.radius s) (D.radius t)) hSig.le
       nlinarith only [hbud,hh]
     exact v123_separation_margin (u i) (v123Round h (u i)) (v116Shift n D.zeta)
-      (v116Shift n (fun j => v123Round h (D.zeta j))) (v i) (v123Round h (v i)) D.Σ
-      (max (D.radius s) (D.radius t)) (6*h) ((d:ℝ)*D.Q*(6*h)) hΣ hR
+      (v116Shift n (fun j => v123Round h (D.zeta j))) (v i) (v123Round h (v i)) D.Sig
+      (max (D.radius s) (D.radius t)) (6*h) ((d:ℝ)*D.Q*(6*h)) hSig hR
       (v123_round_error h (u i) G.positive) (v123_round_error h (v i) G.positive) hsh hsep hbud'
   · intro s hs a ha T hT hcard l hl
     obtain ⟨u,hu,rfl⟩ := Finset.mem_image.mp (show a ∈ (D.tuples s).image (v132RoundedTuple h) from ha)
@@ -284,7 +284,7 @@ theorem v147_grid_hypotheses {d : ℕ} (D : V116ProgressionData d) (Cres h : ℝ
     have ht := H.shift_reserve
     have hn : 0 ≤ Cres*((d:ℝ)+1)^2*D.B := by positivity
     nlinarith only [ht,hn]
-  · change Cres/4*((d:ℝ)+1)^2*(2*D.ν) ≤ D.Σ/2
+  · change Cres/4*((d:ℝ)+1)^2*(2*D.ν) ≤ D.Sig/2
     nlinarith only [H.separation_reserve]
 
 end OpenAI086

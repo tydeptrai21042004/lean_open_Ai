@@ -156,7 +156,7 @@ theorem v203_actual_block_order {d : ℕ} (D : V116ProgressionData d) (α δ : �
   classical
   apply v203_flatten_block_order
   rw [v117_counting_blocks_flatten]
-  exact v203_strict_of_sorted _ (Finset.sort_sorted _ _) (Finset.sort_nodup _ _)
+  exact v203_strict_of_sorted _ (Finset.pairwise_sort _ _) (Finset.sort_nodup _ _)
 
 noncomputable def v203BlockSets {d : ℕ} (D : V116ProgressionData d) (α δ : ℝ)
     (b : Fin (v117CountingBlocks D α δ).length) : Finset ℤ :=

@@ -248,7 +248,7 @@ theorem v23833_full_max_weak [MeasurableSpace Ω] [Fintype Cell]
     (by exact_mod_cast hT) (by simp) hm hlam (by
       intro i hi
       have ht : (T : ℝ≥0∞) ≤ (a i : ℝ≥0∞) := by exact_mod_cast hi.1.2.le
-      exact (mul_le_mul_right' ht (μ (J i))).trans (havg i hi.1.1))
+      exact (_root_.mul_le_mul_left ht (μ (J i))).trans (havg i hi.1.1))
   calc
     _ ≤ μ (⋃ i ∈ B, J i) := measure_mono hcov
     _ ≤ ∑ i ∈ B, μ (J i) := by

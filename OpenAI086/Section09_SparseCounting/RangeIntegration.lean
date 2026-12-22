@@ -86,15 +86,15 @@ reserved separation at the minimum first-range radius. -/
 theorem v136_anchor_separated {d : ℕ} (D : V116ProgressionData d) (Cres : ℝ)
     (H : V116SparseHypotheses D Cres gap) (S : Finset ℤ) (hS : S ⊆ D.scales)
     (i : V116Role) (hi : i ∈ D.core) (R : ℝ) (hR : ∀ s ∈ S, R ≤ D.radius s)
-    (hΣ : 0 ≤ D.Σ) (a b : ℝ) (ha : a ∈ v136Anchors D S i) (hb : b ∈ v136Anchors D S i)
+    (hSig : 0 ≤ D.Sig) (a b : ℝ) (ha : a ∈ v136Anchors D S i) (hb : b ∈ v136Anchors D S i)
     (hne : a ≠ b) (n : Fin d → ℤ) (hn : v116ShiftBound n D.Q) :
-    D.Σ*R < |a-b+v116Shift n D.zeta| := by
+    D.Sig*R < |a-b+v116Shift n D.zeta| := by
   obtain ⟨s,hs,u,hu,heu⟩ := (v136_anchor_mem D S i a).mp ha
   obtain ⟨t,ht,v,hv,hev⟩ := (v136_anchor_mem D S i b).mp hb
   have hne' : u i ≠ v i := by simpa [heu,hev] using hne
   have hsep := H.separated i hi s (hS hs) t (hS ht) u hu v hv hne' n hn
   rw [heu,hev] at hsep
-  exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left ((hR s hs).trans (le_max_left _ _)) hΣ) hsep
+  exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left ((hR s hs).trans (le_max_left _ _)) hSig) hsep
 
 /-- Distinct last-range actual tuples. Pair uniqueness implies their
 number is exactly the size of the union of pair images, and every
@@ -127,7 +127,7 @@ theorem v142_same_translator_excluded {d : ℕ} (D : V116ProgressionData d) (Cre
     (i : V116Role) (hi : i ∈ D.core) (hne : f i ≠ g i)
     (a : ℝ) (n : Fin d → ℤ) (u : ℝ) (hn : v116ShiftBound n D.Q)
     (hbox : (a+f i)-(a+g i)= -v116Shift n D.zeta+u)
-    (hu : |u| ≤ D.Σ*max (D.radius s) (D.radius t)) : False := by
+    (hu : |u| ≤ D.Sig*max (D.radius s) (D.radius t)) : False := by
   have he : f i-g i+v116Shift n D.zeta=u := by linarith
   have hh := H.separated i hi s hs t ht f hf g hg hne n hn
   rw [he] at hh

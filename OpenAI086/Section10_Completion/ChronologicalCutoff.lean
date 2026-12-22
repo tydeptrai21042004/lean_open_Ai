@@ -43,7 +43,7 @@ theorem v232_remainder_integrable (w : ℝ → ℝ → ℂ) (f : Fin 4 → ℝ �
     Integrable (v216PhysicalRemainder w f slot d n) (volume : Measure (ℝ × ℝ)) := by
   have hs : Integrable (fun z : ℝ × ℝ => ∑ t ∈ Finset.range n,
       ∑ u ∈ Finset.range t, v216PhysicalPair w f slot d t u z) volume :=
-    integrable_finset_sum _ (fun t ht => integrable_finset_sum _ (fun u hu =>
+    integrable_finsetSum _ (fun t ht => integrable_finsetSum _ (fun u hu =>
       hp t (Finset.mem_range.mp ht) u (Finset.mem_range.mp hu)))
   have he : v216PhysicalRemainder w f slot d n =
       fun z => Native.localIntegrand w f z - ∑ t ∈ Finset.range n,
@@ -119,8 +119,8 @@ theorem v232_terminal_integral_five (L : V41Lattice) (I : V41Cell)
     (fun z => Native.localIntegrand (w I) (v232TerminalResidual f slot (d I) n) z +
       ∑ i : Fin 4, Native.localIntegrand (w I) (v232TerminalOne f slot (d I) n i) z) from
         funext (v232_terminal_integrand_five (w I) f slot (d I) n)]
-  rw [integral_add h0 (integrable_finset_sum _ (fun i _ => h1 i)),
-    integral_finset_sum _ (fun i _ => h1 i), mul_add, Finset.mul_sum,
+  rw [integral_add h0 (integrable_finsetSum _ (fun i _ => h1 i)),
+    integral_finsetSum _ (fun i _ => h1 i), mul_add, Finset.mul_sum,
     Native.local_fubini _ _ _ h0]
   congr 1
   apply Finset.sum_congr rfl
@@ -212,7 +212,7 @@ theorem v225_actual_cutoff (L : V41Lattice) (S : Finset V41Cell)
       ∑ t ∈ Finset.range n, ∑ u ∈ Finset.range t, v225TupleIntegral L w f slot d I t u at he
     rw [he]
     apply (norm_add_le _ _).trans
-    apply add_le_add_left
+    apply add_le_add_right
     apply (norm_sum_le _ _).trans
     exact Finset.sum_le_sum (fun t _ => norm_sum_le _ _)
   unfold v219RealLocalSum v225RemainderCost v225TupleCost

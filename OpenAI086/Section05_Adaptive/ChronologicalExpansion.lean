@@ -157,16 +157,16 @@ theorem v216_local_form_expansion (r : ℝ) (w : ℝ → ℝ → ℂ) (f : Fin 4
   congr 1
   have hsum (t : ℕ) (ht : t ∈ Finset.range N) : Integrable
       (fun z : ℝ × ℝ => ∑ u ∈ Finset.range t, v216PhysicalPair w f slot d t u z) volume :=
-    integrable_finset_sum _ (fun u hu => hp t (Finset.mem_range.mp ht) u (Finset.mem_range.mp hu))
+    integrable_finsetSum _ (fun u hu => hp t (Finset.mem_range.mp ht) u (Finset.mem_range.mp hu))
   have hall : Integrable (fun z : ℝ × ℝ => ∑ t ∈ Finset.range N, ∑ u ∈ Finset.range t,
-      v216PhysicalPair w f slot d t u z) volume := integrable_finset_sum _ hsum
+      v216PhysicalPair w f slot d t u z) volume := integrable_finsetSum _ hsum
   rw [show Native.localIntegrand w f = (fun z => v216PhysicalRemainder w f slot d N z +
     ∑ t ∈ Finset.range N, ∑ u ∈ Finset.range t, v216PhysicalPair w f slot d t u z) from
       funext (v216_local_integrand_expansion w f slot d N), integral_add hr hall,
-      integral_finset_sum _ hsum]
+      integral_finsetSum _ hsum]
   congr 1
   apply Finset.sum_congr rfl
   intro t ht
-  exact integral_finset_sum _ (fun u hu => hp t (Finset.mem_range.mp ht) u (Finset.mem_range.mp hu))
+  exact integral_finsetSum _ (fun u hu => hp t (Finset.mem_range.mp ht) u (Finset.mem_range.mp hu))
 
 end OpenAI086

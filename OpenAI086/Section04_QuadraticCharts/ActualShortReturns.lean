@@ -81,7 +81,7 @@ theorem v213_minkowski_coordinate_return {d : ℕ} (v : Fin d → ℝ) (P : ℕ)
       rw [he,abs_neg]
       exact h
     rw [abs_mul,abs_of_pos hPr] at hh
-    apply (mul_le_mul_left₀ hPr).mp
+    apply (mul_le_mul_iff_right₀ hPr).mp
     calc
       (P:ℝ)*|w i| ≤ (P:ℝ)*b/4 := hh
       _ = (P:ℝ)*(b/4) := by ring

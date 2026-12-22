@@ -110,7 +110,7 @@ theorem v202_count_actual_combination {d : ℕ} (D : V116ProgressionData d) (Cre
     apply hkl
     apply Fin.ext
     omega
-  obtain ⟨hA,hE,hΣ,hQ1,hQ2,hQ3,herr⟩ := v202_shared_reserves D Cres 50 HD hC R Rf hR hRf.le hfR
+  obtain ⟨hA,hE,hSig,hQ1,hQ2,hQ3,herr⟩ := v202_shared_reserves D Cres 50 HD hC R Rf hR hRf.le hfR
   have hns (u : V116Role) (hu : u ∈ T) : ((J u*N u:ℤ):ℝ) ≤ A := by
     have hm := hn u hu
     change (((J u+J u)*N u:ℤ):ℝ) ≤ A at hm
@@ -123,7 +123,7 @@ theorem v202_count_actual_combination {d : ℕ} (D : V116ProgressionData d) (Cre
     push_cast at hm ⊢
     have h0 : 0 ≤ h*(J u:ℝ)*(K u:ℝ) := mul_nonneg (mul_nonneg hh (by exact_mod_cast hJ u)) (by exact_mod_cast hK u)
     nlinarith only [hm,h0]
-  obtain ⟨C,hcard,hcov⟩ := v201_actual_slab_cover D Cres 50 HD U hU k hk'' R h hanchor hΣ hh
+  obtain ⟨C,hcard,hcov⟩ := v201_actual_slab_cover D Cres 50 HD U hU k hk'' R h hanchor hSig hh
     ((i.val:ℤ)-(l.val:ℤ)) ((j.val:ℤ)-(l.val:ℤ)) ((k.val:ℤ)-(l.val:ℤ)) (hcoeff i) (hcoeff j) hc (hcoeff k)
     B1 B2 B3 P1 P2 X Y (2*D.B) W r ρ c0 A E (by linarith [HD.B_ge]) hA hr hρ hc0
     (N i) (K i) (J i) (N j) (K j) (J j) (N k) (K k) (J k) (hJ k) (hN k) (hK k)
@@ -147,12 +147,12 @@ theorem v202_count_actual_combination {d : ℕ} (D : V116ProgressionData d) (Cre
     intro s hs
     exact (v202_scalar_gap D Cres 50 HD (D.radius s) Rf (hRpos s) hRf.le (hfuture s hs)).2.2
   obtain ⟨_,_,_,_,_,_,herrf⟩ := v202_shared_reserves D Cres 50 HD hC Rf Rf hRf hRf.le le_rfl
-  have hEf : E ≤ D.Σ*Rf := by
-    change 2*(2*D.ν*Rf+6*E)+E ≤ D.Σ*Rf at herrf
+  have hEf : E ≤ D.Sig*Rf := by
+    change 2*(2*D.ν*Rf+6*E)+E ≤ D.Sig*Rf at herrf
     nlinarith only [herrf,hE,show 0 ≤ D.ν*Rf by have h := HD.nu_ge; positivity]
-  have hsame : ∀ f ∈ F, ∀ g ∈ F, E ≤ D.Σ*max (D.radius (scale f)) (D.radius (scale g)) := by
+  have hsame : ∀ f ∈ F, ∀ g ∈ F, E ≤ D.Sig*max (D.radius (scale f)) (D.radius (scale g)) := by
     intro f hfm g hgm
-    exact hEf.trans (mul_le_mul_of_nonneg_left ((hlowerF f hfm).trans (le_max_left _ _)) hΣ)
+    exact hEf.trans (mul_le_mul_of_nonneg_left ((hlowerF f hfm).trans (le_max_left _ _)) hSig)
   have hcnt := v201_indexed_output_count D Cres HD i j k l hij hik hjk hT hl S F a scale hS ha hfs hf
     h N K J (v202Gamma D) A E hh hΓ hA hE hΓlarge hn hk hQ1 hQ2 hsame hscalar hgap hsmall C hcover
   exact (show (S.card:ℝ)*(F.card:ℝ) ≤ C.card by exact_mod_cast hcnt).trans hcard

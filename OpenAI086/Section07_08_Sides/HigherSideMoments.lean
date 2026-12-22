@@ -177,7 +177,7 @@ theorem v23837_partial_high (S : Finset I) (x : I → X) :
           simp only [v23837_avg_add, v23837_avg_scale, v23836_avg_const]
         _ ≤ 15*A^3 + (15*b)*(3*A^2) + (15*b^2)*A + b^3 := by
           rw [h2]
-          exact add_le_add_right (add_le_add_right (add_le_add h6
+          exact add_le_add_left (add_le_add_left (add_le_add h6
             (mul_le_mul_of_nonneg_left h4 (by positivity))) _) _
         _ ≤ _ := by nlinarith only [show 0 ≤ b^3 by positivity]
     · rw [v23837_insert_moment S x i hi]
@@ -194,7 +194,7 @@ theorem v23837_partial_high (S : Finset I) (x : I → X) :
           simp only [v23837_avg_add, v23837_avg_scale, v23836_avg_const]
         _ ≤ 105*A^4 + (28*b)*(15*A^3) + (70*b^2)*(3*A^2) + (28*b^3)*A + b^4 := by
           rw [h2]
-          exact add_le_add_right (add_le_add_right (add_le_add (add_le_add h8
+          exact add_le_add_left (add_le_add_left (add_le_add (add_le_add h8
             (mul_le_mul_of_nonneg_left h6 (by positivity)))
             (mul_le_mul_of_nonneg_left h4 (by positivity))) _) _
         _ ≤ _ := by

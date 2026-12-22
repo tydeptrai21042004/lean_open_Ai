@@ -55,7 +55,7 @@ theorem v113_cutoff_product_error (a b a' b' p : ℂ)
   calc
     _ ≤ ‖(a'-a)*b'*p+a*(b'-b)*p‖+‖a*b*(p-1)‖ := norm_add_le _ _
     _ ≤ (‖(a'-a)*b'*p‖+‖a*(b'-b)*p‖)+‖a*b*(p-1)‖ :=
-      add_le_add_right (norm_add_le _ _) _
+      add_le_add_left (norm_add_le _ _) _
     _ ≤ da*B+A*db+A*B*dp := by
       simp only [norm_mul, hp, mul_one]
       exact add_le_add (add_le_add

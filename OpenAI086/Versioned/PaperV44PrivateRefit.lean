@@ -57,7 +57,7 @@ theorem v44_l2_synthesis_injective {Ω H ι : Type*} [MeasurableSpace Ω]
     rw [h] at hc
     exact hc.symm.trans hd
   have hcd : ∀ᵐ x ∂μ, c = d := he.mono (fun x hx => hinj x hx)
-  simpa only [ae_const] using hcd
+  simpa only [Filter.eventually_const] using hcd
 
 /-- The finite span of the actual augmented columns has an orthogonal
 projection with unique constant coefficients. The MemLp witnesses are

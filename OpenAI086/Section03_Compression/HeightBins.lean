@@ -167,7 +167,7 @@ theorem v114_scalar_height_bins (d B : ℕ) (ξ : Fin d → ℝ)
       _ ≤ (d:ℝ)*(2*v34Width d B+U+2) :=
         mul_le_mul_of_nonneg_left (by linarith) hd0
       _ = (d:ℝ)*(2*v34Width d B+2)+(d:ℝ)*U := by ring
-      _ ≤ _ := add_le_add_right hbin _
+      _ ≤ _ := add_le_add_left hbin _
   · intro r ε l hr hε hl
     obtain ⟨hs,ht⟩ := v35_height_real_tail d B ξ r ε l hr hε hl
     refine ⟨hs,ht.trans ?_⟩
@@ -186,7 +186,7 @@ theorem v114_vector_bins {I : Type*} [Fintype I] (d B h : ℕ)
     _ ≤ (d:ℝ)*(2*v34Width d B+Real.log (h:ℝ)/(2*Real.log 2)+2) :=
       v35_vector_bin_count d B h ξ a hh ha
     _ = (d:ℝ)*(2*v34Width d B+2)+(d:ℝ)*Real.log (h:ℝ)/(2*Real.log 2) := by ring
-    _ ≤ _ := add_le_add_right hb _
+    _ ≤ _ := add_le_add_left hb _
 
 /-- The full vector qualifying set, with the corrected annulus-width cost. -/
 theorem v114_vector_scales {I : Type*} [Fintype I] (d B h l : ℕ)
@@ -215,7 +215,7 @@ theorem v114_vector_scales {I : Type*} [Fintype I] (d B h l : ℕ)
     _ ≤ (d:ℝ)*((2*v34Width d B+U)/(l:ℝ)+1) := by simpa only [U,add_assoc] using hs
     _ ≤ (d:ℝ)*(2*v34Width d B+U+2) := mul_le_mul_of_nonneg_left (by linarith) hd0
     _ = (d:ℝ)*(2*v34Width d B+2)+(d:ℝ)*U := by ring
-    _ ≤ _ := add_le_add_right (v114_bin_budget d B hd hB) _
+    _ ≤ _ := add_le_add_left (v114_bin_budget d B hd hB) _
 
 /-- The summable vector tails have the same explicit bin budget. -/
 theorem v114_vector_tail {I : Type*} [Fintype I] (d B h : ℕ)
@@ -231,7 +231,7 @@ theorem v114_vector_tail {I : Type*} [Fintype I] (d B h : ℕ)
   calc
     _ = ((d:ℝ)*(2*v34Width d B+2)+(d:ℝ)*Real.log (h:ℝ)/(2*Real.log 2))*(4*ε) := by ring
     _ ≤ (v114BinBudget d B+(d:ℝ)*Real.log (h:ℝ)/(2*Real.log 2))*(4*ε) :=
-      mul_le_mul_of_nonneg_right (add_le_add_right hb _) (by positivity)
+      mul_le_mul_of_nonneg_right (add_le_add_left hb _) (by positivity)
     _ = _ := by ring
 
 /-! V232: paper-faithful supremum estimates and exact vector-tail semantics.
@@ -283,7 +283,7 @@ theorem v232_sup_height_bins {I : Type*} (d B : ℕ) (ξ : Fin d → ℝ)
       _ ≤ (d:ℝ)*(2*v34Width d B+U+2) :=
         mul_le_mul_of_nonneg_left (by linarith) (by positivity)
       _ = (d:ℝ)*(2*v34Width d B+2)+(d:ℝ)*U := by ring
-      _ ≤ _ := add_le_add_right hb _
+      _ ≤ _ := add_le_add_left hb _
   · intro r ε l hr he hl
     obtain ⟨hs,ht⟩ := v36_sup_real_tail d B ξ F hF r ε l hr he hl
     refine ⟨hs,ht.trans ?_⟩

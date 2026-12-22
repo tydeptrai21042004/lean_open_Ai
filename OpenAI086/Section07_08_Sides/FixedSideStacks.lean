@@ -98,7 +98,7 @@ theorem v23835_grid_log (N k : ℕ) (h : N+1 ≤ 2^k) :
     v20PaperL N ≤ (k:ℝ)+1 := by
   have hh := v20_clog_minimal N k h
   unfold v20PaperL
-  exact add_le_add_right (by exact_mod_cast hh) 1
+  exact add_le_add_left (by exact_mod_cast hh) 1
 
 /-- Restricting a stack via contractions can only decrease its energy. -/
 theorem v23835_restricted_grid {N : ℕ} (m : ℕ)
@@ -152,7 +152,7 @@ theorem v23835_linear_stack_energy {N : ℕ} (k m : ℕ) (hk : N+1 ≤ 2^k)
   calc
     _ ≤ ‖x‖^2 + (m:ℝ)^2*(v20PaperL N)^(2*(m-1))*‖x‖^2 := add_le_add hb hj
     _ ≤ ‖x‖^2 + (m:ℝ)^2*((k:ℝ)+1)^(2*(m-1))*‖x‖^2 := by
-      exact add_le_add_left (mul_le_mul_of_nonneg_right
+      exact add_le_add_right (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left hp (sq_nonneg _)) (sq_nonneg _)) _
     _ = _ := by ring
 end Products
@@ -226,7 +226,7 @@ theorem v23835_rolling_jump_sq (Tr Tt : X →+ X)
   have h := norm_add_le (Tt (Zt-Zr)) (Tt (Zr-Zb)-Tr (Zr-Zb))
   have h' : ‖Tt (Zt-Zr)+(Tt (Zr-Zb)-Tr (Zr-Zb))‖ ≤
       ‖Zt-Zr‖+‖Tt (Zr-Zb)-Tr (Zr-Zb)‖ :=
-    h.trans (add_le_add_right (hT _) _)
+    h.trans (add_le_add_left (hT _) _)
   have hh := pow_le_pow_left₀ (norm_nonneg _) h' 2
   nlinarith [sq_nonneg (‖Zt-Zr‖-‖Tt (Zr-Zb)-Tr (Zr-Zb)‖)]
 

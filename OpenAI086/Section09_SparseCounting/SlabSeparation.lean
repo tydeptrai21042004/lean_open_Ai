@@ -1,3 +1,4 @@
+import OpenAI086.Compat
 import OpenAI086.Section09_SparseCounting.SmallGrowth
 
 /-! V121: the anchor multiplication and translated-output separation
@@ -46,8 +47,8 @@ theorem v121_annular_difference (a b c e μ ν R : ℝ)
   have he := abs_le.mp (show |e| ≤ μ*R/10 by linarith [abs_nonneg b,abs_nonneg c])
   have herr : |(-b)+c-e| ≤ μ*R/10 := by
     calc
-      _ ≤ |(-b)+c|+|e| := abs_sub _ _
-      _ ≤ |b|+|c|+|e| := by linarith [abs_add (-b) c, abs_neg b]
+      _ ≤ |(-b)+c|+|e| := v24_abs_sub_le _ _
+      _ ≤ |b|+|c|+|e| := by linarith [abs_add_le (-b) c, abs_neg b]
       _ ≤ _ := hsmall
   have hr := abs_le.mp herr
   have hpos : 0 ≤ a-b+c-e := by nlinarith only [ha,hr.1,mul_pos hμ hR]
@@ -63,12 +64,12 @@ theorem v203_abs_annular_difference (a b c e μ ν R : ℝ)
     9*μ*R/10 ≤ |a-b+c-e| ∧ |a-b+c-e| ≤ 2*ν*R := by
   have herr : |(-b)+c-e| ≤ μ*R/10 := by
     calc
-      _ ≤ |(-b)+c|+|e| := abs_sub _ _
-      _ ≤ |b|+|c|+|e| := by linarith [abs_add (-b) c,abs_neg b]
+      _ ≤ |(-b)+c|+|e| := v24_abs_sub_le _ _
+      _ ≤ |b|+|c|+|e| := by linarith [abs_add_le (-b) c,abs_neg b]
       _ ≤ _ := hsmall
-  have hupper := abs_add a ((-b)+c-e)
+  have hupper := abs_add_le a ((-b)+c-e)
   rw [show a+((-b)+c-e)=a-b+c-e by ring] at hupper
-  have hlower := abs_sub (a-b+c-e) ((-b)+c-e)
+  have hlower := v24_abs_sub_le (a-b+c-e) ((-b)+c-e)
   rw [show (a-b+c-e)-((-b)+c-e)=a by ring] at hlower
   constructor <;> nlinarith only [ha,ha',herr,hupper,hlower,
     mul_nonneg (sub_nonneg.mpr hν) hR.le,mul_pos hμ hR]
@@ -88,10 +89,10 @@ theorem v121_gap_excludes_collision {d : ℕ} (D : V116ProgressionData d)
     have h := H.radius_pos
     positivity
   have hμν : D.μ ≤ D.ν := H.mu_le.trans H.nu_ge
-  have h1 : |res| ≤ |v116Shift n D.zeta|+|err| := by rw [he]; exact abs_add _ _
+  have h1 : |res| ≤ |v116Shift n D.zeta|+|err| := by rw [he]; exact abs_add_le _ _
   have h2 : |v116Shift n D.zeta| ≤ |res|+|err| := by
     rw [show v116Shift n D.zeta = res-err by linarith]
-    exact abs_sub _ _
+    exact v24_abs_sub_le _ _
   apply H.pure_shift_gap s hs hocc n hn
   constructor <;> nlinarith only [hlo,hhi,herr,h1,h2,mul_pos H.mu_pos hr,
     mul_nonneg (sub_nonneg.mpr hμν) hr.le]

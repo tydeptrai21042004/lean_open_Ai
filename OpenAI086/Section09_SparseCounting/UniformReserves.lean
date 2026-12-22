@@ -64,10 +64,10 @@ theorem v202_shared_reserves {d : ℕ} (D : V116ProgressionData d) (Cres gap : �
     let A := 13200*v202Dim d*D.B
     let E := 6800*v202Dim d*D.ν*Rf
     let W := 2*D.ν*R
-    0 ≤ A ∧ 0 ≤ E ∧ 0 ≤ D.Σ ∧
+    0 ≤ A ∧ 0 ≤ E ∧ 0 ≤ D.Sig ∧
     6*A ≤ D.Q ∧ 54*A+144*D.B ≤ D.Q ∧
     2*(36*A+36*(2*D.B))+6*A ≤ D.Q ∧
-    2*(W+6*E)+E ≤ D.Σ*R := by
+    2*(W+6*E)+E ≤ D.Sig*R := by
   dsimp
   have hd : 1 ≤ v202Dim d := by unfold v202Dim; nlinarith [show 0 ≤ (d:ℝ) by positivity]
   have hD0 : 0 ≤ v202Dim d := by linarith
@@ -78,16 +78,16 @@ theorem v202_shared_reserves {d : ℕ} (D : V116ProgressionData d) (Cres gap : �
   have hq : 2000000*v202Dim d*D.B ≤ D.Q := by
     exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hC (by positivity : 0 ≤ v202Dim d))
       (by linarith : 0 ≤ D.B)).trans HD.shift_reserve
-  have hΣ : 2000000*v202Dim d*D.ν ≤ D.Σ := by
+  have hSig : 2000000*v202Dim d*D.ν ≤ D.Sig := by
     exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hC (by positivity : 0 ≤ v202Dim d))
       (by linarith : 0 ≤ D.ν)).trans HD.separation_reserve
   have hb' : D.B ≤ v202Dim d*D.B := by nlinarith only [mul_le_mul_of_nonneg_right hd (by linarith : 0 ≤ D.B)]
-  have hΣ' := mul_le_mul_of_nonneg_right hΣ hR.le
+  have hSig' := mul_le_mul_of_nonneg_right hSig hR.le
   have hv' : D.ν*R ≤ v202Dim d*D.ν*R := by
     nlinarith only [mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hd (by linarith : 0 ≤ D.ν)) hR.le]
   have hE := mul_le_mul_of_nonneg_left hf (show 0 ≤ 6800*v202Dim d*D.ν by positivity)
   refine ⟨by positivity,by positivity,by linarith [show 0 ≤ 2000000*v202Dim d*D.ν by positivity],?_,?_,?_,?_⟩ <;>
-    nlinarith only [hq,hΣ',hb',hv',hE,show 0 ≤ v202Dim d*D.B by positivity,
+    nlinarith only [hq,hSig',hb',hv',hE,show 0 ≤ v202Dim d*D.B by positivity,
       show 0 ≤ v202Dim d*D.ν*R by positivity]
 
 noncomputable def v202Gamma {d : ℕ} (D : V116ProgressionData d) : ℝ :=

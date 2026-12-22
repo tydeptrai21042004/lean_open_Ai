@@ -30,7 +30,7 @@ theorem v47_integral_partition (μ : Measure Ω) (cell : Ω → Q)
   calc
     _ = ∫ x, ∑ q, ({y | cell y = q} : Set Ω).indicator f x ∂μ := by rw [← he]
     _ = ∑ q, ∫ x, ({y | cell y = q} : Set Ω).indicator f x ∂μ :=
-      integral_finset_sum _ (fun q _ => hf.integrable_indicator (hm q))
+      integral_finsetSum _ (fun q _ => hf.integrable_indicator (hm q))
     _ = _ := Finset.sum_congr rfl (fun q _ => integral_indicator (hm q))
 
 /-- Exact integral of a finite cell-constant function. -/
@@ -46,7 +46,7 @@ theorem v47_integral_cell_constant (μ : Measure Ω) [IsFiniteMeasure μ]
     · intro q _ hq
       exact Set.indicator_of_notMem (by simpa [eq_comm] using hq) _
     · simp
-  rw [he, integral_finset_sum _ (fun q _ => (integrable_const (b q)).integrable_indicator (hm q))]
+  rw [he, integral_finsetSum _ (fun q _ => (integrable_const (b q)).integrable_indicator (hm q))]
   apply Finset.sum_congr rfl
   intro q _
   rw [integral_indicator (hm q), integral_const]
@@ -139,7 +139,7 @@ theorem v47_coarse_integral {C : Type*} [DecidableEq C]
     · simp
   rw [← integral_indicator hc]
   change (∫ x, A.indicator f x ∂μ) = _
-  rw [he, integral_finset_sum]
+  rw [he, integral_finsetSum]
   · apply Finset.sum_congr rfl
     intro q _
     by_cases h : parent q = c

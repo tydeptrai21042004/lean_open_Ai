@@ -33,8 +33,8 @@ neighborhood used in the small-growth construction. -/
 theorem v200_anchor_reserve {d : ℕ} (D : V116ProgressionData d) (Cres gap : ℝ)
     (HD : V116SparseHypotheses D Cres gap) (S : Finset ℤ) (hS : S ⊆ D.scales)
     (i : Fin 4) (hi : i ∈ D.core) (R h : ℝ) (hR : ∀ s ∈ S, R ≤ D.radius s)
-    (hΣ : 0 ≤ D.Σ) (hh : 0 ≤ h) (N K H : ℤ)
-    (hQ : 6*(((H+H)*N:ℤ):ℝ) ≤ D.Q) (hE : h*(((H+H)*K:ℤ):ℝ) ≤ D.Σ*R)
+    (hSig : 0 ≤ D.Sig) (hh : 0 ≤ h) (N K H : ℤ)
+    (hQ : 6*(((H+H)*N:ℤ):ℝ) ≤ D.Q) (hE : h*(((H+H)*K:ℤ):ℝ) ≤ D.Sig*R)
     (a b : ℝ) (ha : a ∈ v136Anchors D S i) (hb : b ∈ v136Anchors D S i)
     (hab : a ≠ b) : a-b ∉ v127PaperU D.zeta h N K (H+H) := by
   intro hm
@@ -50,10 +50,10 @@ theorem v200_anchor_reserve {d : ℕ} (D : V116ProgressionData d) (Cres gap : �
     exact (mul_le_mul_of_nonneg_left hz (by norm_num)).trans hQ
   have hshift : v116Shift j D.zeta = -6*v116Shift n D.zeta := by
     simp [j,v116Shift,Int.cast_mul,Finset.mul_sum,mul_assoc]
-  have hsep := v136_anchor_separated D Cres HD S hS i hi R hR hΣ a b ha hb hab j hj
+  have hsep := v136_anchor_separated D Cres HD S hS i hi R hR hSig a b ha hb hab j hj
   rw [hshift,show a-b + -6*v116Shift n D.zeta = h*(k:ℝ) by linarith only [he]] at hsep
   have hk' : |(k:ℝ)| ≤ (((H+H)*K:ℤ):ℝ) := by exact_mod_cast hk
-  have hbound : |h*(k:ℝ)| ≤ D.Σ*R := by
+  have hbound : |h*(k:ℝ)| ≤ D.Sig*R := by
     rw [abs_mul,abs_of_nonneg hh]
     exact (mul_le_mul_of_nonneg_left hk' hh).trans hE
   exact (not_lt_of_ge hbound) hsep

@@ -76,10 +76,10 @@ This is the precise missing connection between V151 and V140. -/
 theorem v201_fiber_cross {d : ℕ} (D : V116ProgressionData d) (Cres gap : ℝ)
     (H : V116SparseHypotheses D Cres gap) (S : Finset ℤ) (hS : S ⊆ D.scales)
     (i : V116Role) (hi : i ∈ D.core) (R h : ℝ) (hR : ∀ s ∈ S, R ≤ D.radius s)
-    (hΣ : 0 ≤ D.Σ) (hh : 0 ≤ h)
+    (hSig : 0 ≤ D.Sig) (hh : 0 ≤ h)
     (N K t : ℤ) (A E V W center : ℝ)
     (hN : ((t*N:ℤ):ℝ) ≤ A) (hK : h*((t*K:ℤ):ℝ) ≤ E)
-    (hQ : 2*V+6*A ≤ D.Q) (hErr : 2*W+E ≤ D.Σ*R)
+    (hQ : 2*V+6*A ≤ D.Q) (hErr : 2*W+E ≤ D.Sig*R)
     (a b p q : ℝ) (ha : a ∈ v136Anchors D S i) (hb : b ∈ v136Anchors D S i) (hab : a ≠ b)
     (n m : Fin d → ℤ) (u v : ℝ) (hn : v116ShiftBound n V) (hm : v116ShiftBound m V)
     (hu : |u| ≤ W) (hv : |v| ≤ W)
@@ -102,7 +102,7 @@ theorem v201_fiber_cross {d : ℕ} (D : V116ProgressionData d) (Cres gap : ℝ)
     have hsub : |w-u| ≤ |w|+|u| := by
       simpa only [sub_eq_add_neg,abs_neg] using (abs_add_le w (-u))
     linarith only [abs_add_le (w-u) v,hsub,hw,hu,hv]
-  have hs := v136_anchor_separated D Cres H S hS i hi R hR hΣ a b ha hb hab j hj
+  have hs := v136_anchor_separated D Cres H S hS i hi R hR hSig a b ha hb hab j hj
   rw [heq] at hs
   exact (not_lt_of_ge (hbound.trans hErr)) hs
 
@@ -113,7 +113,7 @@ Only the upstream growth and numerical reserve inequalities remain. -/
 theorem v201_actual_slab_cover {d : ℕ} (D : V116ProgressionData d) (Cres gap : ℝ)
     (H : V116SparseHypotheses D Cres gap) (S : Finset ℤ) (hS : S ⊆ D.scales)
     (i : V116Role) (hi : i ∈ D.core) (R h : ℝ) (hR : ∀ s ∈ S, R ≤ D.radius s)
-    (hΣ : 0 ≤ D.Σ) (hh : 0 ≤ h)
+    (hSig : 0 ≤ D.Sig) (hh : 0 ≤ h)
     (a b c : ℤ) (ha : |a| ≤ 3) (hb : |b| ≤ 3) (hc : c ≠ 0) (hc3 : |c| ≤ 3)
     (B1 B2 B3 P1 P2 X Y : Finset ℝ) (B W r ρ c0 A E : ℝ)
     (hB : 0 ≤ B) (hA : 0 ≤ A) (hr : 0 ≤ r) (hρ : 0 < ρ) (hc0 : 0 < c0)
@@ -124,7 +124,7 @@ theorem v201_actual_slab_cover {d : ℕ} (D : V116ProgressionData d) (Cres gap :
     (hk1 : h*((t1*K1:ℤ):ℝ) ≤ E) (hk2 : h*((t2*K2:ℤ):ℝ) ≤ E)
     (hk3 : h*((t3*K3:ℤ):ℝ) ≤ E)
     (hQ : 2*(36*A+36*B)+6*A ≤ D.Q)
-    (hErr : 2*(W+6*E)+E ≤ D.Σ*R)
+    (hErr : 2*(W+6*E)+E ≤ D.Sig*R)
     (hP1 : (P1.card:ℝ) ≤ r^2*D.M) (hP2 : (P2.card:ℝ) ≤ r^2*D.M)
     (hC1 : v120IterSum B1 2 ⊆ v120Sumset P1 (v127PaperU D.zeta h N1 K1 t1))
     (hC2 : v120IterSum B2 2 ⊆ v120Sumset P2 (v127PaperU D.zeta h N2 K2 t2))
@@ -170,7 +170,7 @@ theorem v201_actual_slab_cover {d : ℕ} (D : V116ProgressionData d) (Cres gap :
         B1 B2 B3 B W hB hh N1 K1 t1 N2 K2 t2 A E hA hn1 hn2 hk1 hk2 p q z hz
       obtain ⟨m,v,hf,hm,hv⟩ := v201_fiber_localization D.zeta h a b c ha hb hc hc3
         B1 B2 B3 B W hB hh N1 K1 t1 N2 K2 t2 A E hA hn1 hn2 hk1 hk2 p q w hw
-      exact v201_fiber_cross D Cres gap H S hS i hi R h hR hΣ hh
+      exact v201_fiber_cross D Cres gap H S hS i hi R h hR hSig hh
         N3 K3 t3 A E (36*A+36*B) (W+6*E) (-((a:ℝ)*p+(b:ℝ)*q)/(c:ℝ))
         hn3 hk3 hQ hErr x y z w hx hy hxy n m u v hn hm hu hv he hf
     obtain ⟨P,_,hp,hcov⟩ := v140_fiber_cover F (v136Anchors D S i) B3 Z X Y

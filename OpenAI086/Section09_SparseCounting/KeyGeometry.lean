@@ -637,7 +637,7 @@ theorem v208_original_geometry {d : ℕ} (D : V116ProgressionData d)
         (v207GeometryConstant*D.L^29/(α^4*κ^24)*δ^(1/10:ℝ))*v116SparseLog E := by ring
     _ ≤ 12*(D.L*κ/α)+6*Real.sqrt (D.L*α)+
         (v207GeometryConstant*D.L^29/(α^4*κ^24)*δ^(1/10:ℝ))*(3*v116SparseLog D) :=
-      add_le_add_left hprod _
+      add_le_add_right hprod _
     _ = _ := by ring
 
 /-- Candidate proof of the exact V131 uniform geometric goal. No new

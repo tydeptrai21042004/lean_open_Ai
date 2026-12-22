@@ -23,7 +23,7 @@ theorem v23834_max_measurable (S : Finset Cell) (J : Cell → Set Ω)
     have he : v23833Max (insert i S) J a = fun x =>
         if x ∈ J i then max (a i) (v23833Max S J a x) else v23833Max S J a x := by
       funext x
-      by_cases hx : x ∈ J i <;> simp [v23833Max, Finset.filter_insert, hx, Finset.sup_insert, sup_eq_max]
+      by_cases hx : x ∈ J i <;> simp [v23833Max, Finset.filter_insert, hx, Finset.sup_insert]
     rw [he]
     exact Measurable.ite (hm i) (measurable_const.max ih) ih
 
@@ -160,7 +160,7 @@ theorem v23834_joint_markov [Fintype G] (μ : Measure Ω)
       by_cases h : U < z x
       · simpa [h] using h.le
       · simp [h]
-    _ = _ := by unfold z v23834Trunc; rw [lintegral_finset_sum _ (fun g _ => (measurable_const.min (hm g)).aemeasurable)]
+    _ = _ := by unfold z v23834Trunc; rw [lintegral_finsetSum _ (fun g _ => (measurable_const.min (hm g)).aemeasurable)]
 
 /-- The actual hull maximum, viewed as an extended nonnegative function. -/
 def v23834Hull (S : G → Finset Cell) (J : Cell → Set Ω) (a : G → Cell → ℝ≥0)
@@ -213,8 +213,8 @@ theorem v23834_hull_log_trunc [Fintype Cell] [Fintype G]
   have hbase : (b : ℝ≥0∞)*(∑ g, μ {x | 0 < m g x}) ≤ E := by
     calc
       _ ≤ (b : ℝ≥0∞)*(∑ g, μ (⋃ i ∈ S g, J i)) :=
-        mul_le_mul_left' (Finset.sum_le_sum (fun g _ => measure_mono (v23834_hull_support S J a g))) _
-      _ ≤ (b : ℝ≥0∞)*((M : ℝ≥0∞)*R) := mul_le_mul_left' hsupp _
+        _root_.mul_le_mul_right (Finset.sum_le_sum (fun g _ => measure_mono (v23834_hull_support S J a g))) _
+      _ ≤ (b : ℝ≥0∞)*((M : ℝ≥0∞)*R) := _root_.mul_le_mul_right hsupp _
       _ = E := by simp [E, mul_assoc]
   have hweak : ∀ t : ℝ≥0∞, t ≠ 0 → t ≠ ⊤ → t*(∑ g, μ {x | t < m g x}) ≤ E := by
     intro t ht htf
@@ -241,7 +241,7 @@ theorem v23834_hull_log_trunc [Fintype Cell] [Fintype G]
       intro g _
       exact lintegral_mono (fun x => min_le_min hcap le_rfl)
     _ ≤ (n+1 : ℝ≥0∞)*E := v23834_dyadic_trunc μ m hmeas b E (by exact_mod_cast hb) (by simp) hbase hweak n
-    _ ≤ _ := mul_le_mul_right' hcoeff E
+    _ ≤ _ := _root_.mul_le_mul_left hcoeff E
 
 /-- The quantitative loss of the common first-crossing family is controlled
 by the actual weak L1 energy and the integral of the truncated hulls. -/
@@ -324,8 +324,8 @@ theorem v23834_common_log_loss [Fintype Cell] [Fintype G]
       apply add_le_add
       · exact (show (∑ g, ∫⁻ x, f g x ∂μ)/(↑(C*b*M) : ℝ≥0∞) ≤
           (((b*M : ℝ≥0) : ℝ≥0∞)*R)/(↑(C*b*M) : ℝ≥0∞) by
-          simpa only [div_eq_mul_inv] using mul_le_mul_right' hE ((↑(C*b*M) : ℝ≥0∞)⁻¹)).trans he
-      · simpa only [div_eq_mul_inv] using mul_le_mul_right'
+          simpa only [div_eq_mul_inv] using _root_.mul_le_mul_left hE ((↑(C*b*M) : ℝ≥0∞)⁻¹)).trans he
+      · simpa only [div_eq_mul_inv] using _root_.mul_le_mul_left
           (v23834_hull_log_trunc μ S J d a f b C M hb hC hM R hm hlam havg hsupp hE) ((U : ℝ≥0∞)⁻¹)
 
 #print axioms v23834_max_measurable

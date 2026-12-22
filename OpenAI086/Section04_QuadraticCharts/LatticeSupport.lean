@@ -1,3 +1,4 @@
+import OpenAI086.Compat
 import OpenAI086.Section04_QuadraticCharts.ChartTranslation
 import OpenAI086.PaperProofs.PaperHeightScaleCorrection
 
@@ -40,7 +41,7 @@ theorem v116_lattice_box_card {d : ℕ} (x : Fin d → ℝ) (R : ℝ)
   push_cast
   calc
     _ ≤ ∏ _i : Fin d, (2*R+1) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i _; positivity
       · intro i _
         have h := v31_real_interval_integer_count (x i-R) (x i+R) (by linarith)
@@ -57,7 +58,7 @@ theorem v116_common_lattice_support {d : ℕ} (x r : Fin d → ℝ) (R : ℝ)
   intro i
   rcases h with h | h
   · linarith [h i]
-  · have ht := abs_sub (x i-(n i:ℝ)+r i) (r i)
+  · have ht := v24_abs_sub_le (x i-(n i:ℝ)+r i) (r i)
     rw [show x i-(n i:ℝ)+r i-r i = x i-(n i:ℝ) by ring] at ht
     linarith [h i, hr i]
 
@@ -103,17 +104,17 @@ theorem v116_horizontal_sum_bound {d : ℕ} (C : Fin d → Fin d → ℝ)
     _ ≤ _ := mul_le_mul_of_nonneg_right (v116_lattice_box_card x R hR) hU
 
 /-- Full ordinary quadratic phase times the actual horizontal sum. -/
-noncomputable def v116ChartAtom {d : ℕ} (λ β : ℝ) (θ : Fin d → ℝ)
+noncomputable def v116ChartAtom {d : ℕ} (lam β : ℝ) (θ : Fin d → ℝ)
     (C : Fin d → Fin d → ℝ) (χ : (Fin d → ℝ) → ℂ) (y : ℝ) : ℂ :=
-  v115Phase (λ*y^2+β*y) *
+  v115Phase (lam*y^2+β*y) *
     (∑' n : Fin d → ℤ, v116HorizontalTerm C χ (fun i => θ i*y) n)
 
-theorem v116_chart_atom_bound {d : ℕ} (λ β : ℝ) (θ : Fin d → ℝ)
+theorem v116_chart_atom_bound {d : ℕ} (lam β : ℝ) (θ : Fin d → ℝ)
     (C : Fin d → Fin d → ℝ) (χ : (Fin d → ℝ) → ℂ) (R U : ℝ)
     (hR : 0 ≤ R) (hU : 0 ≤ U)
     (hs : ∀ y, χ y ≠ 0 → ∀ i, |y i| ≤ R)
     (hu : ∀ y, ‖χ y‖ ≤ U) (y : ℝ) :
-    ‖v116ChartAtom λ β θ C χ y‖ ≤ (2*R+1)^d*U := by
+    ‖v116ChartAtom lam β θ C χ y‖ ≤ (2*R+1)^d*U := by
   unfold v116ChartAtom
   rw [norm_mul, v115_phase_norm, one_mul]
   exact v116_horizontal_sum_bound C χ _ R U hR hU hs hu

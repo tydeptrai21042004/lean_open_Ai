@@ -39,7 +39,7 @@ theorem v203_four_actual_ranges {d : ℕ} (D : V116ProgressionData d) (S : Finse
   let xs := O.sort (· ≥ ·)
   let w : ℤ → ℝ := fun s => D.count s
   have hn : xs.Nodup := Finset.sort_nodup _ _
-  have hsorted := v203_strict_of_sorted xs (Finset.sort_sorted _ _) hn
+  have hsorted := v203_strict_of_sorted xs (Finset.pairwise_sort _ _) hn
   have hmass' : v126Mass w xs = ρ*D.M^2 := by
     rw [v203_mass_toFinset w xs hn]
     change (∑ s ∈ xs.toFinset, (D.count s:ℝ)) = _

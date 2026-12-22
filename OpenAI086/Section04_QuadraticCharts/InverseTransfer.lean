@@ -53,18 +53,18 @@ theorem v215_nilsequence_chart_phase {H : Type*} [AddCommGroup H] [Module ℝ H]
 
 /-- Algebra of the enlarged chart on p.25. The sample coordinate m may
 be any real number; the support of η will force it to be the floor. -/
-theorem v215_floor_phase_identity (λ β K L v m : ℝ) :
-    λ*v^2+β*v+v*L-(2*λ+K)*v*(v-m)-(v-m)*L+
-      (λ+K)*(v-m)^2-β*(v-m) =
-      λ*m^2+β*m+m*(L-K*(v-m)) := by ring
+theorem v215_floor_phase_identity (lam β K L v m : ℝ) :
+    lam*v^2+β*v+v*L-(2*lam+K)*v*(v-m)-(v-m)*L+
+      (lam+K)*(v-m)^2-β*(v-m) =
+      lam*m^2+β*m+m*(L-K*(v-m)) := by ring
 
 /-- Actual bilinear form version of the floor identity, without
 restricting the horizontal oscillation θ. -/
 theorem v215_floor_bilinear_identity {H : Type*} [AddCommGroup H] [Module ℝ H]
-    (C : H →ₗ[ℝ] H →ₗ[ℝ] ℝ) (θ n : H) (λ β v m : ℝ) :
-    λ*v^2+β*v+C (v • θ) (v • θ-n)-(2*λ+C θ θ)*v*(v-m) -
-      (v-m)*C θ (v • θ-n)+(λ+C θ θ)*(v-m)^2-β*(v-m) =
-      λ*m^2+β*m+C (m • θ) (m • θ-n) := by
+    (C : H →ₗ[ℝ] H →ₗ[ℝ] ℝ) (θ n : H) (lam β v m : ℝ) :
+    lam*v^2+β*v+C (v • θ) (v • θ-n)-(2*lam+C θ θ)*v*(v-m) -
+      (v-m)*C θ (v • θ-n)+(lam+C θ θ)*(v-m)^2-β*(v-m) =
+      lam*m^2+β*m+C (m • θ) (m • θ-n) := by
   simp only [map_smul, LinearMap.smul_apply, smul_eq_mul, map_sub]
   ring
 

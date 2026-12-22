@@ -1,3 +1,4 @@
+import OpenAI086.Compat
 import OpenAI086.Section09_SparseCounting.GridClosure
 
 /-! V148: turn the already constructed real difference covers into the
@@ -73,7 +74,7 @@ theorem v148_real_difference_finite {d : ℕ} (ζ : Fin d → ℝ) (h B W x : �
     have ht : |(p j:ℝ)| ≤ 2*(N:ℝ) := by
       dsimp [p]
       push_cast
-      linarith [abs_sub (n j:ℝ) (m j:ℝ),hn j,hm j]
+      linarith [v24_abs_sub_le (n j:ℝ) (m j:ℝ),hn j,hm j]
     exact_mod_cast ht
   have hshift : v116Shift p ζ = v116Shift n ζ-v116Shift m ζ := by
     simp only [p,v116Shift,Int.cast_sub,sub_mul,Finset.sum_sub_distrib]
@@ -83,7 +84,7 @@ theorem v148_real_difference_finite {d : ℕ} (ζ : Fin d → ℝ) (h B W x : �
     have ht : h*|(k:ℝ)| ≤ h*(2*(K:ℝ)) := by
       have hh' : |h*(k:ℝ)| ≤ 2*W := by
         rw [← hk,hex]
-        linarith [abs_sub a b]
+        linarith [v24_abs_sub_le a b]
       rw [abs_mul,abs_of_pos hh] at hh'
       linarith
     have ht' := (mul_le_mul_left hh).mp ht

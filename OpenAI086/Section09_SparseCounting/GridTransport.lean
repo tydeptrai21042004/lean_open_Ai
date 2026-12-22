@@ -1,3 +1,4 @@
+import OpenAI086.Compat
 import OpenAI086.Section09_SparseCounting.SlabIntegration
 
 /-! V132: coordinate-wise relabeling on the common grid. Preserve the
@@ -27,7 +28,7 @@ theorem v132_round_injective (A : Finset ℝ) (h : ℝ) (hh : 0 < h)
   by_contra hne
   have h1 := v123_round_error h a hh
   have h2 := v123_round_error h b hh
-  have h3 := abs_sub (v123Round h b-b) (v123Round h a-a)
+  have h3 := v24_abs_sub_le (v123Round h b-b) (v123Round h a-a)
   rw [show v123Round h b-b-(v123Round h a-a)=a-b by linarith [he]] at h3
   linarith [hsep a ha b hb hne]
 

@@ -1,3 +1,4 @@
+import OpenAI086.Compat
 import OpenAI086.Section09_SparseCounting.GridDifferenceCovers
 
 /-! V149: actual separated integer scale selection and quantitative
@@ -92,10 +93,10 @@ theorem v149_relaxed_gap_excludes {d : ℕ} (D : V116ProgressionData d)
     (hhi : |res| ≤ 2*D.ν*D.radius s) (herr : |err| ≤ D.μ*D.radius s/10)
     (he : res=v116Shift n D.zeta+err) : False := by
   have hr : 0 < D.radius s := by unfold V116ProgressionData.radius; have h := H.radius_pos; positivity
-  have h1 : |res| ≤ |v116Shift n D.zeta|+|err| := by rw [he]; exact abs_add _ _
+  have h1 : |res| ≤ |v116Shift n D.zeta|+|err| := by rw [he]; exact abs_add_le _ _
   have h2 : |v116Shift n D.zeta| ≤ |res|+|err| := by
     rw [show v116Shift n D.zeta=res-err by linarith]
-    exact abs_sub _ _
+    exact v24_abs_sub_le _ _
   apply H.pure_shift_gap s hs hocc n hn
   constructor <;> nlinarith only [hlo,hhi,herr,h1,h2,mul_pos H.mu_pos hr,
     mul_nonneg (sub_nonneg.mpr (H.mu_le.trans H.nu_ge)) hr.le]

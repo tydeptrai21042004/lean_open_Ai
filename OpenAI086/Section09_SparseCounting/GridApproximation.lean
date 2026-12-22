@@ -1,3 +1,4 @@
+import OpenAI086.Compat
 import OpenAI086.Section09_SparseCounting.SparseAssembly
 import OpenAI086.Section04_QuadraticCharts.LatticeSupport
 
@@ -46,18 +47,18 @@ theorem v123_shift_error {d : ℕ} (n : Fin d → ℤ) (ζ ζ' : Fin d → ℝ)
     _ = _ := by simp; ring
 
 /-- The strict separation margin survives rounding. -/
-theorem v123_separation_margin (x x' s s' y y' Σ R e E : ℝ)
-    (hΣ : 0 < Σ) (hR : 0 < R)
+theorem v123_separation_margin (x x' s s' y y' Sig R e E : ℝ)
+    (hSig : 0 < Sig) (hR : 0 < R)
     (hx : |x'-x| ≤ e) (hy : |y'-y| ≤ e) (hs : |s'-s| ≤ E)
-    (hsep : Σ*R < |x-y+s|) (hbudget : 2*e+E ≤ Σ*R/2) :
-    Σ/2*R < |x'-y'+s'| := by
+    (hsep : Sig*R < |x-y+s|) (hbudget : 2*e+E ≤ Sig*R/2) :
+    Sig/2*R < |x'-y'+s'| := by
   have h1 := abs_le.mp hx
   have h2 := abs_le.mp hy
   have h3 := abs_le.mp hs
   have hdiff : |(x-y+s)-(x'-y'+s')| ≤ 2*e+E := by
     rw [abs_le]
     constructor <;> linarith
-  have ht := abs_add (x'-y'+s') ((x-y+s)-(x'-y'+s'))
+  have ht := abs_add_le (x'-y'+s') ((x-y+s)-(x'-y'+s'))
   rw [show x'-y'+s'+(x-y+s-(x'-y'+s'))=x-y+s by ring] at ht
   linarith
 
@@ -74,9 +75,9 @@ theorem v203_abs_annular_margin (z z' μ ν R : ℝ)
     (hμ : 0 < μ) (hν : μ ≤ ν) (hR : 0 < R)
     (hlo : μ*R ≤ |z|) (hhi : |z| ≤ ν*R) (he : |z'-z| ≤ μ*R/2) :
     μ/2*R ≤ |z'| ∧ |z'| ≤ 2*ν*R := by
-  have ha := abs_add z (z'-z)
+  have ha := abs_add_le z (z'-z)
   rw [show z+(z'-z)=z' by ring] at ha
-  have hb := abs_sub z' (z'-z)
+  have hb := v24_abs_sub_le z' (z'-z)
   rw [show z'-(z'-z)=z by ring] at hb
   constructor <;> nlinarith only [ha,hb,hlo,hhi,he,
     mul_nonneg (sub_nonneg.mpr hν) hR.le, mul_pos hμ hR]
@@ -90,9 +91,9 @@ theorem v123_gap_margin (x x' μ ν R : ℝ)
     ¬ (μ*R/100 ≤ |x'| ∧ |x'| ≤ 100*ν*R) := by
   intro h
   apply hgap
-  have ht := abs_add x (x'-x)
+  have ht := abs_add_le x (x'-x)
   rw [show x+(x'-x)=x' by ring] at ht
-  have hu := abs_sub x' (x'-x)
+  have hu := v24_abs_sub_le x' (x'-x)
   rw [show x'-(x'-x)=x by ring] at hu
   constructor <;> nlinarith only [h.1,h.2,he,ht,hu,mul_pos hμ hR,mul_nonneg (sub_nonneg.mpr hν) hR.le]
 

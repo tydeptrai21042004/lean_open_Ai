@@ -1,3 +1,4 @@
+import OpenAI086.Compat
 import OpenAI086.Section04_QuadraticCharts.PolarProjector
 import OpenAI086.PaperProofs.PaperProgressionSeparationAlgebra
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
@@ -278,7 +279,7 @@ theorem v2361_local_finite {d : ℕ}
   apply hn
   apply (v116_mem_lattice_box u0 (R+1) n).mpr
   intro i
-  have ht := abs_add (u0 i-u i) (u i-(n i:ℝ))
+  have ht := abs_add_le (u0 i-u i) (u i-(n i:ℝ))
   rw [show u0 i-u i+(u i-(n i:ℝ)) = u0 i-(n i:ℝ) by ring, abs_sub_comm (u0 i) (u i)] at ht
   linarith [hu i, hs s _ h i]
 
@@ -426,11 +427,11 @@ theorem v2363_linear_separation (a b x t p q : ℝ) (hab : a ≠ b) :
 
 /-- Full ordinary quadratic plus linear phase, i.e. the dimension-zero
 case of progression separation, with exactly three unimodular factors. -/
-theorem v2363_pure_phase_product (i a b x t λ β : ℝ) (hab : a ≠ b) :
-    v115Phase (λ*(x+i*t)^2+β*(x+i*t)) =
-      v115Phase (-(i-b)/(b-a)*λ*(x+a*t)^2+β*(b-i)/(b-a)*(x+a*t)) *
-      v115Phase (-(a-i)/(b-a)*λ*(x+b*t)^2+β*(i-a)/(b-a)*(x+b*t)) *
-      v115Phase (λ*(i-a)*(i-b)*t^2) := by
+theorem v2363_pure_phase_product (i a b x t lam β : ℝ) (hab : a ≠ b) :
+    v115Phase (lam*(x+i*t)^2+β*(x+i*t)) =
+      v115Phase (-(i-b)/(b-a)*lam*(x+a*t)^2+β*(b-i)/(b-a)*(x+a*t)) *
+      v115Phase (-(a-i)/(b-a)*lam*(x+b*t)^2+β*(i-a)/(b-a)*(x+b*t)) *
+      v115Phase (lam*(i-a)*(i-b)*t^2) := by
   rw [← v115_phase_add, ← v115_phase_add]
   congr 1
   have h : b-a ≠ 0 := sub_ne_zero.mpr (Ne.symm hab)
@@ -473,7 +474,7 @@ theorem v2364_torus_reconstruction {d : Type*} [Fintype d]
     (h : Summable (fun n : d → ℤ => ‖UnitAddTorus.mFourierCoeff f n‖)) :
     HasSum (fun n : d → ℤ => UnitAddTorus.mFourierCoeff f n • UnitAddTorus.mFourier n) f := by
   exact UnitAddTorus.hasSum_mFourier_series_of_summable
-    (summable_of_norm_bounded _ h (fun _ => le_rfl))
+    (Summable.of_norm_bounded h (fun _ => le_rfl))
 
 /-- Pointwise reconstruction after evaluation on any torus point, not
 an assumed equality of a chart and a proposed Fourier series. -/
@@ -483,7 +484,7 @@ theorem v2364_torus_pointwise {d : Type*} [Fintype d]
     (x : UnitAddTorus d) :
     (∑' n : d → ℤ, UnitAddTorus.mFourierCoeff f n • UnitAddTorus.mFourier n x) = f x := by
   exact (UnitAddTorus.hasSum_mFourier_series_apply_of_summable
-    (summable_of_norm_bounded _ h (fun _ => le_rfl)) x).tsum_eq
+    (Summable.of_norm_bounded h (fun _ => le_rfl)) x).tsum_eq
 
 /-- A uniform truncation estimate for the actual multidimensional Fourier
 series. The omitted coefficient mass controls the supremum norm error. -/
@@ -583,7 +584,7 @@ theorem v2365_quadratic_phase_derivative_bound (a b c x A B R : ℝ)
     mul_le_mul ha hx (abs_nonneg x) hA
   have hsum : |2*a*x+b| ≤ 2*A*R+B := by
     calc
-      _ ≤ |2*a*x| + |b| := abs_add _ _
+      _ ≤ |2*a*x| + |b| := abs_add_le _ _
       _ = 2*(|a|*|x|)+|b| := by rw [abs_mul, abs_mul]; norm_num <;> ring
       _ ≤ _ := by linarith
   rw [norm_smul, Real.norm_eq_abs, norm_mul, v2362_mode_phase, v115_phase_norm, mul_one]
@@ -1466,7 +1467,7 @@ theorem v23610_local_residue_sum {d : ℕ} (P : ℤ) (hP : 0 < P)
       _ ≤ L*|y-x| := hLip y x i
       _ ≤ L*1 := mul_le_mul_of_nonneg_left hxy hL
       _ = L := mul_one _
-  have ht := abs_add (u x i-u y i) (u y i-((a i+P*n i:ℤ):ℝ))
+  have ht := abs_add_le (u x i-u y i) (u y i-((a i+P*n i:ℤ):ℝ))
   rw [show u x i-u y i+(u y i-((a i+P*n i:ℤ):ℝ)) =
     u x i-((a i+P*n i:ℤ):ℝ) by ring] at ht
   linarith [hs n y hz i]
@@ -1850,7 +1851,7 @@ theorem v23612_slow_agreement {d : ℕ} (P0 P1 : ℤ) (a : Fin d → ℤ)
       by_contra hn
       have hb := hF _ _ hn i
       push_cast at hb
-      have ht := abs_sub (s i) (s i-(P1:ℝ)*(m i:ℝ))
+      have ht := v24_abs_sub_le (s i) (s i-(P1:ℝ)*(m i:ℝ))
       rw [show s i-(s i-(P1:ℝ)*(m i:ℝ)) = (P1:ℝ)*(m i:ℝ) by ring] at ht
       have hb' : |s i-(P1:ℝ)*(m i:ℝ)| ≤ R := by simpa using hb
       linarith [hs i]
@@ -1899,7 +1900,7 @@ theorem v23612_continuous_periodization {d : ℕ} {X : Type*} [TopologicalSpace 
     apply (v23610_mem_residue_box P hP a (u x) (R+1) n).mpr
     intro i
     have hb := hR _ _ hz i
-    have ht := abs_add (u x i-u y i) (u y i-((a i+P*n i:ℤ):ℝ))
+    have ht := abs_add_le (u x i-u y i) (u y i-((a i+P*n i:ℤ):ℝ))
     rw [show u x i-u y i+(u y i-((a i+P*n i:ℤ):ℝ)) =
       u x i-((a i+P*n i:ℤ):ℝ) by ring, abs_sub_comm (u x i) (u y i)] at ht
     linarith [hy i]
@@ -2462,7 +2463,7 @@ theorem v23616_mixed_diagonal {d k : ℕ}
           T.toMultilinearMap.map_smul_univ _ _, norm_smul, Real.norm_eq_abs, Finset.abs_prod]
       have hp : (∏ j : Fin k, |v (ι j)|) ≤ M^k := by
         calc
-          _ ≤ ∏ _j : Fin k, M := Finset.prod_le_prod (fun _ _ => abs_nonneg _) (fun j _ => hv (ι j))
+          _ ≤ ∏ _j : Fin k, M := Finset.prod_le_prod₀ (fun _ _ => abs_nonneg _) (fun j _ => hv (ι j))
           _ = _ := by simp
       exact mul_le_mul hp (hT ι) (norm_nonneg _) (pow_nonneg hM k)
     _ = _ := by simp [Fintype.card_fun, nsmul_eq_mul, mul_pow, mul_assoc, mul_left_comm, mul_comm]
@@ -2574,15 +2575,15 @@ theorem v23616_chart_phase_rates {d : ℕ} (Cs Ca : Fin d → Fin d → ℝ)
   have ha : |2*(v23616Bilinear Cs W W/2+v23616Bilinear Ca S W)| ≤ 3*(d:ℝ)^2*M^3 := by
     rw [show 2*(v23616Bilinear Cs W W/2+v23616Bilinear Ca S W) =
       v23616Bilinear Cs W W+2*v23616Bilinear Ca S W by ring]
-    apply (abs_add _ _).trans
+    apply (abs_add_le _ _).trans
     rw [abs_mul, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 2)]
     linarith
   have hb : |(v23616Bilinear Cs W w+v23616Bilinear Cs w W)/2+
         v23616Bilinear Ca S w+v23616Bilinear Ca s W| ≤ 3*(d:ℝ)^2*M^3 := by
-    apply (abs_add _ _).trans
-    have hh := abs_add ((v23616Bilinear Cs W w+v23616Bilinear Cs w W)/2) (v23616Bilinear Ca S w)
+    apply (abs_add_le _ _).trans
+    have hh := abs_add_le ((v23616Bilinear Cs W w+v23616Bilinear Cs w W)/2) (v23616Bilinear Ca S w)
     rw [abs_div, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 2)] at hh
-    have ht := abs_add (v23616Bilinear Cs W w) (v23616Bilinear Cs w W)
+    have ht := abs_add_le (v23616Bilinear Cs W w) (v23616Bilinear Cs w W)
     linarith
   have hx : 0 ≤ 3*(d:ℝ)^2*M^3*‖v2362Rate (-1)‖ := by positivity
   constructor
@@ -2614,10 +2615,10 @@ theorem v23616_selector_velocity {d : ℕ} (Ps : Fin d → Fin d → ℝ)
     ∀ i, |S i - ∑ j, Ps i j*W j| ≤ M+(d:ℝ)*M^2 := by
   intro i
   calc
-    _ ≤ |S i|+|∑ j, Ps i j*W j| := abs_sub _ _
+    _ ≤ |S i|+|∑ j, Ps i j*W j| := v24_abs_sub_le _ _
     _ ≤ M+∑ j, |Ps i j*W j| := add_le_add (hS i) (Finset.abs_sum_le_sum_abs _ _)
     _ ≤ M+∑ _j : Fin d, M*M := by
-      apply add_le_add_left
+      apply add_le_add_right
       apply Finset.sum_le_sum
       intro j _
       rw [abs_mul]
@@ -2970,7 +2971,7 @@ theorem v23617_slow_catalog {d : ℕ} (K : Fin d → Fin d → ℤ) (q : ℕ) (h
   have h := v23617_slow_identity K q hq u n i
   have hn : |(v23617SlowNumerator K n i:ℝ)/(q:ℝ)| ≤ S+(d:ℝ)*B*R := by
     rw [← h]
-    apply (abs_sub _ _).trans
+    apply (v24_abs_sub_le _ _).trans
     apply add_le_add (hs i)
     unfold v23617MatVec
     calc
@@ -3138,15 +3139,15 @@ theorem v23617_frequency_height_bound {d : ℕ} (n ell A B P1 P0 : ℤ)
   have hTT : H^4 ≤ H^4*T := by nlinarith [mul_nonneg (pow_nonneg hH0 4) (sub_nonneg.mpr hT)]
   have hm := mul_le_mul_of_nonneg_right hHT hT0
   have hd := mul_le_mul_of_nonneg_left hm (Nat.cast_nonneg d : (0:ℝ) ≤ d)
-  have hh := abs_add ((n:ℝ)*(B:ℝ)*(P1:ℝ)*(P0:ℝ)) ((∑ j : Fin d, (b j:ℝ)*(p j:ℝ))*(A:ℝ)*(P0:ℝ))
-  apply (abs_add _ _).trans
+  have hh := abs_add_le ((n:ℝ)*(B:ℝ)*(P1:ℝ)*(P0:ℝ)) ((∑ j : Fin d, (b j:ℝ)*(p j:ℝ))*(A:ℝ)*(P0:ℝ))
+  apply (abs_add_le _ _).trans
   nlinarith
 
 /-- Dimension zero is a singleton lattice sum, not an exceptional
 positive-dimensional Fourier construction. -/
-theorem v23617_zero_chart (λ β y : ℝ) (χ : (Fin 0 → ℝ) → ℂ) :
-    v115Phase (λ*y^2+β*y) * (∑' n : Fin 0 → ℤ, v116HorizontalTerm (fun _ _ => 0) χ 0 n) =
-      χ 0 * v115Phase (λ*y^2+β*y) := by
+theorem v23617_zero_chart (lam β y : ℝ) (χ : (Fin 0 → ℝ) → ℂ) :
+    v115Phase (lam*y^2+β*y) * (∑' n : Fin 0 → ℤ, v116HorizontalTerm (fun _ _ => 0) χ 0 n) =
+      χ 0 * v115Phase (lam*y^2+β*y) := by
   haveI : Unique (Fin 0 → ℤ) := ⟨⟨0⟩,fun f => Subsingleton.elim _ _⟩
   simp [v116HorizontalTerm,v115_phase_zero,mul_comm]
 
@@ -3225,13 +3226,13 @@ theorem v23618_residue_assembly {d P q : ℕ} (hP : 0 < P) (hq : 0 < q)
 /-- Two ordinary quadratic atoms separated simultaneously into the
 same remaining slots. This is the complete pure-phase subcase, not
 progression separation for arbitrary positive-dimensional charts. -/
-theorem v237_two_pure_phases (i j a b x t λ μ β γ : ℝ) (hab : a ≠ b) :
-    v115Phase (λ*(x+i*t)^2+β*(x+i*t)) * v115Phase (μ*(x+j*t)^2+γ*(x+j*t)) =
-      v115Phase ((-(i-b)/(b-a)*λ-(j-b)/(b-a)*μ)*(x+a*t)^2+
+theorem v237_two_pure_phases (i j a b x t lam μ β γ : ℝ) (hab : a ≠ b) :
+    v115Phase (lam*(x+i*t)^2+β*(x+i*t)) * v115Phase (μ*(x+j*t)^2+γ*(x+j*t)) =
+      v115Phase ((-(i-b)/(b-a)*lam-(j-b)/(b-a)*μ)*(x+a*t)^2+
         (β*(b-i)/(b-a)+γ*(b-j)/(b-a))*(x+a*t)) *
-      v115Phase ((-(a-i)/(b-a)*λ-(a-j)/(b-a)*μ)*(x+b*t)^2+
+      v115Phase ((-(a-i)/(b-a)*lam-(a-j)/(b-a)*μ)*(x+b*t)^2+
         (β*(i-a)/(b-a)+γ*(j-a)/(b-a))*(x+b*t)) *
-      v115Phase ((λ*(i-a)*(i-b)+μ*(j-a)*(j-b))*t^2) := by
+      v115Phase ((lam*(i-a)*(i-b)+μ*(j-a)*(j-b))*t^2) := by
   rw [← v115_phase_add, ← v115_phase_add, ← v115_phase_add]
   congr 1
   have h : b-a ≠ 0 := sub_ne_zero.mpr (Ne.symm hab)
@@ -3496,8 +3497,8 @@ theorem v2371_lift_bound (j a : ℤ) (dj da dt : ℝ) (k : ℤ)
     |(k:ℝ)| ≤ Rj+Ra+|((j-a:ℤ):ℝ)|*Rt := by
   rw [hk]
   calc
-    _ ≤ |dj-da|+|((j-a:ℤ):ℝ)*dt| := abs_sub _ _
-    _ ≤ (|dj|+|da|)+|((j-a:ℤ):ℝ)|*|dt| := by rw [abs_mul]; exact add_le_add_right (abs_sub _ _) _
+    _ ≤ |dj-da|+|((j-a:ℤ):ℝ)*dt| := v24_abs_sub_le _ _
+    _ ≤ (|dj|+|da|)+|((j-a:ℤ):ℝ)|*|dt| := by rw [abs_mul]; exact add_le_add_left (v24_abs_sub_le _ _) _
     _ ≤ _ := add_le_add (add_le_add hj ha) (mul_le_mul_of_nonneg_left ht (abs_nonneg _))
 
 /-- The residual linear modulation is separated with no restriction on

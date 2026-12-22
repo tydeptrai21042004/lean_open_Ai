@@ -1,3 +1,4 @@
+import OpenAI086.Compat
 import OpenAI086.Section09_SparseCounting.GlobalOccurrences
 import OpenAI086.Section09_SparseCounting.SlabIntegration
 
@@ -39,8 +40,8 @@ theorem v151_shift_bound_linear {d : ℕ} (a b c : ℤ) (n m p : Fin d → ℤ)
   intro j
   push_cast
   calc
-    _ ≤ |(a:ℝ)*(n j:ℝ)+(b:ℝ)*(m j:ℝ)|+|(c:ℝ)*(p j:ℝ)| := abs_add _ _
-    _ ≤ (|(a:ℝ)*(n j:ℝ)|+|(b:ℝ)*(m j:ℝ)|)+|(c:ℝ)*(p j:ℝ)| := add_le_add_right (abs_add _ _) _
+    _ ≤ |(a:ℝ)*(n j:ℝ)+(b:ℝ)*(m j:ℝ)|+|(c:ℝ)*(p j:ℝ)| := abs_add_le _ _
+    _ ≤ (|(a:ℝ)*(n j:ℝ)|+|(b:ℝ)*(m j:ℝ)|)+|(c:ℝ)*(p j:ℝ)| := add_le_add_left (abs_add_le _ _) _
     _ = |(a:ℝ)|*|(n j:ℝ)|+|(b:ℝ)|*|(m j:ℝ)|+|(c:ℝ)|*|(p j:ℝ)| := by simp only [abs_mul]
     _ ≤ _ := by
       gcongr
@@ -99,8 +100,8 @@ theorem v151_third_error_bound (a b c : ℤ) (hc : c ≠ 0)
     exact_mod_cast h
   have hnum : |e-(a:ℝ)*u-(b:ℝ)*v| ≤ W+|(a:ℝ)|*U+|(b:ℝ)|*V := by
     calc
-      _ ≤ |e-(a:ℝ)*u|+|(b:ℝ)*v| := abs_sub _ _
-      _ ≤ (|e|+|(a:ℝ)*u|)+|(b:ℝ)*v| := add_le_add_right (abs_sub _ _) _
+      _ ≤ |e-(a:ℝ)*u|+|(b:ℝ)*v| := v24_abs_sub_le _ _
+      _ ≤ (|e|+|(a:ℝ)*u|)+|(b:ℝ)*v| := add_le_add_left (v24_abs_sub_le _ _) _
       _ = |e|+|(a:ℝ)|*|u|+|(b:ℝ)|*|v| := by rw [abs_mul,abs_mul]
       _ ≤ _ := by gcongr
   rw [abs_div]
@@ -161,21 +162,21 @@ theorem v151_anchor_collision {d : ℕ} (D : V116ProgressionData d) (Cres gap : 
     (hcoll : a i+p-(b i+q)=v116Shift k D.zeta+w)
     (N E : ℝ) (hn : v116ShiftBound n N) (hm : v116ShiftBound m N)
     (hk : v116ShiftBound k N) (hu : |u| ≤ E) (hv : |v| ≤ E) (hw : |w| ≤ E)
-    (hQ : 3*N ≤ D.Q) (hΣ : 3*E ≤ D.Σ*max (D.radius s) (D.radius t)) : False := by
+    (hQ : 3*N ≤ D.Q) (hSig : 3*E ≤ D.Sig*max (D.radius s) (D.radius t)) : False := by
   let j : Fin d → ℤ := fun r => n r-m r-k r
   have hj : v116ShiftBound j D.Q := by
     intro r
     have h0 : |(j r:ℝ)| ≤ 3*N := by
       dsimp [j]
       push_cast
-      linarith only [abs_sub (n r:ℝ) (m r:ℝ),abs_sub ((n r:ℝ)-(m r:ℝ)) (k r:ℝ),hn r,hm r,hk r]
+      linarith only [v24_abs_sub_le (n r:ℝ) (m r:ℝ),v24_abs_sub_le ((n r:ℝ)-(m r:ℝ)) (k r:ℝ),hn r,hm r,hk r]
     exact h0.trans hQ
   have hj' : v116Shift j D.zeta=v116Shift n D.zeta-v116Shift m D.zeta-v116Shift k D.zeta := by
     simp only [j,v116Shift,Int.cast_sub,sub_mul,Finset.sum_sub_distrib]
   have heq : a i-b i+v116Shift j D.zeta=w-u+v := by rw [hj']; linarith only [hp,hq,hcoll]
-  have he : |w-u+v| ≤ 3*E := by linarith only [abs_sub w u,abs_add (w-u) v,hu,hv,hw]
+  have he : |w-u+v| ≤ 3*E := by linarith only [v24_abs_sub_le w u,abs_add_le (w-u) v,hu,hv,hw]
   have hsep := H.separated i hi s hs t ht a ha b hb hne j hj
   rw [heq] at hsep
-  exact (not_lt_of_ge (he.trans hΣ)) hsep
+  exact (not_lt_of_ge (he.trans hSig)) hsep
 
 end OpenAI086

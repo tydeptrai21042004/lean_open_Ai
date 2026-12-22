@@ -112,7 +112,7 @@ theorem v201_indexed_output_count {d : ℕ} (D : V116ProgressionData d) (Cres : 
     (hn : ∀ r ∈ ({i,j,k}:Finset V116Role), (((J r+J r)*N r:ℤ):ℝ) ≤ A)
     (hk : ∀ r ∈ ({i,j,k}:Finset V116Role), h*(((J r+J r)*K r:ℤ):ℝ) ≤ E)
     (hQ1 : 6*A ≤ D.Q) (hQ2 : 54*A+144*D.B ≤ D.Q)
-    (hΣ : ∀ f ∈ F, ∀ g ∈ F, E ≤ D.Σ*max (D.radius (scale f)) (D.radius (scale g)))
+    (hSig : ∀ f ∈ F, ∀ g ∈ F, E ≤ D.Sig*max (D.radius (scale f)) (D.radius (scale g)))
     (hscalar : ∀ s ∈ S, 9*E ≤ D.μ*D.radius s/10)
     (hgap : ∀ s ∈ S, ∀ t ∈ S, t < s → Γ*D.radius t ≤ D.radius s)
     (hsmall : ∀ s ∈ S, ∀ f ∈ F, Γ*D.radius (scale f) ≤ D.radius s)
@@ -147,7 +147,7 @@ theorem v201_indexed_output_count {d : ℕ} (D : V116ProgressionData d) (Cres : 
   have hlabels (r : V116Role) (hr : r ∈ T) : f r=g r := by
     exact v201_same_translator_label D Cres 50 H (scale f) (scale g) (hfs f hfm) (hfs g hgm)
       f g (hf f hfm) (hf g hgm) r (hT hr) (a s r) (v201RoleCenter i j k p r) h hh
-      (N r) (K r) (J r) A E (hn r hr) (hk r hr) hQ1 (hΣ f hfm g hgm)
+      (N r) (K r) (J r) A E (hn r hr) (hk r hr) hQ1 (hSig f hfm g hgm)
       (v201_fits_roles D i j k hij hik hjk h N K J (a s) f p hp r hr)
       (v201_fits_roles D i j k hij hik hjk h N K J (a s) g p hq r hr)
   exact ⟨rfl,H.pair_unique i (hT hi) j (hT hj) hij (scale f) (hfs f hfm) (scale g) (hfs g hgm)
