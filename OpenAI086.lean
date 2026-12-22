@@ -1,3 +1,17 @@
+import OpenAI086.Manuscript.Lemma42
+import OpenAI086.Manuscript.Section4Identities
+import OpenAI086.Manuscript.Cramer
+import OpenAI086.Manuscript.Theorem47
+import OpenAI086.Manuscript.Lemma82
+import OpenAI086.Manuscript.Lemma83Final
+import OpenAI086.Manuscript.Lemma63Budget
+import OpenAI086.Manuscript.Lemma63Prob
+import OpenAI086.Manuscript.RationalProjection
+import OpenAI086.Manuscript.Lemma62
+import OpenAI086.Manuscript.Lemma64
+import OpenAI086.Manuscript.Lemma83
+import OpenAI086.Manuscript.Lemma84_810
+import OpenAI086.Manuscript.Lemma85_86
 import OpenAI086.Section07_08_Sides.SpatialCommonInputs
 import OpenAI086.Section07_08_Sides.HigherSideMoments
 import OpenAI086.Section07_08_Sides.IndependentSideSigns
